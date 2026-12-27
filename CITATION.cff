@@ -5,7 +5,8 @@ title: "Ground-state pair order in an array of weakly linked repulsive Hubbard p
 authors:
   - family-names: Moriarty
     given-names: Oisin
-version: 1.0.0
+    orcid: "https://orcid.org/0009-0001-3870-7138"
+version: 1.0.1
 date-released: 2026-12-27
 license:
   - Apache-2.0

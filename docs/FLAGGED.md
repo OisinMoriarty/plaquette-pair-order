@@ -15,7 +15,7 @@ In the PDFs these passages carry a margin mark. They are context, credit, explan
 8. The map gives the proof of each statement.
 9. A margin mark $\circ$ shows a passage with no Lean counterpart: context, credit, explanation, or remarks on the checking itself.
 10. These passages are not covered by the formal proof.
-11. The Lean code, the frozen statement and the records of the checks are at \url{https://github.com/OisinMoriarty/plaquette-pair-order}, version 1.0.0.
+11. The Lean code, the frozen statement and the records of the checks are at \url{https://github.com/OisinMoriarty/plaquette-pair-order}, version 1.0.1.
 12. At the root the density interaction that the link creates between neighbouring plaquettes at second order in $\eps$ vanishes, and an exchange of electron pairs remains.
 13. The bracket \texttt{[NeZero L]} says $L\ne0$.
 14. Appendix~\ref{app:defs} quotes every definition that the statement uses.

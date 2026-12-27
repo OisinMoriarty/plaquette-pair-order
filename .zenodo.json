@@ -1,10 +1,11 @@
 {
   "title": "Ground-state pair order in an array of weakly linked repulsive Hubbard plaquettes",
   "upload_type": "software",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "creators": [
     {
-      "name": "Moriarty, Oisin"
+      "name": "Moriarty, Oisin",
+      "orcid": "0009-0001-3870-7138"
     }
   ],
   "description": "<p>Lean 4 proof, paper and supplement. For a two-dimensional array of four-site Hubbard plaquettes with on-site repulsion U = 2, weakly linked by a real hopping matrix tuned to one special value, at three electrons per plaquette and equal numbers of up and down spins: for every fixed, sufficiently small link hopping the average over the ground space has long-range pair order in the limit of large even size. The threshold for the hopping is shown to exist, without a value. This is not the uniform square-lattice Hubbard model. The proof was found and formalised by AI systems (OpenAI Codex and Anthropic Claude); no human expert has refereed it.</p><p>Lean code and scripts: Apache License 2.0. Paper and documents: CC BY 4.0.</p>",
