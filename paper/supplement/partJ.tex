@@ -1,0 +1,369 @@
+\renewcommand{\thesection}{J}\section{The induction between sizes and the theorem}\label{sec:J}
+
+\nolean{This Part joins the others. It fixes the constants in one order, runs a single induction over the side of a space-time cube, and deduces Theorem~0.1. The induction concerns infinitely many sizes at once, so the main point to check is that no constant is chosen before something on which it depends. We therefore state the order in full.}
+
+\subsection*{J.0. Notation}
+
+\renewcommand{\thetheorem}{J.a}\begin{definition}[fixed constants]\label{J.a}
+Let $b_0=256$. A \emph{list of fixed constants} $F$ consists of the following numbers.
+\begin{itemize}
+\item Exponents $\gamma,\sigma,\zeta,\theta_1,p_1,\kappa_1,\kappa_d,c_1,\eta_0$, with the derived exponents $\xi_1=\theta_1/p_1$, $\delta=\sigma/8$, $\kappa_s=\sigma/20$, $\delta_\mu=\gamma/2$.
+\item Sizes $h_0,C_0,B,K,d,c_{gap},\theta$, where $B$ and $K$ are integers.
+\item Constants of the assertions $C_1,C_2,C_{adm},C_4$, and $C_s,p_*$ for the standing bounds.
+\item The ratio $\varrho$ of successive radii of the prefix, the exponents $\nu_t,M,M_0$, and $C_p$.
+\end{itemize}
+The list is \emph{valid} if all of the following hold.
+\begin{gather*}
+\tfrac{1-\eta_0}{2}<\gamma<\tfrac12,\qquad \gamma<p_1(1-\gamma),\qquad 3\theta_1+\xi_1<1,\tag{J1}\\
+\xi_1<\kappa_1,\qquad \tfrac{4\gamma^2}{3p_1}<\kappa_1<\tfrac{\gamma}{p_1},\qquad \kappa_1p_1+\delta<\gamma,\tag{J2}\\
+0<c_1<1-2\gamma,\qquad c_1<(1-p_1)\xi_1,\qquad 0<\kappa_d<\tfrac{c_1}{20},\tag{J3}\\
+2(\gamma+\delta)<1-\sigma,\qquad \zeta=1-\tfrac{\theta_1}{2},\qquad 0<p_1<1,\qquad \theta_1<\gamma,\tag{J4}\\
+0<50\sigma<\min\{1-2\gamma,\;1-\zeta,\;3\zeta-2,\;\theta_1,\;\xi_1,\;\kappa_d\},\tag{J5}\\
+0<d\le\tfrac1{20},\quad 0<c_{gap}\le\min(8d,\tfrac14),\quad 0<\theta\le\tfrac18,\quad \tfrac{4\kappa_s}{\xi_1}<\gamma,\tag{J6}\\
+\nu_t>0,\quad \varrho>1,\quad \varrho^{\nu_t}<\sqrt2,\quad M\nu_t>4,\quad M_0\nu_t>1,\quad M_0\le M,\quad C_p\ge1.\tag{J7}
+\end{gather*}
+Moreover $K$ is a power of two with $K\ge256$ and $K\ge 8/d$; $B$ is a power of two divisible by $b_0$; $C_2\ge1$; and $h_0,C_0,\eta_0,C_1,C_{adm},C_4,C_s,p_*$ are positive.
+\lean{FH.\allowbreak{}FixOk,\allowbreak{}FHG.\allowbreak{}Fix3.\allowbreak{}Ok}
+\end{definition}
+
+\renewcommand{\thetheorem}{J.b}\begin{definition}[variable constants and the threshold for the hopping]\label{J.b}
+Let $F$ be valid and let $t$ be a list of thresholds: numbers $D_{f,0}$ and $\eps_m>0$ and a function $R_{\min}$. A tuple $q=(D_f,\Lambda,r_0,\eps_0,R_0,\eps)$ is \emph{admissible} for $(F,t)$ if, with $A=5/\gamma$,
+\begin{gather*}
+D_f\ge\max(1,D_{f,0}),\qquad \Lambda\ge D_f^4,\qquad r_0\ge e^{2\Lambda^2},\tag{J8}\\
+0<\eps_0\le e^{-4\Lambda^2},\qquad \eps_0D_f\le1,\tag{J9}\\
+R_0\ge r_0,\qquad R_0\ge R_{\min}(D_f,\Lambda,r_0,\eps_0),\tag{J10}\\
+0<\eps\le\eps_0^{4A},\qquad \eps\le e^{-R_0},\qquad \eps\le\eps_m.\tag{J11}
+\end{gather*}
+\lean{FHG.\allowbreak{}Par.\allowbreak{}Ok}
+\end{definition}
+
+\renewcommand{\thetheorem}{J.c}\begin{lemma}[the variable constants can be chosen]\label{J.c}
+For every list $F$ and every list of thresholds $t$ there is an admissible tuple. In particular $D_f$ may be taken above any given number.
+\lean{FHG.\allowbreak{}Par.\allowbreak{}exists\_\allowbreak{}ok}
+\end{lemma}
+\begin{leanproof}{FHG.\allowbreak{}Par.\allowbreak{}exists\_\allowbreak{}ok}
+Choose in the order $D_f,\Lambda,r_0,\eps_0,R_0,\eps$. Each condition in (J8) to (J11) bounds the next number on one side only, in terms of numbers already chosen. The threshold $D_{f,0}$ can be raised, which gives the last sentence.
+\end{leanproof}
+
+\nolean{Here $\eps_0$ measures how close the chemical potential is to its symmetric value, and $\eps$ is the coefficient of the link terms in the Hamiltonian of Part A. The bound $\eps\le e^{-R_0}$ is far from optimal. No attempt was made to improve it.}
+
+\subsection*{J.1. The exponents}
+
+\renewcommand{\thetheorem}{0.2}\begin{lemma}[the exponents exist]\label{0.2}
+Let $\tau>0$, $0<x\le\frac1{20}$, $x<\eta_0$, $C_1>0$ and $C_{adm}>0$. Let $d=2^{-m}\le\frac1{20}$ and $K=2^k$ with $K\ge256$ and $K\ge8/d$. Put
+\begin{gather*}
+\gamma=\frac{1-x}{2},\qquad p_1=1-x,\qquad \theta_1=\frac{x}{20},\qquad \zeta=1-\frac{x}{40},\qquad \xi_1=\frac{x}{20(1-x)},\\
+\kappa_1=\frac5{12},\qquad c_1=\frac{x\xi_1}{2},\qquad \kappa_d=\frac{x\xi_1}{80},\qquad \sigma=\frac{x\xi_1}{8000},\\
+c_{gap}=\min(8d,\tfrac14),\qquad \theta=\tfrac18,\qquad C_2=1,\qquad C_p=1 .
+\end{gather*}
+Then, with suitable values of the remaining constants, the list is valid. It stays valid if $h_0,C_0,C_4$ are replaced by any positive numbers, $B$ by $b_02^b$ for any $b\ge0$, $\varrho$ by any number larger than $1$, and
+\[
+\nu_t=\frac{\log2}{4\log\varrho},\qquad M=\frac5{\nu_t},\qquad M_0=\frac2{\nu_t}.
+\]
+\lean{FH.\allowbreak{}R3.\allowbreak{}Fx,\allowbreak{}FH.\allowbreak{}R3.\allowbreak{}Fx\_\allowbreak{}ok,\allowbreak{}FH.\allowbreak{}R5.\allowbreak{}upd,\allowbreak{}FH.\allowbreak{}R5.\allowbreak{}upd\_\allowbreak{}ok}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}R3.\allowbreak{}Fx\_\allowbreak{}ok,\allowbreak{}FH.\allowbreak{}R5.\allowbreak{}upd\_\allowbreak{}ok}
+Each condition is an inequality between explicit functions of $x$ on $0<x\le\frac1{20}$.
+
+(J1). The bound $\gamma>\frac{1-\eta_0}2$ is $x<\eta_0$, and $\gamma<\frac12$ is $x>0$. Since $1-\gamma=\frac{1+x}2$, we have $p_1(1-\gamma)=\frac{(1-x)(1+x)}2>\gamma$. The third bound holds since $\theta_1$ and $\xi_1$ are at most $x/19$.
+
+(J2). We have $\xi_1<\frac5{12}$. Also $\frac{4\gamma^2}{3p_1}=\frac{1-x}3<\frac5{12}<\frac12=\frac\gamma{p_1}$. Finally $\kappa_1p_1=\frac56\gamma$, and $\delta=\sigma/8$ is smaller than $\gamma/6$.
+
+(J3). Here $1-2\gamma=x$ and $(1-p_1)\xi_1=x\xi_1$. So $c_1=\frac12x\xi_1$ satisfies both bounds, and $\kappa_d=c_1/40<c_1/20$.
+
+(J4). We have $1-2\gamma-2\delta-\sigma=x-\frac54\sigma>0$. The other statements are immediate from the definitions.
+
+(J5). We have $50\sigma=\frac{x\xi_1}{160}=\frac12\kappa_d$. This is less than $\kappa_d$, and $\kappa_d$ is less than each of $x$, $\xi_1$, $\theta_1$ and $1-\zeta=\frac x{40}$. Also $3\zeta-2=1-\frac{3x}{40}$.
+
+(J6). The last bound holds since $\frac{4\kappa_s}{\xi_1}=\frac{\sigma}{5\xi_1}=\frac{x}{40000}$. The others are assumptions or definitions.
+
+(J7). By the choice of $\nu_t$ we have $\varrho^{\nu_t}=2^{1/4}<\sqrt2$. Also $M\nu_t=5$ and $M_0\nu_t=2$.
+\end{leanproof}
+
+\subsection*{J.2. The order in which the constants are chosen}
+
+\renewcommand{\thetheorem}{J.d}\begin{definition}[the class of admissible fixed constants]\label{J.d}
+Parts B to E use a set $T$ of numbers and real functions of the list: $C_{ra}\ge1$; $C_{gen}\ge12$; $c_P$, a positive multiple of $b_0$; $h_*(\cdot)>0$; $C_{0,t}(\cdot)$; $\varrho_t(\cdot)$; and $C_{4,t}(\cdot)\geq300$. A valid list $F$ is \emph{admissible for $T$} if
+\begin{gather*}
+h_0\le\tfrac1{400},\qquad 16C_{ra}h_0\le h_*,\qquad \frac{8C_{ra}}{B^2}\le h_*,\qquad \frac{C_{gen}}{B^2}\le\frac{h_0}4,\qquad B\ge32c_P,\\
+C_0\ge C_{0,t},\qquad \varrho\ge\max(26800,K,\varrho_t),\qquad C_4\ge C_{4,t}.
+\end{gather*}
+The function $h_*$ reads only those constants of the list that are chosen before $h_0$. Likewise $C_{0,t}$ reads only constants chosen before $C_0$, $\varrho_t$ only constants chosen before $\varrho$, and $C_{4,t}$ only constants chosen before $d$ and $K$.
+\lean{FH.\allowbreak{}R5.\allowbreak{}Itm,\allowbreak{}FH.\allowbreak{}R5.\allowbreak{}Tl,\allowbreak{}FH.\allowbreak{}R5.\allowbreak{}item3}
+\end{definition}
+
+\renewcommand{\thetheorem}{J.e}\begin{proposition}[the fixed constants can be chosen]\label{J.e}
+Let $T$ be as in Definition~J.d and $\tau>0$. Let $C_1>0$, $A>0$, $C_b\ge0$ and $\eta>0$. Let $C_\sigma$ be a positive function of $\sigma$ and let $C_{ad}$ be a real function of $\sigma$. Let $K_t$ be a real function of the list which reads none of $K,C_0,C_{adm},C_4,C_s,p_*,\theta,\varrho,\nu_t,M,M_0,C_p$. Then there is a list $F$, admissible for $T$, with the given $\tau$ and $C_1$, such that
+\begin{gather*}
+\eta_0\le\eta,\qquad K\ge K_t,\qquad C_{adm}\ge C_{ad}(\sigma),\qquad d\le\tfrac1{20},\qquad Ad\le\tfrac14,\\
+A\,d\,\max(C_1,C_b)\le\frac{C_1}4,\qquad C_\sigma(\sigma)\,(1+C_2)\,d^\sigma\le\frac{C_2}4 .
+\end{gather*}
+\lean{FH.\allowbreak{}R5.\allowbreak{}exF\_\allowbreak{}T,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}R3G.\allowbreak{}preK}
+\end{proposition}
+\begin{leanproof}{FH.\allowbreak{}R5.\allowbreak{}exF\_\allowbreak{}T,\allowbreak{}FH.\allowbreak{}R3.\allowbreak{}Fx\_\allowbreak{}ok,\allowbreak{}FH.\allowbreak{}R5.\allowbreak{}upd\_\allowbreak{}ok}
+Choose in this order.
+\begin{enumerate}
+\item $\eta_0=\min(\eta,\frac1{10})$ and $x=\eta_0/2$. This fixes all exponents by Lemma~0.2. In particular it fixes $\sigma$, before any size.
+\item $h_0=\min(\frac1{400},h_*/(16C_{ra}))$.
+\item $B=256\cdot2^b$ with $b$ so large that the three conditions on $B$ hold.
+\item $d=2^{-m}$ with $m$ so large that the four conditions on $d$ hold. This is possible since $d\to0$ and $d^\sigma\to0$ as $m\to\infty$, while $A,C_1,C_b$ and $C_\sigma(\sigma)$ are already fixed.
+\item $C_{adm}=\max(1,C_{ad}(\sigma))$, and $C_4=\max(1,C_{4,t})$.
+\item $K=2^k\ge\max(256,8/d,K_t)$. The value $K_t$ is known at this point because it does not read $K$ or what is chosen later.
+\item $C_0=\max(1,C_{0,t})$, then $\varrho=\max(26800,K,\varrho_t)$, then $\nu_t,M,M_0$ as in Lemma~0.2.
+\end{enumerate}
+Lemma~0.2 shows that the list is valid. The conditions of Definition~J.d hold by construction.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{J.f}\begin{proposition}[the whole order]\label{J.f}
+The proof of Theorem~0.1 chooses its constants in the following order. An entry may depend on the entries above it and on nothing below it.
+\begin{enumerate}
+\item The root $r$ of Part A, and with it the local model: $\tau$, the constant $c_\mu$ of the interval of chemical potentials, and the rule for the constants of the prefix. The numbers of Definition~J.d are absolute. The constants of the prefix are functions of the list $F$ and of $D_f,\Lambda,r_0,\eps_0$. These functions are chosen here, before their arguments. They come from the maximum of four requirements: for the known facts about the model, for the comparison of merged clusters in Part C, for the rules for the prefix in Part G, and for the statement H.13. Afterwards two of the constants are halved.
+\item The constant $C_T$ of Part H, item H.1; then the constant $K_{15}$ of H.15, which depends on $C_T$; then the constant of H.16, which depends on neither; then the constant $C_{tr}$ of H.21, which depends on the constant of H.16 but not on $C_T$ or $K_{15}$. The inverse temperatures for H.1 and H.21 lie in $[N^3,2N^3]$ with $N=L^2$.
+\item The threshold constants of Part H. From them: the constant $C_{per}$ of the unmarked upper bound G.17, an upper limit $\eps_2^*$ for the number $\eps_2$ in the property $\mathcal E_2$ of the torus potential in Part G, and the lower constant $c_q>0$ of the densities. The limit $\eps_2^*$ is then lowered to the one that Part D needs. It is no condition on $\eps$: it is met by the choice of $R_0$.
+\item The constants $C_s,p_*$ of the standing bounds. They depend on the model only.
+\item The constants $A,A_f>0$ and $C_b\ge0$ and the function $C_\sigma$ of Theorem~F.20.
+\item $C_1=8C_{per}$. Then $C_q$, the upper constant of the densities, which depends on $C_1$.
+\item The numbers $\eta>0$ and the function $K_t$ of Theorem~F.22, from $c_q$ and $C_q$ only.
+\item The function $C_{ad}(\sigma)$, from the first claim of Lemma~F.1. It depends on $\sigma,c_q,C_q$ and on no size.
+\item The list $F$ of fixed constants, by Proposition~J.e, with $\max(A,A_f)$ in the place of $A$.
+\item The threshold $s_0$ of Theorem~D.4, the constants of Part D, the number $k_{\max}\ge4B+4b_0$, the constant $C_K$ of Theorem~G.9, and all thresholds for $D_f$ and $R_0$. They depend on $F$.
+\item A sequence of tuples $(D_f,\Lambda,r_0,\eps_0,R_0)(n)$ above these thresholds, with $D_f(n)\ge c_\mu+1+n$.
+\item For each $n$ the constants of Proposition~F.19, a side $L_1(n)$, and then a number $e(n)>0$. None of them depends on $\eps$.
+\item One index $n$, given by Proposition~J.2. For this tuple the thresholds for $L$ in H.1, H.14, H.15 and H.16 are then fixed. They do not depend on $\eps$.
+\item The threshold for $\eps$. Let $e_s>0$ be the limit, depending on the model only, below which $p_\infty$ has a supporting slope at every $|\mu|<1$. The threshold in Theorem~J.q is the minimum of $e(n)$, of $e_s$, and of the limit $\eps_3$ of H.21. The number $\eps_3$ depends on the interval $|\mu|\le c_\mu\eps_0(n)$, on $C_{tr}$, and on the thresholds supplied for H.15, which use half of $\min(e(n),e_s)$. The proof of Theorem~0.1 then takes a further minimum with the limits of Part I. One of these depends on $C_{tr}$.
+\item The threshold for $L$. In Theorem~0.1 it depends on $\eps$ and on the accuracy $\eta$ of the statement.
+\end{enumerate}
+\lean{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}R3G.\allowbreak{}left\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}X.\allowbreak{}HInput\_\allowbreak{}from,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}X.\allowbreak{}HInput\_\allowbreak{}all,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1\_\allowbreak{}of\_\allowbreak{}compare,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}CstF,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}SubE,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}I\_\allowbreak{}16\_\allowbreak{}of\textquotesingle{}}
+\end{proposition}
+\begin{leanproof}{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}R3G.\allowbreak{}left\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}X.\allowbreak{}HInput\_\allowbreak{}from,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}X.\allowbreak{}HInput\_\allowbreak{}all,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1\_\allowbreak{}of\_\allowbreak{}compare,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}setup\_\allowbreak{}spare,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}Price.\allowbreak{}spare,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}R3G.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1\_\allowbreak{}of\_\allowbreak{}assumed,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}partH\_\allowbreak{}of\textquotesingle{},\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}X.\allowbreak{}fill21,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}I\_\allowbreak{}16\_\allowbreak{}of\textquotesingle{}}
+Item 1 is the choice made in the fourth named proof. Items 2 to 10 are the successive choices in the first named proof; some thresholds of item 10 are chosen in the second one. Items 11 to 14, up to the threshold in Theorem~J.q, are the choices of the second named proof, which the third one applies. The further minimum in item 14 and item 15 belong to the deduction of Theorem~0.1 from Theorem~J.q. The interval in item 14 is available only after $n$ is known. This is why $\eps_3$ comes after $n$.
+\end{leanproof}
+
+\nolean{Two of these choices are not effective. The function $K_t$ and the number $\eta$ come from an interior estimate for a variational problem, whose constants are obtained by compactness or iteration and are not evaluated. The index $n$ of item 13 comes from an argument by contradiction. So the proof shows that a positive threshold for the hopping exists. It gives no value for it.}
+
+\subsection*{J.3. The assertions and their formal frame}
+
+\nolean{The assertions F, P and L are stated in Part F. The induction itself uses only which assertion at which size is needed for which other one. We therefore state it for abstract assertions, and then say what they are.}
+
+\renewcommand{\thetheorem}{J.g}\begin{definition}[abstract assertions]\label{J.g}
+Fix numbers $0<c_{gap}\le\frac14$, $0<\theta\le\frac18$, $0<e_9<1$, $C_K\ge1$ and $M>0$. For each $n\in\N$ let $D_f(n)\ge1$ and $e'(n)>0$ be given, with $D_f(n)\to\infty$. For $n\in\N$, $\eps$ and a real side $D$ let four statements be given.
+\begin{itemize}
+\item $\mathrm{Pre}(n,\eps,D)$: the prefix at side $D$ satisfies the bounds of Theorem~C.11.
+\item $\mathrm{Lo}(n,\eps,D)$: assertion L.
+\item $\mathrm{P}(n,\eps,D)$: assertion P.
+\item $\mathrm{F}(n,\eps,D)$: assertion F.
+\end{itemize}
+Say that $D$ is \emph{good} for $(n,\eps)$ if $\mathrm{Pre}$, $\mathrm{Lo}$ and $\mathrm P$ hold at $D$ and, in case $D\ge\frac32D_f(n)$, also $\mathrm F$ holds at $D$. Let $\mathrm{UpTo}(n,\eps,S)$ mean that all four statements hold at every $d$ with $\frac32D_f(n)\le d\le S$. Let S-prior at $D$ be $\mathrm{UpTo}(n,\eps,(1-c_{gap})D)$.
+\lean{FH.\allowbreak{}J.\allowbreak{}Fixed,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}Choice,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}Asserts,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}Asserts.\allowbreak{}Good,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}Asserts.\allowbreak{}UpTo,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}Asserts.\allowbreak{}SPrior}
+\end{definition}
+
+\renewcommand{\thetheorem}{J.h}\begin{definition}[the inputs on tori]\label{J.h}
+Let four further statements be given: $\mathrm{F19}(n,\eps,s)$, the conclusion of Proposition~F.19 at side $s$; and $\mathrm{G9}(n,\eps,d)$, $\mathrm{G10}(n,\eps,d)$, $\mathrm{H}(n,\eps,d)$, the conclusions of Theorem~G.9, of Theorem~G.10 and of Part H on the torus of side $d$. The \emph{torus inputs} are the following four implications. In all of them $0<\eps<e'(n)$.
+\begin{enumerate}
+\item For each $n$ there is $s_0$ such that for all $\eps$ and $s\ge s_0$, S-prior at $s$ implies $\mathrm{F19}(n,\eps,s)$.
+\item There is $d_9$, the same for all $n$, such that for even $d\ge d_9$, $\mathrm{UpTo}(n,\eps,C_Kd^{e_9})$ implies $\mathrm{G9}(n,\eps,d)$.
+\item There is $b_1\ge0$, and for each $n$ there is $L_0$, such that for even $L\ge L_0$ the following implies $\mathrm{G10}(n,\eps,L)$: $\mathrm{UpTo}(n,\eps,\frac L2)$, $\mathrm{F19}(n,\eps,\ell)$ for all $\ell\in[\frac L2-b_1,\frac L2]$, and $\mathrm{G9}(n,\eps,L)$.
+\item For each $n$ there is $L_0$ such that for even $L\ge L_0$, $\mathrm{UpTo}(n,\eps,\frac L2)$ and $\mathrm{G10}(n,\eps,L)$ imply $\mathrm H(n,\eps,L)$.
+\end{enumerate}
+No threshold depends on $\eps$.
+\lean{FH.\allowbreak{}J.\allowbreak{}Torus,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}g9side,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}TorusInputs}
+\end{definition}
+
+\renewcommand{\thetheorem}{J.i}\begin{lemma}[the side $L_1(n)$]\label{J.i}
+Assume the torus inputs. For each $n$ there is $L_1(n)$ such that for all $0<\eps<e'(n)$ and all even $R\ge L_1(n)$, $\mathrm{UpTo}(n,\eps,\frac R2)$ implies $\mathrm{G10}(n,\eps,R)$ and $\mathrm H(n,\eps,R)$.
+\lean{FH.\allowbreak{}J.\allowbreak{}IsL₁,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}exists\_\allowbreak{}L₁,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}L₁\_\allowbreak{}spec}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}J.\allowbreak{}exists\_\allowbreak{}L₁,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}g9side\_\allowbreak{}small,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}UpTo\_\allowbreak{}mono}
+Since $e_9<1$, $C_KR^{e_9}\le R/2$ for large $R$. So input 2 gives $\mathrm{G9}(n,\eps,R)$. Let $\ell\in[\frac R2-b_1,\frac R2]$. If $R\ge2(s_0+b_1)$ then $\ell\ge s_0$. Moreover $(1-c_{gap})\ell\le\frac R2$, so S-prior at $\ell$ follows from the assumption. Input 1 gives $\mathrm{F19}(n,\eps,\ell)$. Now input 3 gives $\mathrm{G10}(n,\eps,R)$ and input 4 gives $\mathrm H(n,\eps,R)$. All thresholds used depend on $n$ only.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{J.j}\begin{definition}[the threshold $e(n)$]\label{J.j}
+$\displaystyle e(n)=\min\Bigl(e'(n),\ \Bigl(\frac{4\max(1,L_1(n))}\theta\Bigr)^{-4}\Bigr)>0.$
+\lean{FH.\allowbreak{}J.\allowbreak{}e,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}e\_\allowbreak{}pos}
+\end{definition}
+
+\renewcommand{\thetheorem}{J.k}\begin{lemma}[supply for Theorem G.14]\label{J.k}
+Assume the torus inputs, $0<\eps<e(n)$ and S-prior at $D$. Let $d\le D$ be an integer with $C_Kd^{e_9}\le(1-c_{gap})D$. Put $D_*=4\max(1,L_1(n))/\theta$. Then the hypotheses of Theorem~G.14 hold on the torus of side $d$, namely:
+\begin{enumerate}
+\item $\mathrm{UpTo}(n,\eps,C_Kd^{e_9})$;
+\item $\eps\le D_*^{-4}$;
+\item if $d>D_*$, there is an even $R$ with $\frac{\theta d}2\le R\le\theta d$ for which $\mathrm{G10}(n,\eps,R)$ and $\mathrm H(n,\eps,R)$ hold.
+\end{enumerate}
+In Definition~G.0f the number $D_*$ is the maximum of $\eps_0^{-A}$ and the number $D_*$ used here. The hypotheses hold with that larger number too, since $\eps\le\eps_0^{4A}$ by (J11).
+\lean{FH.\allowbreak{}J.\allowbreak{}HypG14,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}supply\_\allowbreak{}G14,\allowbreak{}FHG.\allowbreak{}Dst,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}hyp14\_\allowbreak{}of}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}J.\allowbreak{}supply\_\allowbreak{}G14,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}exists\_\allowbreak{}even,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}anchor\_\allowbreak{}prior}
+The first two items follow from S-prior and from $\eps<e(n)$. Let $d>D_*$. Then $\theta d>4\max(1,L_1(n))$. There is an even integer $R$ in $[\frac{\theta d}2,\theta d]$, and $R\ge L_1(n)$. Since $\theta\le\frac18$ and $c_{gap}\le\frac14$, we have $\frac R2\le\frac{\theta d}2\le(1-c_{gap})D$. So $\mathrm{UpTo}(n,\eps,\frac R2)$ holds, and Lemma~J.i applies to $R$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{J.1}\begin{lemma}[a power of a logarithm is small]\label{J.1}
+Let $C,M,c>0$. Then $(\log(2+Cr))^M<cr$ for all large $r$.
+\lean{FH.\allowbreak{}J.\allowbreak{}logpow\_\allowbreak{}small}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}J.\allowbreak{}logpow\_\allowbreak{}small}
+Every power of the logarithm is of smaller order than $r$, and $2+Cr\le(1+C)r$ for large $r$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{J.l}\begin{lemma}[an almost minimal bad side]\label{J.l}
+Let $D_f>0$ and $0<c<1$. Let $S$ be a nonempty set of reals, all at least $D_f$. Then there is $D\in S$ such that no $d\le(1-c)D$ lies in $S$.
+\lean{FH.\allowbreak{}J.\allowbreak{}exists\_\allowbreak{}almost\_\allowbreak{}minimal}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}J.\allowbreak{}exists\_\allowbreak{}almost\_\allowbreak{}minimal}
+Let $s=\inf S\ge D_f>0$. Since $s/(1-c)>s$, there is $D\in S$ with $D<s/(1-c)$. If $d\le(1-c)D$ then $d<s$, so $d\notin S$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{J.m}\begin{definition}[sequences of candidates and the inputs at a side]\label{J.m}
+A \emph{sequence of candidates} is a sequence $(n_k,\eps_k,D_k)$ with $n_k\to\infty$, $0<\eps_k<e(n_k)$ and $D_k\ge D_f(n_k)$, such that every $d$ with $D_f(n_k)\le d\le(1-c_{gap})D_k$ is good for $(n_k,\eps_k)$. It satisfies the \emph{standing assumption} from $d_0$ if the conclusions of Lemma~J.k hold for all $k$ and all even $d$ with $d_0\le d\le(1-c_{gap})D_k$. The statements D.17, D.19, D.20, G.17 and G.20 are read along such a sequence. The \emph{inputs at a side} are the following implications, for every sequence of candidates.
+\begin{enumerate}
+\item $\mathrm{UpTo}(n_k,\eps_k,C_K(\log(2+D_k))^M)$ for all $k$ implies: $\mathrm{Pre}$ does not fail at every $D_k$.
+\end{enumerate}
+In the remaining items $\mathrm{Pre}$ is assumed at every $D_k$. In items 2, 3 and 5 the standing assumption from some $d_0$ is assumed as well.
+\begin{enumerate}\setcounter{enumi}{1}
+\item D.17 holds.
+\item D.17 implies D.19; and D.20 holds.
+\item D.17, D.19 and D.20 together imply: $\mathrm{Lo}$ does not fail at every $D_k$.
+\item G.17 holds, and G.20 holds.
+\item G.17 implies: $\mathrm P$ does not fail at every $D_k$.
+\item D.17, D.19, D.20, G.20 and $\mathrm{Lo}$ at every $D_k$ together imply: $\mathrm F$ does not fail at every $D_k$.
+\end{enumerate}
+\lean{FH.\allowbreak{}J.\allowbreak{}Cand,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}Standing,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}NoFail,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}Along,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}SeqSt,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}SideInputs}
+\end{definition}
+
+\subsection*{J.4. The single induction}
+
+\renewcommand{\thetheorem}{J.2}\begin{proposition}[all sides are good]\label{J.2}
+Assume the torus inputs and the inputs at a side. Then there is an $n$ such that for every $\eps$ with $0<\eps<e(n)$ every real $D\ge D_f(n)$ is good for $(n,\eps)$.
+\lean{FH.\allowbreak{}J.\allowbreak{}J\_\allowbreak{}2}
+\end{proposition}
+\begin{leanproof}{FH.\allowbreak{}J.\allowbreak{}J\_\allowbreak{}2,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}steps,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}eventually\_\allowbreak{}of\_\allowbreak{}noFail,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}tail,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}strictMono\_\allowbreak{}shift,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}Cand.\allowbreak{}sub,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}Cand.\allowbreak{}D\_\allowbreak{}tend,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}Cand.\allowbreak{}sprior}
+\emph{Reduction to sequences.} Suppose the claim is false. Then for every $n$ there are $\eps_n\in(0,e(n))$ and a bad side at least $D_f(n)$. By Lemma~J.l, with $c=c_{gap}$, we may take a bad side $D_n$ such that every $d$ with $D_f(n)\le d\le(1-c_{gap})D_n$ is good. So $(n,\eps_n,D_n)$ is a sequence of candidates. We show that along every sequence of candidates $D_k$ is good for all large $k$. This is a contradiction.
+
+\emph{Preparation.} Let $(n_k,\eps_k,D_k)$ be a sequence of candidates. Then $D_k\ge D_f(n_k)\to\infty$, and S-prior holds at each $D_k$. A subsequence is again a sequence of candidates. Suppose that for a statement $Q$ no subsequence has the property that $Q$ fails at every member. Then $Q$ holds for all large $k$, since otherwise the exceptional $k$ would form such a subsequence.
+
+\emph{Step 1: the prefix.} By Lemma~J.1, $C_K(\log(2+D_k))^M\le(1-c_{gap})D_k$ for large $k$. So input 1 applies to every subsequence of a tail. Hence $\mathrm{Pre}$ holds at $D_k$ for large $k$.
+
+\emph{Step 2: the tori.} For large $d$ we have $C_Kd^{e_9}\le d$. So for even $d$ with $d_0\le d\le(1-c_{gap})D_k$ the condition of Lemma~J.k holds. This gives the standing assumption along every subsequence of a tail.
+
+\emph{Step 3: assertion L.} Inputs 2 and 3 give D.17, D.19 and D.20 along every subsequence of the tail. Input 4 gives $\mathrm{Lo}$ at $D_k$ for large $k$.
+
+\emph{Step 4: assertion P.} Input 5 gives G.17. Input 6 gives $\mathrm P$ at $D_k$ for large $k$. Neither $\mathrm{Lo}$ nor $\mathrm F$ at $D_k$ is used.
+
+\emph{Step 5: assertion F.} Pass to the tail on which $\mathrm{Lo}$ holds at $D_k$. Inputs 2, 3 and 5 give D.17, D.19, D.20 and G.20. Input 7 gives $\mathrm F$ at $D_k$ for large $k$. Assertion P at $D_k$ is not used.
+
+So $D_k$ is good for large $k$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{J.n}\begin{remark}[why the argument is not circular]\label{J.n}
+For a fixed $D$ the proof uses the statements in the order
+\[
+\mathrm{Pre}(D)\to\{\text{D.17, D.19, D.20 at }D\}\to\mathrm{Lo}(D)\to\mathrm F(D),\qquad
+\mathrm{Pre}(D)\to\text{G.17}\to\mathrm P(D).
+\]
+Everything else that enters has a smaller size. The assertions are used at sides at most $(1-c_{gap})D$. The tori have side at most $D$. The hypotheses for a torus of side $d$ use the assertions only at sides at most $C_Kd^{e_9}$, which is less than $(1-c_{gap})D$ for large $d$, and for the anchor. The anchor torus of side $R\le\theta d\le d/8$ is used only through Lemma~J.i. That lemma needs the assertions at sides at most $R/2$ and no statement of Part H at another size. The number $L_1(n)$ is defined by an implication, not by the truth of the assertions. So it can be fixed before the induction starts. The number $e(n)$ is fixed after $L_1(n)$ and before $\eps$.
+\lean{FH.\allowbreak{}J.\allowbreak{}SideInputs,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}TorusInputs,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}L₁\_\allowbreak{}spec,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}supply\_\allowbreak{}G14,\allowbreak{}FH.\allowbreak{}J.\allowbreak{}steps}
+\end{remark}
+
+\nolean{The induction is over real sides, not over integers, so there may be no smallest bad side. Lemma~J.l replaces it by a bad side below which, up to a fixed factor, every side is good.}
+
+\subsection*{J.5. The assertions of the paper satisfy the hypotheses}
+
+\renewcommand{\thetheorem}{J.o}\begin{definition}[the interval of chemical potentials and the reading of the assertions]\label{J.o}
+Fix the model of Parts A to C, a valid list $F$, and admissible tuples $q(n)$ with $D_f(n)\to\infty$. Let $p_\infty(\mu)$ be the pressure of the model at $(\eps,\mu)$, that is its limit over even tori. For each $(\eps,\mu)$ for which there is one, fix one number $m$ with $p_\infty(\mu)+m(\mu'-\mu)\le p_\infty(\mu')$ for all $|\mu'|\le1$. We call it the slope at $\mu$. Put $\nu=2m$ and $p=2\tau p_\infty(\mu)$. The interval at side $D$ is
+\[
+|\mu|\le c_\mu\eps_0\bigl(1+D^{-\delta_\mu}\bigr).
+\]
+The radii of the prefix are $R_j=R_0\varrho^j$, and the prefix of $D$ has $J(D)$ stages, where $J(D)$ is the least $j$ with $(\log(2+D))^M<R_j$. The four assertions of Definition~J.g at $(n,\eps,D)$ are read with the prefix of $D$, at all $\mu$ in the interval at side $D$ that have a slope, each with this slope. The statement $\mathrm{Pre}$ also contains a bound for the change of prefix: for every $s$ with $\frac32D_f\le s\le(1-c_{gap})D$, replacing the prefix of $D$ by the prefix of $s$ changes the potential of every history on every cube of side $s$ by at most $\frac1{100}$. In Definition~J.g we take $e_9=\kappa_s/\xi_1$, and
+\[
+e'(n)=\min\bigl(\eps_0(n)^{4A},\,e^{-R_0(n)},\,\eps_m\bigr),\qquad A=5/\gamma.
+\]
+\lean{FHG.\allowbreak{}InI,\allowbreak{}FHG.\allowbreak{}prm,\allowbreak{}FHG.\allowbreak{}Sub,\allowbreak{}FHG.\allowbreak{}Rj,\allowbreak{}FHG.\allowbreak{}Jd,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}As,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}To,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}Kof,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}Chof}
+\end{definition}
+
+\renewcommand{\thetheorem}{J.p}\begin{proposition}[the inputs hold]\label{J.p}
+For the constants of Proposition~J.f, the assertions of Definition~J.o satisfy the torus inputs with $b_1=1024$, and they satisfy the inputs at a side.
+\lean{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}torusInputs,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}J\_\allowbreak{}from,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}side\_\allowbreak{}from}
+\end{proposition}
+\begin{leanproof}{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}torusInputs,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}J\_\allowbreak{}from,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}F19\_\allowbreak{}at,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}hyp14\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}step1\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}step4\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}step6a\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}step6b\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}step7\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}step8\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}dens\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}side\_\allowbreak{}from,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}localTop\_\allowbreak{}of\_\allowbreak{}half}
+We list the source of each input.
+
+\emph{Torus inputs.} Input 1 is Proposition~F.19, in the form where the constants may depend on the tuple but not on $\eps$ or on the slope. Inputs 2 and 3 are Theorems~G.9 and G.10. For Theorem~G.10 the bounds of Theorem~C.11 are also needed at the last stages of the prefix. They follow from the assertions at sides up to half the side of the torus. Input 4 is Part H. It also uses Theorem~C.11 for the prefix at that side.
+
+\emph{Input 1 at a side} is Theorem~C.11. It uses the assertions at the sides in $[\frac32D_f,(1-c_{gap})D]$, read with the prefix of $D$.
+
+\emph{Input 2} is Theorem~D.17, and \emph{input 3} consists of Theorem~D.19 and Theorem~D.20. They are used in this form: every subsequence has a further subsequence and a density $Q$, convex with $c_q|z|^2\le Q(z)\le C_q|z|^2$, for which the three statements hold at all prices.
+
+\emph{Input 4} is the last claim of Lemma~F.1. The constant of the first claim is at most $C_{adm}$ by the choice of $C_{adm}$.
+
+\emph{Input 5.} The hypotheses of Theorem~G.14 come from Lemma~J.k and from the property $\mathcal E_2$ of Part G with $\eps_2\le\eps_2^*$, which holds by the choice of $R_0$. Theorem~G.17 is used for cubes of side $vD$ with $v\in[\frac12,1]$ and with $\frac{C_1}4$, $\frac{C_2}4$ and an additive loss $\frac1{100}$. It is proved with the prefix of $vD$, and the loss pays for the change to the prefix of $D$. Here $C_1=8C_{per}$ is used. Theorem~G.20 gives the sharp upper bound with the density $Q$.
+
+\emph{Input 6} is Theorem~F.20 with $v=1-Ad$. Since $Ad\le\frac14$, this lies in $[\frac12,1]$.
+
+\emph{Input 7} is Theorem~F.22.
+
+The assertions at a prior side $s$ are proved with the prefix of $s$. In Part F they are used with the prefix of $D$. Part C bounds the effect of the change of prefix. It is the source of the additional losses $\frac1{100}$ in the definition of S-prior in Part F.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{J.q}\begin{theorem}[what Part H delivers]\label{J.q}
+Let the local model come from a root $r$ of Part A. Then there are $C_T\ge0$, $c>0$, $C_\beta$, $C_{tr}\ge0$ and $\eps_H>0$ with the following property. For every $0<\eps<\eps_H$ there is $\Lambda_\eps$ such that for every even $L\ge\Lambda_\eps$ there is $\mu$ with $|\mu|\le1$ satisfying both statements below. Here $N=L^2$ and $h_N=N^{-3/4}$.
+\begin{enumerate}
+\item There is an allowed inverse temperature $\beta$ with $cN^3\le\beta\le C_\beta N^3$ such that for both $j$
+\[
+\frac1\beta\log\frac{Z^{(2)}_\beta(H_\mu-h_NJ_j)}{Z_\beta(H_\mu)^2}\le C_TNh_N^2 .
+\]
+Here $Z^{(2)}_\beta$ is the partition function of two copies, $J_j$ is the $j$-th joint pair field on two copies, and $\beta$ is allowed if it is $2\tau Lk$ for an integer $k>0$.
+\item The lowest energy of $H_\mu$ in the sector with $\frac32L^2$ electrons of each spin exceeds the lowest energy of $H_\mu$ over all sectors by at most $C_{tr}/N$.
+\end{enumerate}
+\lean{FH.\allowbreak{}HI.\allowbreak{}HInput,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}InputAt,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}HT1at,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}H1at,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}TrialAt,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}R3G.\allowbreak{}left\_\allowbreak{}of}
+\end{theorem}
+\begin{leanproof}{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}R3G.\allowbreak{}left\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}X.\allowbreak{}HInput\_\allowbreak{}all,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}X.\allowbreak{}HInput\_\allowbreak{}from,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}X.\allowbreak{}top\_\allowbreak{}of\_\allowbreak{}J2,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}X.\allowbreak{}win,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}X.\allowbreak{}fill21}
+Choose the constants as in Proposition~J.f, up to item 11. By Proposition~J.p, Proposition~J.2 gives an index $n$. Let $0<\eps<\min(e(n),e_s)$, with $e_s$ from item 14 there.
+
+Let $L$ be even, $L\ge D_f(n)$ and $L\ge L_1(n)$, and let $|\mu|\le c_\mu\eps_0(n)$. Every side in $[D_f(n),\frac L2]$ is good, and $L_1(n)$ has the property of Lemma~J.i. So Theorem~G.10 holds on the torus of side $L$. Since the side $L$ itself is good, the prefix of $L$ satisfies the bounds of Theorem~C.11. The threshold for $L$ found here depends neither on $\eps$ nor on $\mu$.
+
+These two facts are the hypotheses of H.1, H.14, H.15 and H.16. So these statements hold for all $|\mu|\le c_\mu\eps_0(n)$, an interval that does not shrink with $\eps$ or $L$. By the choice of $D_f(n)$ and (J9), its half-length is less than $1$.
+
+Item H.21 takes these four statements on one common interval and finds, for small $\eps$ and large even $L$, a $\mu$ in the interval with the second property. Its constant $C_{tr}$ was fixed before the interval; only its threshold for $\eps$ depends on it. The first property is H.1 at the same $\mu$.
+\end{leanproof}
+
+\subsection*{J.6. Deduction of Theorem~0.1}
+
+\renewcommand{\thetheorem}{J.r}\begin{proposition}[order in the averaged ground state]\label{J.r}
+Let the local model come from a root $r$ of Part A. Let $\rho_L$ be the uniform average over the space of lowest energy in the sector with $\frac32L^2$ electrons of each spin. Let $D_x$ be the local pair operator of Part A and $\hat D=\sum_xD_x$. There is $\eps_s>0$ such that for $0<\eps<\eps_s$:
+\begin{enumerate}
+\item for each $a<0.21$ there is $\Lambda$ such that $L^{-4}\rho_L(\hat D^\dagger\hat D)\ge a$ for all even $L\ge\Lambda$;
+\item for each $a<0.09$ there is $\Lambda$ such that $\operatorname{Re}\rho_L(D_0^\dagger D_y)\ge a$ for all even $L\ge\Lambda$ and all $y$.
+\end{enumerate}
+\lean{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}16,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}I\_\allowbreak{}16\_\allowbreak{}of\textquotesingle{}}
+\end{proposition}
+\begin{leanproof}{FH.\allowbreak{}HR.\allowbreak{}I\_\allowbreak{}16\_\allowbreak{}of\textquotesingle{},\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}I\_\allowbreak{}5\_\allowbreak{}proof,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}wedge\_\allowbreak{}proof,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}hcov\_\allowbreak{}proof,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}R3G.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1\_\allowbreak{}of\_\allowbreak{}assumed}
+Theorem~J.q supplies the two inputs. The remaining hypotheses are the Lemmas~I.1 to I.3 and I.11 to I.15 of Part I. The argument that combines them is given there.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{J.s}\begin{theorem}[Theorem 0.1]\label{J.s}
+There is exactly one root $r$ of Part A, with $\frac1{1200}<r<\frac1{1000}$. For this $r$ there is $\eps_*>0$ such that for every $0<\eps<\eps_*$ and every $\eta>0$ there is $L_0$ with the following property. Let $L\ge L_0$ be even. Let $b$ be any orthonormal basis of the whole space of lowest energy in the sector with $\frac32L^2$ electrons of each spin. Then the average over $b$ satisfies
+\[
+\frac1{L^4}\,\bigl\langle\hat D^\dagger\hat D\bigr\rangle\ge0.21-\eta,\qquad
+\operatorname{Re}\bigl\langle D_0^\dagger D_y\bigr\rangle\ge0.09-\eta\quad\text{for every }y.
+\]
+For every $L\geq1$, every $r$ and every $\eps$ such a basis exists and has at least one element, where $\frac32L^2$ is rounded down if $L$ is odd.
+\lean{FH.\allowbreak{}Main.\allowbreak{}final,\allowbreak{}FH.\allowbreak{}S0.\allowbreak{}Full,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}isGround\_\allowbreak{}exists}
+\end{theorem}
+\begin{leanproof}{FH.\allowbreak{}Main.\allowbreak{}final,\allowbreak{}FH.\allowbreak{}Main.\allowbreak{}full,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}rhoL\_\allowbreak{}of\_\allowbreak{}ground,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}A1\_\allowbreak{}proof,\allowbreak{}FH.\allowbreak{}S0.\allowbreak{}root\_\allowbreak{}unique,\allowbreak{}FH.\allowbreak{}S0.\allowbreak{}uniqueRoot,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}R3G.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1\_\allowbreak{}of\_\allowbreak{}assumed,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1\_\allowbreak{}of\_\allowbreak{}compare}
+Let $r$ be a root. By Part A it gives a local model to which Proposition~J.r applies. The average over an orthonormal basis of the lowest eigenspace is the state $\rho_L$ and does not depend on the basis. Take $a=0.21-\eta$ and $a=0.09-\eta$. The number $\eps_*$ is the $\eps_s$ of Proposition~J.r. It is chosen before $\eta$. The root exists and is unique by Part A, so $\eps_*$ may be regarded as a single number.
+
+It remains to say where the statements used above are proved. The final chain needs the following.
+\begin{itemize}
+\item The inequalities of Part E for the limiting problem.
+\item The statements of Parts B, C and G on histories, cuts, prefixes and tori, and those of Part D at a fixed side.
+\item Those of Part F: Lemma~F.1, Lemma~F.6, Propositions~F.12, F.17 and F.19, and Theorems~F.20 and F.22.
+\item Those of Part H on tori.
+\end{itemize}
+Each of them is proved for the model with the constants of item 1 of Proposition~J.f. The rules for the prefix are proved from the bounds of Part C, and the statement H.13 is proved after them. So these proofs are used in one direction only.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{J.t}\begin{remark}[how the proofs of Parts C, G and H are joined]\label{J.t}
+Three groups of statements enter as separate theorems: a comparison of merged clusters in Part C, the rules for the prefix, which are the second and third steps in the proof of Theorem~G.10, and the statement behind H.13. For each group there is a function that says how large the constants of the prefix must be. The proof takes the maximum of these three functions and of a fourth one for the known facts about the model. It then derives, in this order: the bounds from the comparison; the known facts about the model; the rules; and H.13. Each step uses only earlier ones.
+\lean{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1\_\allowbreak{}of\_\allowbreak{}compare,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}needCompareU,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}lcb\_\allowbreak{}half,\allowbreak{}FH.\allowbreak{}RZ.\allowbreak{}known\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}P84R.\allowbreak{}needRules,\allowbreak{}FH.\allowbreak{}C86Q.\allowbreak{}Final.\allowbreak{}needH13\_\allowbreak{}of}
+\end{remark}
+
+\nolean{What is not claimed: a value or a lower bound for $\eps_*$; any statement at $\eps\ge\eps_*$; any statement for odd $L$ or for unequal numbers of up and down electrons; any statement about a single ground state when the lowest space has dimension larger than one, beyond the average; and any statement at positive temperature. The proof of Proposition~J.r also gives the constant $0.21$ for the correlation at large distance. That statement is not part of Theorem~0.1.}

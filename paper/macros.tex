@@ -1,0 +1,65 @@
+% Shared by main.tex, supplement.tex and combined.tex. Compile with pdfLaTeX.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[scaled=0.8]{DejaVuSansMono}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array,enumitem,xcolor,fancyvrb,newunicodechar}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{4em}
+% unique link targets for tagged equations
+\newcounter{eqanchor}\AddToHook{env/equation/begin}{\stepcounter{eqanchor}}\AddToHook{env/align/begin}{\stepcounter{eqanchor}}\AddToHook{env/gather/begin}{\stepcounter{eqanchor}}\AddToHook{env/multline/begin}{\stepcounter{eqanchor}}\renewcommand{\theHequation}{\arabic{eqanchor}.\arabic{equation}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{remark}[theorem]{Remark}
+% \lean{Name1, Name2}: the Lean declarations that state or prove what precedes.
+\definecolor{leancol}{RGB}{30,80,130}
+\newcommand{\lean}[1]{{\footnotesize\color{leancol}\,[\lnm{#1}]}}
+\newcommand{\lnm}[1]{{\ttfamily #1}}
+\newcommand{\um}[1]{\makebox[1.2ex]{$#1$}}
+% \nolean{sentences}: text with NO Lean counterpart (motivation, explanation, context). Flagged in the margin.
+\newcommand{\nolean}[1]{\leavevmode\marginpar{\footnotesize\color{red!70!black}$\circ$}#1}
+% \begin{leanproof}{Names} ... \end{leanproof}: a proof whose mathematical steps are those of the named declarations.
+\newenvironment{leanproof}[1]{\begin{proof}\lean{#1} }{\end{proof}}
+\newcommand{\eps}{\varepsilon}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\N}{\mathbb N}
+\newcommand{\up}{\uparrow}\newcommand{\dn}{\downarrow}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\ip}[2]{\langle#1,#2\rangle}
+% Unicode in Lean text
+\newunicodechar{→}{\um{\to}}
+\newunicodechar{×}{\um{\times}}
+\newunicodechar{ℕ}{\um{\mathbb N}}
+\newunicodechar{ℂ}{\um{\mathbb C}}
+\newunicodechar{ℝ}{\um{\mathbb R}}
+\newunicodechar{∧}{\um{\wedge}}
+\newunicodechar{∑}{\um{\Sigma}}
+\newunicodechar{∀}{\um{\forall}}
+\newunicodechar{ε}{\um{\varepsilon}}
+\newunicodechar{∃}{\um{\exists}}
+\newunicodechar{₀}{\um{_0}}
+\newunicodechar{₁}{\um{_1}}
+\newunicodechar{₂}{\um{_2}}
+\newunicodechar{₃}{\um{_3}}
+\newunicodechar{₄}{\um{_4}}
+\newunicodechar{₅}{\um{_5}}
+\newunicodechar{₆}{\um{_6}}
+\newunicodechar{₇}{\um{_7}}
+\newunicodechar{₈}{\um{_8}}
+\newunicodechar{₉}{\um{_9}}
+\newunicodechar{ᴴ}{\um{^{\scriptscriptstyle H}}}
+\newunicodechar{•}{\um{\bullet}}
+\newunicodechar{ᵥ}{\um{_v}}
+\newunicodechar{η}{\um{\eta}}
+\newunicodechar{∈}{\um{\in}}
+\newunicodechar{≤}{\um{\le}}
+\newunicodechar{≥}{\um{\ge}}
+\newunicodechar{⬝}{\um{\cdot}}
+\newunicodechar{⟨}{\um{\langle}}
+\newunicodechar{⟩}{\um{\rangle}}
+\newunicodechar{≠}{\um{\ne}}
+\newunicodechar{φ}{\um{\varphi}}
+\newunicodechar{μ}{\um{\mu}}
+\newunicodechar{′}{\um{'}}
+\newunicodechar{″}{\um{''}}
+\newunicodechar{γ}{\um{\gamma}}
+% appendices I, II, so that they are not confused with Parts A, B of the supplement
+\AddToHook{cmd/appendix/after}{\renewcommand{\thesection}{\Roman{section}}}

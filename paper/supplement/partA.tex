@@ -1,0 +1,590 @@
+\renewcommand{\thesection}{A}\section{From electrons to marked histories}\label{sec:A}
+
+\nolean{This Part fixes the electron model and turns the exact trace of the doubled model into an integral over ordinary paths of an XY model, decorated by rare and strongly suppressed marked configurations. The marked configurations carry the electron degrees of freedom outside the two selected levels of a plaquette, and all corrections to the effective spin model. Later Parts use only the statements collected here.}
+
+\subsection{The model and the ground average}
+
+\renewcommand{\thetheorem}{A.a}\begin{definition}[Fock space]\label{A.a}
+Let $M$ be a finite set of modes with a rank function $\mathrm{rk}:M\to\N$. The Fock space is $\C^{\mathcal P(M)}$, with one basis vector $\ket S$ for each $S\subset M$. The annihilation operator of $m\in M$ is
+\[
+ c_m\ket S=(-1)^{\#\{k\in S:\ \mathrm{rk}\,k<\mathrm{rk}\,m\}}\ket{S\setminus\{m\}}\ \text{ if }m\in S,\qquad c_m\ket S=0\ \text{ if }m\notin S,
+\]
+and $c_m^\dagger$ is its conjugate transpose.
+\lean{FH.\allowbreak{}A.\allowbreak{}before,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}ann,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}cre,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}Op}
+\end{definition}
+
+\renewcommand{\thetheorem}{A.b}\begin{lemma}[anticommutation relations]\label{A.b}
+For every $m$, $c_mc_m^\dagger+c_m^\dagger c_m=1$. If $\mathrm{rk}$ is injective and $m\ne k$, then $c_mc_k+c_kc_m=0$ and $c_mc_k^\dagger+c_k^\dagger c_m=0$.
+\lean{FH.\allowbreak{}A.\allowbreak{}car\_\allowbreak{}same,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}car\_\allowbreak{}ann,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}car\_\allowbreak{}mixed}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}A.\allowbreak{}before\_\allowbreak{}erase,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}before\_\allowbreak{}insert,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}ann\_\allowbreak{}mul\_\allowbreak{}apply,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}cre\_\allowbreak{}mul\_\allowbreak{}apply,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}sgn}
+Compare matrix entries. For $m=k$ exactly one of the two products acts on $\ket S$, and the sign occurs squared. For $m\ne k$ both orders lead to the same basis vector. Removing or inserting the mode of smaller rank changes by one the number of occupied modes below the other. Exactly one of the two modes has smaller rank, so the two orders differ by a factor $-1$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{A.c}\begin{definition}[Hamiltonian]\label{A.c}
+Let $L\ge1$. The plaquettes are the points $x$ of the torus $\Z_L^2$, and $N=L^2$. A plaquette has four sites $j\in\Z_4$ and two spins, so eight modes $(x,j,\sigma)$. They are ordered by $16(x_1L+x_2)+2j+[\sigma=\dn]$ with $0\le x_1,x_2<L$, which is injective. Put $n_{xj\sigma}=c^\dagger_{xj\sigma}c_{xj\sigma}$ and
+\[
+ h^{\rm raw}_x=-\sum_{j\in\Z_4}\sum_\sigma\big(c^\dagger_{xj\sigma}c_{x,j+1,\sigma}+\text{h.c.}\big)+2\sum_{j}n_{xj\up}n_{xj\dn}.
+\]
+For $r\in\R$ let
+\[
+ T_{ij}=\tfrac14+\tfrac r{\sqrt8}\big(1_{j=i+2}-1_{j=i}\big),\qquad
+ W_{xy}=-\sum_\sigma\sum_{i,j}T_{ij}\big(c^\dagger_{xi\sigma}c_{yj\sigma}+\text{h.c.}\big).
+\]
+The matrix $T$ is real and symmetric, and $W_{xy}=W_{yx}$. The electron Hamiltonian is
+\[
+ H^{\rm el}_L(r,\eps)=\sum_xh^{\rm raw}_x+\eps\sum_x\big(W_{x,x+(1,0)}+W_{x,x+(0,1)}\big).
+\]
+The pair operator of a plaquette is
+\[
+ D_x=\sum_{j\in\Z_4}(-1)^j\big(c_{xj\up}c_{x,j+1,\dn}-c_{xj\dn}c_{x,j+1,\up}\big).
+\]
+\lean{FH.\allowbreak{}A.\allowbreak{}hraw,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}TT,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}TT\_\allowbreak{}symm,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}WW,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}WW\_\allowbreak{}symm,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}rkM\_\allowbreak{}inj,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}rTor\_\allowbreak{}inj,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}lay1,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}step,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}Hel,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}DD}
+\end{definition}
+
+\nolean{So the on-site repulsion is $U=2$ in units of the hopping along the perimeter of a plaquette. The sum over links runs over pairs (point, direction). For $L=2$ two plaquettes are joined by two such links and their bond is counted twice. This has no effect on the theorem, which concerns large $L$.}
+
+\renewcommand{\thetheorem}{A.d}\begin{definition}[ground average]\label{A.d}
+The sector $\mathcal S_L$ consists of the vectors supported on basis states with exactly $\lfloor3L^2/2\rfloor$ up electrons and $\lfloor3L^2/2\rfloor$ down electrons. For even $L$ the integer part has no effect. Let $E$ be the least eigenvalue of $H^{\rm el}_L(r,\eps)$ that has a nonzero eigenvector in $\mathcal S_L$. A \emph{ground basis} is an orthonormal basis $b_1,\dots,b_n$ of the whole space $\{v\in\mathcal S_L:\ H^{\rm el}_Lv=Ev\}$. The ground average of an operator $A$ is
+\[
+ \langle A\rangle=\frac1n\sum_{i=1}^n\ip{b_i}{Ab_i}.
+\]
+\lean{FH.\allowbreak{}A.\allowbreak{}sector,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}cnt,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}eig,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}Lowest,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}ONB,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}IsGround,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}expect}
+\end{definition}
+
+\renewcommand{\thetheorem}{A.e}\begin{lemma}[existence of the ground average]\label{A.e}
+For every $L\ge1$ and all real $r,\eps$ there are $n\ge1$ and a ground basis $b_1,\dots,b_n$.
+\lean{FH.\allowbreak{}AR.\allowbreak{}isGround\_\allowbreak{}exists}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}AR.\allowbreak{}isGround\_\allowbreak{}exists,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}Hel\_\allowbreak{}herm,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}Hel\_\allowbreak{}sh,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}lowest\_\allowbreak{}exists,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}onb\_\allowbreak{}exists}
+The matrix $H^{\rm el}_L$ is Hermitian and conserves the number of electrons of each spin, so it maps $\mathcal S_L$ to itself. There are $4L^2$ modes of each spin and $\lfloor3L^2/2\rfloor\le4L^2$, so $\mathcal S_L\ne0$. The function $v\mapsto\ip v{H^{\rm el}_Lv}$ is continuous on the compact unit sphere of $\mathcal S_L$ and has a minimiser. The minimiser is an eigenvector, and its eigenvalue is the least one in $\mathcal S_L$. The eigenspace is finite dimensional and nonzero, so it has a finite orthonormal basis with at least one element.
+\end{leanproof}
+
+For every operator $A$ the sum $\sum_i\ip{b_i}{Ab_i}$ is the same for every ground basis. \lean{FH.\allowbreak{}AR.\allowbreak{}ground\_\allowbreak{}value\_\allowbreak{}indep}
+\nolean{This is proved in the library, but the main theorem does not use it: the theorem is stated for every ground basis.}
+
+\subsection{The local problem}
+
+\renewcommand{\thetheorem}{A.f}\begin{definition}[local data and second-order entries]\label{A.f}
+On one plaquette let $E_2,E_4$ be the least eigenvalues of $h^{\rm raw}$ with $2$ and with $4$ electrons. Let $\ket2,\ket4$ be corresponding eigenvectors with real coordinates and norm one. Put $\mu_{\rm at}=(E_4-E_2)/2$ and
+\[
+ h_x=h^{\rm raw}_x-E_2-\mu_{\rm at}(N_x-2),
+\]
+where $N_x$ is the number of electrons at $x$. For two plaquettes $x=0$, $y=1$ and $a,b,a',b'\in\{2,4\}$ the number $v$ is called the entry $v_{a'b',ab}(r)$ if there is a vector $z$ with
+\[
+ (h_0+h_1)z=W_{01}\ket{ab},\qquad v=-\ip{W_{01}\ket{a'b'}}{z}.
+\]
+Let $V(r)=v_{22,22}+v_{44,44}-v_{24,24}-v_{42,42}$ and $J(r)=v_{42,24}$. A real number $r$ is a \emph{root} if $\frac1{1200}<r<\frac1{1000}$ and there are local data with $V(r)=0$.
+\lean{FH.\allowbreak{}A.\allowbreak{}Loc,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}Loc.\allowbreak{}OK,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}hh,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}two,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}SecOrd,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}IsV,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}IsJ,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}IsRoot}
+\end{definition}
+
+\renewcommand{\thetheorem}{A.1}\begin{lemma}[local numbers]\label{A.1}
+There are local data $(E_2,E_4,\ket2,\ket4)$ with the following properties.
+\begin{enumerate}
+\item[0.] Both levels are simple: every eigenvector of $h^{\rm raw}$ with $2$ electrons and eigenvalue $E_2$ is a multiple of $\ket2$, and every one with $4$ electrons and eigenvalue $E_4$ is a multiple of $\ket4$.
+\item[1.] The kernel of $h$ is the span of $\ket2$ and $\ket4$. Both vectors are annihilated by $S^+=\sum_jc^\dagger_{j\up}c_{j\dn}$ and by $N_\up-N_\dn$. Every eigenvalue of $h$ is $0$ or larger than $0.0180$.
+\item[2.] $d_*=\bra2D\ket4$ is real, $|d_*|>2.71$ and $\big||d_*|-2.725820971188\big|<10^{-12}$.
+\item[3.] $V$ and $J$ are quadratic polynomials in $r$, valid for all real $r$. There is exactly one $r_*$ in $(\frac1{1200},\frac1{1000})$ with $V(r_*)=0$, and
+\[0.00090682904034<r_*<0.00090682904041.\]
+\item[4.] $J_*=J(r_*)$ satisfies $-2.0658118\cdot10^{-5}<J_*<-2.0658117\cdot10^{-5}$.
+\item[5.] There are real $v_0,f$ with $|v_0|<0.0174$, $|f|<0.0032$ such that at $r=r_*$
+\[
+ v_{ab,ab}=v_0+f(n_a+n_b)\qquad\text{for all four }(a,b),\quad n_2=0,\ n_4=1.
+\]
+\end{enumerate}
+\lean{FH.\allowbreak{}A.\allowbreak{}A\_\allowbreak{}1,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}A\_\allowbreak{}1\_\allowbreak{}proof}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}HX.\allowbreak{}A\_\allowbreak{}1\_\allowbreak{}proof,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}exists\_\allowbreak{}loc,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}one,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}near,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}A1.\allowbreak{}posP,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}A1.\allowbreak{}LT\_\allowbreak{}pos,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}A1.\allowbreak{}ckP,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}A1.\allowbreak{}ckL,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}A1.\allowbreak{}ckV2,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}A1.\allowbreak{}ckR2,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}A1.\allowbreak{}ckR4,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}A1.\allowbreak{}ckN2,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}gapS,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}simple2,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}simple4,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}kernel,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}eig\_\allowbreak{}gap,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}singlet,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}dstar\_\allowbreak{}num,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}val,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}num22,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}num44,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}num24,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}numJ,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}A1.\allowbreak{}r220,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}A1.\allowbreak{}z220,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}A1.\allowbreak{}q2200,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}vEnt\_\allowbreak{}sw,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Vpoly,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}root\_\allowbreak{}ex,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}root\_\allowbreak{}uniq,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}root\_\allowbreak{}num,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}items35}
+\emph{Exact arithmetic.} A vector with integer coordinates on the Fock space of one or two plaquettes is stored as a binary tree. Level $k$ of the tree is the occupation of mode $k$. The operations on trees are proved to be the fermion operators $c_m$, $c_m^\dagger$, their sums and products. Every numerical claim below is an identity or inequality between integers, evaluated by the kernel of the proof assistant. No floating point number and no compiled code enters.
+
+\emph{One plaquette.} The proof contains integer vectors $\mathsf V_2,\mathsf V_4$ and integers $\mathsf e_2,\mathsf e_4$, all at scale $2^{100}$, which approximate the ground vectors and energies. Write $V_a=2^{-100}\mathsf V_a$ and $e_a=2^{-100}\mathsf e_a$. It also contains a list of integer vectors $\ell_i$ at scale $2^{40}$. The checked statement is that the integer matrix which is $2^{201}$ times
+\[
+ h^{\rm raw}-e_2-0.01805-\tfrac{e_4-e_2}2(N-2)+V_2V_2^{T}+V_4V_4^{T}
+\]
+equals $2^{121}\sum_i\ell_i\ell_i^T$ up to a matrix whose squared entries sum to at most $2^{350}$. The sum of squares is nonnegative. The error is far below $10^{-5}\cdot2^{201}$. Hence for every vector $w$
+\[
+ (e_2+0.01804)\|w\|^2+\tfrac{e_4-e_2}2\big(\ip w{Nw}-2\|w\|^2\big)\le\ip w{h^{\rm raw}w}+|\ip{V_2}w|^2+|\ip{V_4}w|^2 .
+\]
+In the sector with $2$, respectively $4$, electrons only one of the last two terms survives. So the part of the spectrum orthogonal to the approximate vector is far from $e_a$.
+
+\emph{From approximate to exact.} Let $\delta=2^{-90}$. The residuals $\|h^{\rm raw}V_a-e_aV_a\|$ and $|\|V_a\|^2-1|$ are at most $\delta$. The spectral estimate gives $|E_a-e_a|\le8\delta$, and $\|\ket a-\sigma_aV_a\|\le800\,\delta$ with a sign $\sigma_a$. Existence of real normalised ground vectors follows from the reality of $h^{\rm raw}$. A second eigenvector in the same sector and orthogonal to $\ket a$ would contradict the displayed inequality, which is item~0. The same inequality for $h$ gives $\ip w{hw}\ge0.01802\|w\|^2$ for $w\perp\ket2,\ket4$. Together with $h\ket2=h\ket4=0$ this gives the kernel and the gap of item~1. For the spin statement, $S^+$ commutes with $h^{\rm raw}$ and with $N$, and $[N_\up,S^+]=S^+$. These are again checked identities. By simplicity $S^+\ket a$ is a multiple of $\ket a$. The vector $\ket a$ lies in the sector with equal numbers of up and down electrons and $S^+\ket a$ does not, so $S^+\ket a=0$. For item~2 one computes $\ip{V_2}{DV_4}$ exactly and adds the error of the vectors.
+
+\emph{Two plaquettes.} Put $\ell=r/\sqrt8$. Then $W$ is affine in $\ell$. For each needed pair $ab$ the proof contains integer vectors which solve $(h_0+h_1)z=W\ket{ab}$ approximately, for the constant and the linear part in $\ell$. A direct check bounds the residuals. The resolvent of $h_0+h_1$ off its kernel has norm at most $1/0.018$, and for $|\ell|\le10^{-3}$ one has $\|W\|\le64$. So the exact entry differs from the computed one by at most $10^{-17}$. This gives, for $|\ell|\le10^{-3}$ and with total error at most $2\cdot10^{-17}$ in each line,
+\begin{align*}
+ v_{22,22}&=-0.0173852271597\ldots-0.0796451898\ldots\,\ell^2,\\
+ v_{44,44}&=-0.0236585605455\ldots-6.1554499091\ldots\,\ell^2,\\
+ v_{24,24}&=-0.0205015435178\ldots-201.0927092345\ldots\,\ell^2,\\
+ v_{42,24}&=-200.9693796278\ldots\,\ell^2 .
+\end{align*}
+The exchange of the two plaquettes gives $v_{42,42}=v_{24,24}$.
+
+\emph{Items 3 to 5.} The entries are quadratic in $r$ because $W$ is affine in $r$ and $h_0+h_1$ does not depend on $r$. The numbers above show $V(1/1200)<0<V(1/1000)$, so there is a zero by the intermediate value theorem. On the interval $V$ is, up to $10^{-16}$, a constant plus a positive multiple of $r^2$. This locates every zero to the digits stated, and a quadratic polynomial with these values has only one zero there. Insert the bounds for $r_*$ in $v_{42,24}$ to get item~4. For item~5 put $v_0=v_{22,22}$ and $f=v_{24,24}-v_{22,22}$. The formula holds for $(2,2)$, $(2,4)$ and $(4,2)$. For $(4,4)$ it is the equation $V(r_*)=0$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{A.g}\begin{lemma}[the root]\label{A.g}
+There is exactly one root in the sense of Definition~A.f.
+\lean{FH.\allowbreak{}S0.\allowbreak{}uniqueRoot}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}S0.\allowbreak{}uniqueRoot,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}exists\_\allowbreak{}root,\allowbreak{}FH.\allowbreak{}S0.\allowbreak{}root\_\allowbreak{}unique,\allowbreak{}FH.\allowbreak{}S0.\allowbreak{}phase,\allowbreak{}FH.\allowbreak{}S0.\allowbreak{}sec\_\allowbreak{}tr}
+Existence is item~3 of Lemma~A.1. For uniqueness let $r$ be a root for some local data. By simplicity the ground vectors of these data and those of Lemma~A.1 agree up to factors of modulus one, and the energies agree. A diagonal entry $v_{ab,ab}$ does not change if $\ket a$ and $\ket b$ get such factors. So $V(r)=0$ also holds for the data of Lemma~A.1, and $r=r_*$ by the uniqueness there.
+\end{leanproof}
+
+From now on $r=r_*$, and
+\[
+ t=\eps^2,\qquad a_*=2|J_*|,\qquad g_*=\frac{0.018}{a_*}.
+\]
+Energies divided by $a_*t$ are said to be in exchange units. The operators are also written on the space of functions $\Z_L^2\to\{0,1\}^{8}$ of occupation numbers. This is the Fock space of Definition~A.a with the same order of the modes, and $H^{\rm el}_L$ is the same matrix.
+\lean{FH.\allowbreak{}HI.\allowbreak{}Local.\allowbreak{}aStar,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Local.\allowbreak{}g,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Hel,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}tr\_\allowbreak{}Hel}
+
+\renewcommand{\thetheorem}{A.h}\begin{lemma}[the form in which the local numbers are used]\label{A.h}
+Let $r$ be a root. There are real vectors $\ket2,\ket4$ on one plaquette, real numbers $E_2,E_4,d_*,v_0,f,J_*$ and a number $\tau>0$ such that $\ket2,\ket4$ are orthonormal, $\ket2$ has one up and one down electron, $\ket4$ has two of each, $h^{\rm raw}\ket a=E_a\ket a$, and
+\begin{gather*}
+ \ip v{hv}\ge0.018\,\|v\|^2\ \text{ for } v\perp\ket2,\ket4,\qquad \bra2D\ket4=d_*,\quad 2.71<d_*\le8,\\
+ v_{ab,ab}=v_0+f(n_a+n_b),\qquad v_{42,24}=J_*,\qquad -2.0658118\cdot10^{-5}<J_*<-2.0658117\cdot10^{-5}.
+\end{gather*}
+\lean{FH.\allowbreak{}HI.\allowbreak{}Local,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Local.\allowbreak{}Good,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}A1\_\allowbreak{}proof}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}HX.\allowbreak{}A1\_\allowbreak{}proof,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}one,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}num22,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}num24,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}numJ,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}vEnt\_\allowbreak{}sw}
+These are the statements of the proof of Lemma~A.1 for the given root. The sign of $\ket4$ is chosen so that $d_*>0$. This changes no diagonal entry and leaves $v_{42,24}$ fixed, since $\ket4$ occurs once on each side. The number $\tau$ is not restricted by the lemma. The proof takes $\tau=1$.
+\end{leanproof}
+
+\nolean{All later statements hold for every set of data with the properties in Lemma~A.h, which we call good data. The bounds on $v_0$ and $f$ in Lemma~A.1 are not needed later: the constants below may depend on these two numbers.}
+
+\subsection{Assigned interactions and the cancelling generator}
+
+An \emph{interaction} on the torus is a family $\Phi=(\Phi_X)$ of operators indexed by the sets $X$ of plaquettes. Its sum is ${\rm tot}\,\Phi=\sum_X\Phi_X$. For $f:\N\to[0,\infty)$ write $\|\Phi\|_f\le c$ if $\sum_{X\ni x}f(|X|)\,\|\Phi_X\|\le c$ for every $x$. The commutator family is $[\Psi,\Phi]_Z=\sum[\Psi_Y,\Phi_X]$ over the pairs with $Y\cap X\ne\emptyset$ and $Y\cup X=Z$.
+\lean{FH.\allowbreak{}HX.\allowbreak{}tot,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Nm,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}br}
+
+\renewcommand{\thetheorem}{A.2}\begin{lemma}[one commutator]\label{A.2}
+Let $f\ge0$ be nondecreasing and $s,c\ge0$. Suppose $\|\Psi\|_1\le s$, that $\Psi_Y\ne0$ only for $|Y|\le4$, and that $\sum_{X\ni x}(|X|+4)f(|X|+3)\|\Phi_X\|\le c$ for every $x$. Then $\|[\Psi,\Phi]\|_f\le4sc$.
+\lean{FH.\allowbreak{}HX.\allowbreak{}Nm\_\allowbreak{}br}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}HX.\allowbreak{}Nm\_\allowbreak{}br}
+Fix $x$. Each commutator costs a factor $2$, and $|Y\cup X|\le|X|+3$ when $Y$ meets $X$. If $x\in X$, sum first over the sets $Y$ that meet $X$. Their norms add up to at most $|X|\,s$, and the sum over $X\ni x$ of $|X|f(|X|+3)\|\Phi_X\|$ is at most $c$. If $x\in Y$, sum first over the sets $X$ that contain one of the at most $4$ points of $Y$. For each point this gives at most $c/4$. Then sum over $Y\ni x$. Both cases give at most $2sc$.
+\end{leanproof}
+
+Let $p_x$ be the projection onto the span of $\ket2,\ket4$ at $x$. For a set $X$ put $P_X=\prod_{x\in X}p_x$ and $Q_X=1-P_X$. A plaquette \emph{succeeds} on the range of $p_x$ and \emph{fails} on its complement. Let $R_X$ be the inverse of $\sum_{x\in X}h_x$ on the complement of its kernel, and zero on the kernel. For an operator $A$ put
+\[
+ \operatorname{off}_XA=P_XAQ_X+Q_XAP_X,\qquad S_X(A)=R_XAP_X-P_XAR_X .
+\]
+\lean{FH.\allowbreak{}HI.\allowbreak{}Local.\allowbreak{}PX,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Local.\allowbreak{}QX,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Local.\allowbreak{}RX,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Local.\allowbreak{}offX,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Local.\allowbreak{}SX}
+
+\renewcommand{\thetheorem}{A.3}\begin{lemma}[the cancelling generator]\label{A.3}
+Let the data be good. If $A$ is even and supported in $X$, then
+\[
+ \Big[S_X(A),\sum_xh_x\Big]=-\operatorname{off}_XA,
+\]
+the sum running over all plaquettes. For every $A$ one has $\|S_X(A)\|\le112\,\|A\|$.
+\lean{FH.\allowbreak{}PB.\allowbreak{}A3,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}SX\_\allowbreak{}le}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}PB.\allowbreak{}A3,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}SX\_\allowbreak{}H0,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}RX\_\allowbreak{}alg,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}SX\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}A\_\allowbreak{}3\_\allowbreak{}comm}
+Let $k=\sum_{x\in X}h_x$. The terms $h_x$ with $x\notin X$ commute with $S_X(A)$, because $S_X(A)$ is even and supported in $X$. Moreover $kP_X=P_Xk=0$ and $kR_X=R_Xk=Q_X$. Hence $S_X(A)k-kS_X(A)=-P_XAQ_X-Q_XAP_X$. The gap gives $k\ge0.018$ on the range of $Q_X$, so $\|R_X\|\le1/0.018$. The triangle inequality for the two terms gives $2/0.018<112$.
+\end{leanproof}
+
+\subsection{The two rotations}
+
+A link $e$ of the torus joins $e^-$ to $e^+$, its neighbour in one of the two positive directions. Write $W_e$ for the hopping on $e$ and also $e$ for the set $\{e^-,e^+\}$. Put
+\begin{gather*}
+ S_{1,e}=S_e(W_e),\quad S_1=\sum_eS_{1,e},\qquad A_2(e,e')=\big[S_{1,e},\,W_{e'}-\tfrac12\operatorname{off}_{e'}W_{e'}\big],\\
+ S_2=\sum_{e\cap e'\ne\emptyset}S_{e\cup e'}\big(A_2(e,e')\big),\qquad U=e^{\eps^2S_2}e^{\eps S_1}.
+\end{gather*}
+The operators $S_1,S_2$ are skew-adjoint and $U$ is unitary. The symmetric charge is $Q=\frac12(N_\up+N_\dn)-N$, and $S^{\rm tot}=N_\up-N_\dn$. The rotated Hamiltonian in exchange units is
+\begin{align*}
+ \widehat H&=\frac1{a_*\eps^2}\Big[U\big(H^{\rm el}-NE_2-2\mu_{\rm at}Q\big)U^\dagger-\eps^2\big(2Nv_0+4fQ\big)\Big],\\
+ H_\mu&=\widehat H-\mu Q .
+\end{align*}
+\lean{FH.\allowbreak{}HI.\allowbreak{}We,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}S1e,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}S1,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}A2,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}S2,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Urot,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Qop,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Sop,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Hhat,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Hmu}
+
+\nolean{The first rotation removes the part of the hopping that connects successful pairs of plaquettes to failed ones. The second removes the same part of the terms of second order. The numbers $v_0$ and $f$ are subtracted because they multiply conserved quantities.}
+
+\renewcommand{\thetheorem}{A.4}\begin{lemma}[the two rotations]\label{A.4}
+For good data there are $C\ge0$ and $\eps_1\in(0,1]$ such that for all $0<\eps<\eps_1$ and all $L\ge1$
+\begin{multline*}
+ U\Big(\sum_xh_x+\eps\sum_eW_e\Big)U^\dagger=\sum_xh_x+\eps\sum_e\big(W_e-\operatorname{off}_eW_e\big)\\
+ +\eps^2\sum_{(e,e')}\big(A_2(e,e')-\operatorname{off}'A_2(e,e')\big)+{\rm tot}\,\mathsf V,
+\end{multline*}
+where $\operatorname{off}'A_2(e,e')=\operatorname{off}_{e\cup e'}A_2(e,e')$ if $e\cap e'\neq\emptyset$ and $0$ otherwise. Each $\mathsf V_X$ is even, supported in $X$, Hermitian, conserves both electron numbers, $\mathsf V_\emptyset=0$, and
+\[
+ \sum_{X\ni x}2^{|X|}\,\|\mathsf V_X\|\le C\eps^3\qquad\text{for every }x .
+\]
+There is also $C'\ge0$ with $\|UD_xU^\dagger-D_x\|\le C'\eps$ for all $0\le\eps\le1$, all $L$ and all $x$.
+\lean{FH.\allowbreak{}HX.\allowbreak{}SW,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}rot\_\allowbreak{}D}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}HX.\allowbreak{}SW,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}br1,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}br2,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}br1W,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}rotA,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}rotB,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Nm\_\allowbreak{}brn\textquotesingle{},\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Nm\_\allowbreak{}Sm,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}tail\_\allowbreak{}ex,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}gn1,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}gn2,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}rot\_\allowbreak{}D}
+Write $H_0=\sum_xh_x$, $W=\sum_eW_e$ and $O=\sum_e\operatorname{off}_eW_e$. By Lemma~A.3, $[S_1,H_0]=-O$. Expand $e^{\eps S_1}(H_0+\eps W)e^{-\eps S_1}$ to second order. The term of first order is $\eps(W-O)$. The term of second order is $\eps^2([S_1,W]-\frac12[S_1,O])=\eps^2\sum A_2(e,e')$. Pairs of disjoint links contribute zero. In the same way $[S_2,H_0]=-\sum\operatorname{off}'A_2$, so conjugation with $e^{\eps^2S_2}$ removes the off-diagonal part of the second order.
+
+The remainders are iterated commutators with $S_1$ or $S_2$, whose terms are assigned to at most $2$, respectively $4$, plaquettes. The norms of the terms of $S_1$ and $S_2$ are bounded by Lemma~A.3 and do not depend on $L$. The base of the weight is lowered once for each rotation, from $8$ to $4$ for the first and from $4$ to $2$ for the second. Under the lower base, $k$ commutators cost at most $k!$ times the $k$th power of a constant, because the sets grow by a bounded amount in each step. The factor $1/k!$ of the exponential series cancels $k!$. What remains is a geometric series, with a ratio of order $\eps$ for $S_1$ and of order $\eps^2$ for $S_2$. For $\eps<\eps_1$ both ratios are at most $\frac12$. The terms left over are of order $\eps^3$. After finitely many commutators the tail is one term assigned to the whole torus. For fixed $L$ it can be made as small as one likes by taking more commutators, so it does not affect the bound. For the last claim use that $e^{\eps S_1}$ and $e^{\eps^2S_2}$ are unitary. So conjugation with $e^{tS_i}$ changes $D_x$ by at most $|t|\,\|[S_i,D_x]\|$ in norm. Since $D_x$ is supported in one plaquette, only the terms of $S_i$ whose set contains $x$ contribute to this commutator, and their norms have a bound that does not depend on $L$. With $\|D_x\|\le8$ and $\eps^2\le\eps$ this gives the claim.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{A.i}\begin{lemma}[the second order on successes]\label{A.i}
+Let $L\ge3$, let the data be good, and let $b_x=\ket2\bra4$ at $x$. For links $e\ne e'$, $P_{e\cup e'}A_2(e,e')P_{e\cup e'}=0$. For $e=e'$ let $\varphi_e=v_0+f(q_{e^-}+q_{e^+})$ with $q_x=\frac12N_x-1$. Then
+\[
+ P_eA_2(e,e)P_e=\varphi_e-Q_e\varphi_eQ_e+J_*\big(b_{e^+}^\dagger b_{e^-}+b_{e^-}^\dagger b_{e^+}\big).
+\]
+\lean{FH.\allowbreak{}HX.\allowbreak{}PA2P\_\allowbreak{}ne,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}PA2P\_\allowbreak{}eq}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}HX.\allowbreak{}PA2P\_\allowbreak{}ne,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}PA2P\_\allowbreak{}eq,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}second\_\allowbreak{}order}
+A hop changes the parity of the electron number at both of its ends. The vectors $\ket2,\ket4$ are even. If $e\ne e'$, some plaquette is the end of exactly one of the two links, so the product changes the parity there and vanishes between successful states. For $e=e'$ one has $P_eW_eP_e=0$, and the definition of $S_e$ gives $P_eA_2(e,e)P_e=-P_eW_eR_eW_eP_e$. Its entries between the four states $\ket{ab}$ are the numbers $v_{a'b',ab}$ of Definition~A.f. Electron number and parity leave only the diagonal entries and the exchange $v_{42,24}=v_{24,42}=J_*$. The diagonal entries are $v_0+f(n_a+n_b)$ by Lemma~A.h, and $q=n_a$ on $\ket a$.
+\end{leanproof}
+
+\nolean{In exchange units $J_*$ becomes $-\frac12$. This is the ferromagnetic exchange of the XY model. Lemmas~A.4 and~A.i are combined in Lemma~I.1 of Part~I, which Part~H also uses, to compare $H_\mu$ with the XY Hamiltonian.}
+
+\subsection{Two layers, fields, and the exact trace}
+
+The expansion is made on a torus of side $L$, for two independent copies (layers) of the system and in the presence of real fields. A field is $y=(b_1,b_2,v,s)\in\R^4$ together with the choice of an axis $a\in\{1,2\}$. For a link $e$ let $\theta_e=b_i$ if $e$ has direction $i$. In $W_e$ give an up electron that moves from $e^-$ to $e^+$ the factor $e^{\theta_e}$ and one that moves back the factor $e^{-\theta_e}$. Down electrons get no factor. Define $S_1,S_2$ from these $W_e^\theta$ by the same formulas, and
+\[
+ \widehat H^{\,b}=\frac1{a_*\eps^2}\Big[e^{\eps^2S_2}e^{\eps S_1}\Big(\sum_xh_x+\eps\sum_eW^\theta_e\Big)e^{-\eps S_1}e^{-\eps^2S_2}-\eps^2\sum_e\varphi_e\Big].
+\]
+At $b=0$ this is $\widehat H$.
+\lean{FH.\allowbreak{}P.\allowbreak{}WT,\allowbreak{}FH.\allowbreak{}P.\allowbreak{}gS1,\allowbreak{}FH.\allowbreak{}P.\allowbreak{}gS2,\allowbreak{}FH.\allowbreak{}P.\allowbreak{}gH,\allowbreak{}FH.\allowbreak{}P.\allowbreak{}HP,\allowbreak{}FH.\allowbreak{}P.\allowbreak{}tiltB,\allowbreak{}FH.\allowbreak{}P.\allowbreak{}gH\_\allowbreak{}tor}
+
+For $\mu$ and $g$ real let $K(y,g)=-\widehat H^{\,b}+(\mu+v/\tau)Q+g\sum_x(b_x+b_x^\dagger)$. Upper indices $(1),(2)$ denote the layers. For a link $e$ put $C_e=b^{(1)\dagger}_{e^+}b^{(2)}_{e^-}+b^{(2)\dagger}_{e^+}b^{(1)}_{e^-}$. The doubled generator is
+\[
+ \mathsf G(y,g)=K(y,g)^{(1)}+K(y,g)^{(2)}+s\sum_{e\text{ in direction }a}\big(e^{b_a}C_e-e^{-b_a}C_e^\dagger\big).
+\]
+For a period of $J\ge1$ slabs of length $\tau$ and a centring density $\nu$ the exact trace is
+\[
+ \mathcal Z^{\rm ex}_{L,J}(y,g)=e^{-v\nu L^2J}\ \Tr e^{\tau J\,\mathsf G(y,g)} .
+\]
+The trace is real, because all matrices have real entries in the occupation basis.
+\lean{FH.\allowbreak{}P.\allowbreak{}KP,\allowbreak{}FH.\allowbreak{}P.\allowbreak{}Cxy,\allowbreak{}FH.\allowbreak{}P.\allowbreak{}SkP,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}Gen,\allowbreak{}FH.\allowbreak{}P.\allowbreak{}ZexP,\allowbreak{}FH.\allowbreak{}PD.\allowbreak{}Gen\_\allowbreak{}tr}
+
+\nolean{The variable $b$ is a spatial tilt, $v$ a change of the slope, $s$ the crossed field between the layers, and $g$ the activity of the pins. The real field $s$ replaces an imaginary field that couples to the crossed current.}
+
+\renewcommand{\thetheorem}{A.j}\begin{lemma}[symmetries]\label{A.j}
+Let the data be good. $(\widehat H^{\,b})^\dagger=\widehat H^{-b}$, and $\widehat H^{\,b}$ has real entries. Let $\gamma$ be a permutation of the plaquettes that maps links to links. Let $\theta'$ be the tilt with $\theta'_{\gamma e}=\theta_e$ if $\gamma$ keeps the orientation of $e$, and $\theta'_{\gamma e}=-\theta_e$ if it reverses it. If a unitary $U_\gamma$ implements $\gamma$ on the fermion operators, then $U_\gamma$ conjugates the rotated Hamiltonian with tilt $\theta$ into the one with tilt $\theta'$.
+\lean{FH.\allowbreak{}P.\allowbreak{}gH\_\allowbreak{}star,\allowbreak{}FH.\allowbreak{}P.\allowbreak{}gH\_\allowbreak{}RM,\allowbreak{}FH.\allowbreak{}P.\allowbreak{}cov\_\allowbreak{}gH}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}P.\allowbreak{}gH\_\allowbreak{}star,\allowbreak{}FH.\allowbreak{}P.\allowbreak{}gH\_\allowbreak{}RM,\allowbreak{}FH.\allowbreak{}P.\allowbreak{}cov\_\allowbreak{}gH,\allowbreak{}FH.\allowbreak{}P.\allowbreak{}WT\_\allowbreak{}star}
+Each ingredient has the property. The adjoint of $W_e^\theta$ is $W_e^{-\theta}$, and $S_X(A)^\dagger=-S_X(A^\dagger)$. The real numbers $T_{ij}$ and the real vectors $\ket2,\ket4$ give real matrices. The matrix $T$ is symmetric, so reversing a link only changes the sign of its tilt. The operations $S_X$, $\operatorname{off}_X$, commutator and exponential are natural under conjugation.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{A.k}\begin{definition}[site basis]\label{A.k}
+A site basis is an orthonormal basis $(u_i)_{i\in\Lambda}$ of the doubled space of one plaquette, $|\Lambda|=2^{16}$, with these properties. It contains
+\[
+ e=\ket{22},\qquad \mathsf d=\ket{44},\qquad c=\tfrac1{\sqrt2}(\ket{42}+\ket{24}),\qquad s=\tfrac i{\sqrt2}(\ket{42}-\ket{24}).
+\]
+Every $u_i$ is an eigenvector of $h^{(1)}+h^{(2)}$ with an eigenvalue $E_i$. It has definite total numbers of up and of down electrons, $\nu^\up_i+2$ and $\nu^\dn_i+2$. It is even or odd under the exchange of the two layers, taken with the fermion sign, and its coordinates are real if it is even and imaginary if it is odd. The four labels $e,\mathsf d,c,s$ are the \emph{successes}, all others are \emph{failed}. Let $q_i=\frac12(\nu^\up_i+\nu^\dn_i)$ and let $\pi(i)\in\Z_2$ be the parity of $\nu^\up_i+\nu^\dn_i$.
+\lean{FH.\allowbreak{}PA.\allowbreak{}SBas,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}SBas.\allowbreak{}par,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}SBas.\allowbreak{}q,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}SBas.\allowbreak{}succ}
+\end{definition}
+
+\renewcommand{\thetheorem}{A.l}\begin{lemma}[existence and use of the site basis]\label{A.l}
+For good data a site basis exists. In every site basis $E_i\ge0.018$ for failed $i$, $E_i=0$ for successes, and $|q_i|\le6$ for all $i$. The products of the vectors $u_i$ over the plaquettes, multiplied by the sign that orders the modes of the two layers, form an orthonormal basis of the doubled space of the torus. In this basis the trace in $\mathcal Z^{\rm ex}$ is unchanged.
+\lean{FH.\allowbreak{}PB.\allowbreak{}sbas\_\allowbreak{}exists,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}en\_\allowbreak{}gap,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}q\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}Um1,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}Um2,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}ZexP\_\allowbreak{}site}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}PB.\allowbreak{}sbas\_\allowbreak{}exists,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}en\_\allowbreak{}gap,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}q\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}ZexP\_\allowbreak{}site}
+The operators $h^{(1)}+h^{(2)}$, the layer exchange with its fermion sign, and the two number operators commute, are Hermitian and have real entries. They have a common real eigenbasis. The four successes are made part of the basis by diagonalising one more commuting operator, which has different positive eigenvalues on them and vanishes on their complement. The odd vectors are multiplied by $i$. A failed vector is orthogonal to the four products $\ket{ab}$. On the complement of these products $h^{(1)}+h^{(2)}\ge0.018$, because at least one layer is orthogonal to $\ket2,\ket4$ and the other contributes a nonnegative amount. There are at most four electrons of each spin per layer, which gives the bound on $q_i$. The ordering sign has square one, so it does not affect orthonormality or the trace.
+\end{leanproof}
+
+\subsection{The letters}
+
+\renewcommand{\thetheorem}{A.m}\begin{definition}[letters]\label{A.m}
+A \emph{hop} is a link with a spin and a direction of motion. Write $W_\alpha$ for the corresponding part of $W_e$, so that $W_e$ is the sum of its four hops. Put $S_\alpha=S_e(W_\alpha)$ and define $A_2(\alpha,\alpha')$ and $S_2(\alpha,\alpha')$ as before with hops in place of links. They are zero if the links are disjoint. A \emph{letter} $l$ has an assigned set $X_l$ of plaquettes, a degree $\deg l$ and an operator $M_l$ on the doubled space. With $\mathsf P_X=P_X^{(1)}P_X^{(2)}$, $\mathsf Q_X=1-\mathsf P_X$, and $A^{(1+2)}=A^{(1)}+A^{(2)}$, the letters are the following.
+\begin{enumerate}
+\item Degree 1: $-(a_*\eps)^{-1}\big(Q_eW_\alpha Q_e\big)^{(1+2)}$ on $X=e$, for each hop.
+\item Degree 2: $-a_*^{-1}\big(Q_XA_2(\alpha,\alpha')Q_X\big)^{(1+2)}$ on $X=e\cup e'$, for each pair of hops.
+\item Degree 2: $a_*^{-1}\big(Q_e\varphi_eQ_e\big)^{(1+2)}$ on $X=e$, for each link.
+\item Degree 2: the exchange while the other layer has failed. With $B=b_{e^+}^\dagger b_{e^-}$ or its adjoint, $\frac12\big[B^{(1)}(1-P_e^{(2)})+B^{(2)}(1-P_e^{(1)})\big]$ on $X=e$.
+\item Degree 2: the crossed hop on failures, $\mathsf Q_eC_e\mathsf Q_e$ or $-\mathsf Q_eC_e^\dagger\mathsf Q_e$ on $X=e$, for the links in direction $a$.
+\item Degree 2: a pin on failures, $\mathsf Q_x(b_x)^{(1+2)}\mathsf Q_x$ or the same with $b_x^\dagger$, on $X=\{x\}$.
+\item Degree $n=k+2m+1\ge3$: for a hop $\alpha$, $k$ hops and $m$ pairs of hops, $-(a_*\eps^2)^{-1}\eps^n\frac1{k!\,m!}$ times the iterated commutator, first with the $k$ operators $S_{\alpha_i}$ and then with the $m$ operators $S_2$, applied to $W_\alpha-\frac1{k+1}\operatorname{off}_eW_\alpha$, on both layers.
+\item Degree $n=2(m+1)\ge4$: for a pair and $m\ge1$ further pairs, $+(a_*\eps^2)^{-1}\eps^n\frac1{(m+1)!}$ times the iterated commutator with the $m$ operators $S_2$, applied to $\operatorname{off}_XA_2$, on both layers.
+\end{enumerate}
+In items 7 and 8, $X$ is the union of all the links, and a commutator with an operator on a disjoint set is zero.
+
+For $y\in\C^4$ the letter has the field factor $\phi_l(y)=e^{y_1\delta_1(l)+y_2\delta_2(l)}$, times $y_4$ if $l$ is of type~5. Here $\delta_i(l)$ is the net displacement in direction $i$ of the up electrons in $l$. For types 4 and 5 it is the displacement $\pm1$ of the pair. The letters of type~6 are the pin letters.
+\lean{FH.\allowbreak{}PA.\allowbreak{}At,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}Wh,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}SA,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}br,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}A2h,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}S2h,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}nst,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}ser1,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}ser2,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}Lt,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}Lt.\allowbreak{}X,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}Lt.\allowbreak{}deg,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}Lt.\allowbreak{}dsp,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}Lt.\allowbreak{}skew,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}Lt.\allowbreak{}src,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}Lt.\allowbreak{}mat,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}Lt.\allowbreak{}fy}
+\end{definition}
+
+\renewcommand{\thetheorem}{A.5}\begin{lemma}[the generator as a sum of letters]\label{A.5}
+Let the data be good, fix a site basis, and let $L\ge4$.
+\begin{enumerate}
+\item[1.] For every $\eps>0$, every real $\mu$, $g$ and every real field $y$, in the site basis,
+\[
+ \mathsf G(y,g)=-\mathsf A(y)+\mathsf O(y,g)+\sum_lg^{[l\text{ pin}]}\,\phi_l(y)\,M_l ,
+\]
+where the sum over all letters converges absolutely. $\mathsf A(y)$ is diagonal with entries $\sum_x\big(\frac{E_{\alpha_x}}{a_*\eps^2}-(\mu+\frac v\tau)q_{\alpha_x}\big)$ at the label configuration $\alpha$. $\mathsf O(y,g)$ is the part of the exchange, of the crossed hop and of the pins between successes.
+\item[2.] The entry of $\mathsf O(y,g)$ from $\alpha$ to $\beta$ is a sum over links and plaquettes. A link contributes if $\alpha$ and $\beta$ are successes at both of its ends and agree elsewhere, and the pair of labels makes one of the moves
+\[
+ em\leftrightarrow me,\qquad \mathsf dm\leftrightarrow m\mathsf d,\qquad e\mathsf d\leftrightarrow mm,\qquad \mathsf de\leftrightarrow mm\qquad(m=c,s).
+\]
+The contribution is $\frac12e^{\theta_e\delta}(1+s\,k)$. Here $\delta=n_{\alpha_{e^-}}-n_{\beta_{e^-}}$ with $n_e=0$, $n_c=n_s=1$, $n_{\mathsf d}=2$. If $e$ is in direction $a$, then $k=2\delta$ when no label $s$ occurs in the move and $k=-2\delta$ otherwise. If $e$ is in the other direction, $k=0$. A plaquette contributes $\sqrt2\,g$ if $\alpha,\beta$ agree elsewhere and it makes one of the moves $e\leftrightarrow c\leftrightarrow\mathsf d$.
+\item[3.] If $\deg l\le2$ and the entry of $M_l$ from $\alpha$ to $\beta$ is not zero, then $\alpha$ has a failed label in $X_l$ and $\beta$ has a failed label in $X_l$.
+\item[4.] $1\le\deg l$ and $1\le|X_l|\le2\deg l$ for every letter, and $|\delta_1(l)|+|\delta_2(l)|\le\deg l$. Suppose that $M_l$ has a nonzero entry from $\alpha$ to $\beta$, both equal to $e$ off $X_l$. Then $|X_l|\le\deg l+1$. Moreover, consider the integer flows on the links inside $X_l$ whose net inflow at each $x\in X_l$ is $\nu^\up_{\beta_x}-\nu^\up_{\alpha_x}$, less the source $\pm1$ if $l$ is a pin. The least total size of such a flow, read as $0$ if there is none, is at most $\deg l$. The proof constructs such a flow.
+\item[5.] There is a constant $K\ge1$, depending only on the data, such that on every even torus of side at least $4$, for every $\eps>0$, every $x$ and every finite set $I$ of letters with $x\in X_l$ and $\deg l=n$ for all $l\in I$,
+\[
+ \sum_{l\in I}\|M_l\|\le\begin{cases}K/\eps&n=1,\\ K&n=2,\\ K^n\,\eps^{n-2}&n\ge3.\end{cases}
+\]
+\end{enumerate}
+\lean{FH.\allowbreak{}PB.\allowbreak{}A16\_\allowbreak{}all,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}Og\_\allowbreak{}entry,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}sand\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}X\_\allowbreak{}facts,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}dsp\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}flow\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}mat\_\allowbreak{}norms}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}PB.\allowbreak{}A16\_\allowbreak{}all,\allowbreak{}FH.\allowbreak{}PB.\allowbreak{}exp\_\allowbreak{}ad,\allowbreak{}FH.\allowbreak{}PB.\allowbreak{}A9,\allowbreak{}FH.\allowbreak{}PB.\allowbreak{}ser\_\allowbreak{}sum,\allowbreak{}FH.\allowbreak{}PB.\allowbreak{}high,\allowbreak{}FH.\allowbreak{}PB.\allowbreak{}PAP\_\allowbreak{}ne,\allowbreak{}FH.\allowbreak{}PB.\allowbreak{}PAP\_\allowbreak{}eq,\allowbreak{}FH.\allowbreak{}PB.\allowbreak{}layer\_\allowbreak{}id,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}R1\_\allowbreak{}b,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}bond\_\allowbreak{}entry,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}pin\_\allowbreak{}entry,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}Og\_\allowbreak{}entry,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}sand\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}fold\_\allowbreak{}sum,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}fold\_\allowbreak{}loc,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}inn\_\allowbreak{}sum,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}mat\_\allowbreak{}norms,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}mat\_\allowbreak{}f,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}flw\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}flow\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}X\_\allowbreak{}facts}
+\emph{Item 1, the series.} In a complete normed algebra let $\operatorname{ad}_SB=[S,B]$. Then $e^{\operatorname{ad}_S}B=e^SBe^{-S}$. Suppose $[S_1,H_0]=-O$ and $[S_2,H_0]=-O'$. Since $e^{\operatorname{ad}_S}-1=\big(\sum_{k\ge0}\operatorname{ad}_S^k/(k+1)!\big)\operatorname{ad}_S$, the difference between $e^{\eps^2S_2}e^{\eps S_1}(H_0+\eps W)e^{-\eps S_1}e^{-\eps^2S_2}$ and $H_0$ is
+\[
+ \sum_{k,m\ge0}\frac{\eps^{k+2m+1}}{k!\,m!}\operatorname{ad}_{S_2}^m\operatorname{ad}_{S_1}^k\Big(W-\frac{O}{k+1}\Big)
+ -\sum_{m\ge0}\frac{\eps^{2(m+1)}}{(m+1)!}\operatorname{ad}_{S_2}^mO'.
+\]
+In finite volume all operators are bounded, and both series converge absolutely for every $\eps$. Insert $S_1=\sum_\alpha S_\alpha$, $S_2=\sum S_2(\alpha,\alpha')$ and expand. Commutators of even operators on disjoint sets vanish. This gives the letters of types 7 and 8 and the terms of degree $1$ and $2$. A tilt acts on a hop as multiplication by $e^{\theta\cdot\text{displacement}}$, so an iterated commutator gets the product of the factors of its hops.
+
+\emph{Low degree.} In degree $1$ the parity argument of Lemma~A.i gives $W_\alpha-\operatorname{off}_eW_\alpha=Q_eW_\alpha Q_e$. In degree $2$ one has $A-\operatorname{off}_XA=P_XAP_X+Q_XAQ_X$. The sum of the terms $P_XA_2P_X$ is given by the tilted form of Lemma~A.i:
+\[
+ P_eA_2(e,e)P_e=\varphi_e-Q_e\varphi_eQ_e+J_*\big(e^{\theta_e}b^\dagger_{e^+}b_{e^-}+e^{-\theta_e}b^\dagger_{e^-}b_{e^+}\big).
+\]
+The first term cancels the subtraction in $\widehat H^{\,b}$. The second is type~3. The third is the exchange with coefficient $-J_*/a_*=\frac12$. In the doubled system the exchange of one layer is split according to whether both layers succeed on $e$. The successful part goes to $\mathsf O$, the rest is type~4. The crossed hop and the pins commute with $\mathsf P_X$ and are split in the same way into $\mathsf O$ and types 5 and 6. The sum of the $h_x$ and the charge are diagonal in the site basis.
+
+\emph{Item 2.} On successes the operators $b^{(1)}$ and $b^{(2)}$ act on the labels as explicit $4\times4$ matrices, $\frac1{\sqrt2}(p\pm i\rho)$, with $p$ and $\rho$ real. The combination $b^{(1)\dagger}\otimes b^{(1)}+b^{(2)\dagger}\otimes b^{(2)}$ is the sum of a part that uses only $e,c,\mathsf d$ and a part that uses only $e,s,\mathsf d$, each with entries $0$ or $1$. The crossed combination is the difference of the same two parts. This gives the relative sign in $k$. The pin operator is $\sqrt2\,(p+p^\dagger)$, and $s$ drops out.
+
+\emph{Item 3.} The operators of types 1 to 6 vanish when multiplied by $\mathsf P_X$ from the left or from the right. For types 1 to 3 this holds because $Q_XP_X=0$ in each layer. For type 4 it holds because $B^{(1)}(1-P^{(2)}_e)\mathsf P_e=0$, and similarly for the other term. For types 5 and 6 it is $\mathsf Q\mathsf P=0$.
+
+\emph{Item 4.} A set grows by at most $2$ for each hop and by at most $4$ for each pair, which counts twice in the degree. If the operator is not zero, each new link meets the previous set and adds at most one plaquette. Each hop moves one electron across one link. The hops of up electrons in a nonzero term give the flow for types 1, 2, 7 and 8. For the other types the flow is zero or one unit along the link.
+
+\emph{Item 5.} Each hop has norm at most a constant, and $\|S_X(A)\|\le112\|A\|$. A commutator costs a factor $2$. At most $16|Y|$ hops and $1024|Y|$ pairs meet a set $Y$. So the number of ways to add the $j$th operator is at most a constant times the current size, which grows linearly in $j$. The product of these sizes is bounded by $j!$ times an exponential, and the factorials $k!$, $m!$ in the letters cancel it. A given plaquette $x$ need not lie in the first link of the word. All links of a nonzero word of degree $n$ lie within distance $n$ of $x$, so the choice of the first link costs a factor exponential in $n$. All constants are collected in $K$.
+\end{leanproof}
+
+\nolean{Item~1 has no smallness condition: the letters add up to the generator for every positive hopping. Smallness enters only when the sizes of the letters are compared with the energies of failed labels. The constant $K$ is finite and explicit as a formula in the data, but no numerical value of it is claimed.}
+
+\renewcommand{\thetheorem}{A.6}\begin{lemma}[reordering sign]\label{A.6}
+Let the data be good. Order the plaquettes as in Definition~A.c. For a letter $l$ with set $X$ and two label configurations $\alpha,\beta$, the entry of $M_l$ from $\alpha$ to $\beta$ is zero unless $\alpha=\beta$ off $X$. In that case
+\[
+ (M_l)_{\beta\alpha}=(-1)^{\sigma}(M_l)_{\beta_X\alpha_X},\qquad
+ \sigma=\sum_{x\in X}\big(\pi(\beta_x)+\pi(\alpha_x)\big)\sum_{z\notin X,\ z<x}\pi(\alpha_z).
+\]
+Here $\alpha_X$ is the configuration that equals $\alpha$ on $X$ and $e$ elsewhere.
+\lean{FH.\allowbreak{}PB.\allowbreak{}A6S,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}A6S\_\allowbreak{}of}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}PC.\allowbreak{}A6S\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}L19.\allowbreak{}add,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}L19.\allowbreak{}mul,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}L19.\allowbreak{}star,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}L19.\allowbreak{}mono,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}LS.\allowbreak{}c1,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}LS.\allowbreak{}c2,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}LS.\allowbreak{}al,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}LS.\allowbreak{}mat}
+Say that an operator has property $(*)$ for $X$ if its entries have the stated form. A single $c$ or $c^\dagger$ at $x\in X$ in layer 1 has it: the sign is the parity of the plaquettes before $x$, and the parity at $x$ changes. In layer 2 the same is true for $c$ multiplied by the total parity of layer 1. These factors cancel in pairs in every letter, since letters contain an even number of fermion operators of each layer. Property $(*)$ is stable under sums, adjoints and enlarging $X$. It is stable under products, because the exponent is additive: outside $X$ the labels do not change, and the changes of parity on $X$ add. The projections and the operators $R_X$ are built from operators with this property. So all letters have it.
+\end{leanproof}
+
+\subsection{Marked configurations}
+
+\renewcommand{\thetheorem}{A.n}\begin{definition}[marked configurations]\label{A.n}
+Use rescaled time, in which a slab has length $1$. The period is $[0,J)$ with $J$ slabs. A \emph{cell} is a pair $(x,j)$ of a plaquette and a slab. Two cells are neighbours if they have the same slab and neighbouring plaquettes, or the same plaquette and consecutive slabs, cyclically.
+
+A \emph{marked configuration} $\omega$ consists of a number $n\ge0$, times $0<u_1<\dots<u_n<J$, at each time a vertex $(l_k,\alpha^k,\beta^k)$ with a letter $l_k$ and input and output labels, and for each plaquette a failed label or the mark ``not failed'' at time $0$. After a vertex the failed labels on $X_{l_k}$ are those of $\beta^k$, and elsewhere they do not change. The configuration is \emph{valid} if the labels of each vertex are $e$ off $X_{l_k}$, its input agrees on $X_{l_k}$ with the current failed labels, and the failed labels at time $J$ equal those at time $0$. A successful input label at a plaquette requires only that the plaquette is not failed there. The reference measure $d\omega$ is counting measure in the discrete data and Lebesgue measure in the ordered times.
+
+Let $d_{\rm tot}=\sum_k\deg l_k$ and let $T_f$ be the total time during which plaquettes are failed, summed over plaquettes. The \emph{footprint} is the set of cells $(x,j)$ such that $x\in X_{l_k}$ for a vertex in slab $j$, or $x$ is failed for a positive time in slab $j$.
+\lean{FH.\allowbreak{}AR.\allowbreak{}Sys,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}Sys.\allowbreak{}ref,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}stk,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}stt,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}Valid,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}dtot,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}Tfail,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}foot,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}cadj,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}Ysy}
+\end{definition}
+
+\renewcommand{\thetheorem}{A.o}\begin{definition}[weights]\label{A.o}
+For $y\in\C^4$, with the norm $\|y\|=\max_i|y_i|$, the signed weight of $\omega$ is
+\[
+ \mathsf w_y(\omega)=\prod_k(-1)^{\sigma_k}\,\tau\,\phi_{l_k}(y)\,(M_{l_k})_{\beta^k\alpha^k}\cdot
+ \exp\Big\{-\int_0^J\sum_{x\text{ failed}}\Big(\frac{\tau E_{i_x(u)}}{a_*\eps^2}-(\tau\mu+y_3)\,q_{i_x(u)}\Big)du\Big\}.
+\]
+Here $i_x(u)$ is the failed label, and $\sigma_k$ is the exponent of Lemma~A.6 with the parities of the plaquettes that are failed at time $u_k$. The absolute weight $|\mathsf w|_{\rm jet}(\omega)$ is obtained by replacing each vertex factor by $\tau e^{\deg l_k/8}|(M_{l_k})_{\beta^k\alpha^k}|$ and the exponent by the one with $y_3=0$ and each energy $\tau E_i/(a_*\eps^2)$ lowered by $6/8$. For a set $Z$ of cells let $\nu_Z$ be the measure $|\mathsf w|_{\rm jet}(\omega)\,d\omega$ on the valid $\omega$ with footprint exactly $Z$. For $\kappa\in\R$ put $g_t=\tau g_*/\eps^2$ and
+\[
+ k_Z(\omega)=\big\lceil18\,(d_{\rm tot}+T_f)\big\rceil+|Z|,\qquad
+ \Gamma_Z=\int e^{\kappa k_Z+g_tT_f/16}\,d\nu_Z\in[0,\infty].
+\]
+\lean{FH.\allowbreak{}PA.\allowbreak{}swF,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}sgnv,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}ysF,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}jet,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}decay,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}nu,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}kZ,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}tilt,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}GamZ,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}gtF,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}GZ}
+\end{definition}
+
+\renewcommand{\thetheorem}{A.p}\begin{lemma}[absolute weight]\label{A.p}
+If $\tau>0$ and $\|y\|\le\frac18$, then $|\mathsf w_y(\omega)|\le|\mathsf w|_{\rm jet}(\omega)$ for every $\omega$.
+\lean{FH.\allowbreak{}PA.\allowbreak{}swF\_\allowbreak{}le}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}PA.\allowbreak{}swF\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}dsp\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}q\_\allowbreak{}le}
+By Lemma~A.5(4), $|\phi_l(y)|\le e^{\|y\|\deg l}$, and the extra factor $y_4$ of a crossed letter is at most $1$. By Lemma~A.l, $|y_3q_i|\le\frac68$.
+\end{leanproof}
+
+\subsection{The exact expansion}
+
+Let $\mathcal W_{y,g}(\omega_1,\dots,\omega_n)$ denote the integral of the ordinary path model over all histories $\omega_0$ on the torus $L\times L\times J$, as follows. A history consists of letters $e,\mathsf d,c,s$ at every plaquette and the free moves and pins of Lemma~A.5(2). The path measure has rate $\tau/2$ per move and $\sqrt2\,g\tau$ per pin, and the factor $e^{\tau\mu\int n}$. The history is periodic. At each vertex of $\omega_1,\dots,\omega_n$ and each plaquette of its set, the change from the input label to the output label is prescribed, with the \emph{proxy} letter $e$ in place of a failed label. The integrand is the field weight
+\[
+ \prod_{\text{moves}}e^{\theta\delta}(1+y_4k)\cdot\exp\Big\{y_3\Big(\int n-\nu L^2J\Big)\Big\},
+\]
+with $\int n$ the total occupation $\sum_x\int n_x\,du$, times the \emph{veto}: the factor is $1$ if no free move or pin touches a plaquette while it is failed and the letter there is $e$ during that time, and $0$ otherwise. A source $\pm1$ of a pin letter contributes a factor $g$. The path model is defined in full in Parts~B and~C.
+\lean{FH.\allowbreak{}PB.\allowbreak{}W20,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}veto,\allowbreak{}FH.\allowbreak{}PB.\allowbreak{}mkB,\allowbreak{}FH.\allowbreak{}PB.\allowbreak{}pmB}
+
+\renewcommand{\thetheorem}{A.7}\begin{lemma}[exact expansion]\label{A.7}
+Let the data be good, $\eps>0$, $L\ge4$ even, $J\ge1$, $g\ge0$, and let the slab length of the path model be the $\tau$ of the data. For every real field $y=(b_1,b_2,v,s)$ with $|s|\le\frac12$,
+\[
+ \mathcal Z^{\rm ex}_{L,J}(y,g)=\sum_{n\ge0}\frac1{n!}\sum_{(Z_1,\dots,Z_n)}\int\prod_{i=1}^n\mathsf w_y(\omega_i)\ \mathcal W_{y,g}(\omega_1,\dots,\omega_n)\prod_id\omega_i .
+\]
+The inner sum runs over $n$-tuples of nonempty connected sets of cells that are pairwise disjoint and have no neighbouring cells. The integral is over the valid $\omega_i$ with footprint $Z_i$.
+\lean{FH.\allowbreak{}PB.\allowbreak{}Mid,\allowbreak{}FH.\allowbreak{}PB.\allowbreak{}Apart,\allowbreak{}FH.\allowbreak{}PD.\allowbreak{}A7S3,\allowbreak{}FH.\allowbreak{}PE.\allowbreak{}A7S3\_\allowbreak{}all}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}PE.\allowbreak{}A7S3\_\allowbreak{}all,\allowbreak{}FH.\allowbreak{}PD.\allowbreak{}dys\_\allowbreak{}letters,\allowbreak{}FH.\allowbreak{}PD.\allowbreak{}trace\_\allowbreak{}ref,\allowbreak{}FH.\allowbreak{}PD.\allowbreak{}Tw\_\allowbreak{}eq,\allowbreak{}FH.\allowbreak{}PD.\allowbreak{}zexp\_\allowbreak{}marked,\allowbreak{}FH.\allowbreak{}PD.\allowbreak{}Gor\_\allowbreak{}ev,\allowbreak{}FH.\allowbreak{}PD.\allowbreak{}WP\_\allowbreak{}paths,\allowbreak{}FH.\allowbreak{}PD.\allowbreak{}core,\allowbreak{}FH.\allowbreak{}PD.\allowbreak{}B3S\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}PD.\allowbreak{}one\_\allowbreak{}conf,\allowbreak{}FH.\allowbreak{}PE.\allowbreak{}C3S\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}PE.\allowbreak{}sw\_\allowbreak{}conn,\allowbreak{}FH.\allowbreak{}PE.\allowbreak{}fam\_\allowbreak{}iff,\allowbreak{}FH.\allowbreak{}PE.\allowbreak{}fam\_\allowbreak{}count,\allowbreak{}FH.\allowbreak{}PE.\allowbreak{}be\_\allowbreak{}mem,\allowbreak{}FH.\allowbreak{}PE.\allowbreak{}be\_\allowbreak{}surj,\allowbreak{}FH.\allowbreak{}PE.\allowbreak{}be\_\allowbreak{}inj,\allowbreak{}FH.\allowbreak{}PE.\allowbreak{}shuffle,\allowbreak{}FH.\allowbreak{}PE.\allowbreak{}dist\_\allowbreak{}ae,\allowbreak{}FH.\allowbreak{}PE.\allowbreak{}let\_\allowbreak{}conn,\allowbreak{}FH.\allowbreak{}PE.\allowbreak{}let\_\allowbreak{}even,\allowbreak{}FH.\allowbreak{}PE.\allowbreak{}Ic,\allowbreak{}FH.\allowbreak{}PE.\allowbreak{}Ic\_\allowbreak{}step,\allowbreak{}FH.\allowbreak{}PE.\allowbreak{}sg\_\allowbreak{}run,\allowbreak{}FH.\allowbreak{}PE.\allowbreak{}sgn\_\allowbreak{}fam,\allowbreak{}FH.\allowbreak{}PE.\allowbreak{}sw\_\allowbreak{}fam,\allowbreak{}FH.\allowbreak{}PE.\allowbreak{}W20\_\allowbreak{}fam,\allowbreak{}FH.\allowbreak{}PE.\allowbreak{}fam\_\allowbreak{}int}
+\emph{(a) Duhamel series.} By Lemma~A.5(1), $\tau\mathsf G$ is a sum $\mathsf A_0+\sum_l\mathsf M_l$. Here $\mathsf A_0=\tau(\mathsf O-\mathsf A)$ contains the ordinary moves and all energies, and $\sum_l\|\mathsf M_l\|<\infty$. Expand $\Tr e^{J(\mathsf A_0+\sum\mathsf M_l)}$ about $e^{u\mathsf A_0}$. The series over words of letters and ordered times converges absolutely. Insert the site basis on both sides of every letter. The operator $\mathsf O$ acts only between successes, so $\mathsf A_0$ does not change failed labels and splits into the energy of the failed labels and the ordinary evolution of the successes. Hence a term is zero unless its discrete data form a valid marked configuration. For a valid one Lemma~A.6 gives the signs and local entries, and the energies give the exponential. The remaining factor is the ordinary evolution between the vertices.
+
+\emph{(b) Ordinary evolution.} By Lemma~A.5(2) the ordinary generator on successes has the rates of the path measure times the field factors. For $g\ge0$ and $|s|\le\frac12$ they are nonnegative, since $|k|\le2$. The ordinary evolution through the prescribed vertices is therefore an integral over free moves and pins, inserted among the vertices in the order of time. A move applies only where both plaquettes are not failed. This is the veto. Replacing failed labels by the proxy $e$ gives the path integral $\mathcal W$ with prescribed changes. The factor $e^{-v\nu L^2J}$ is part of the field weight.
+
+\emph{(c) Splitting.} At this point the trace is one integral over all valid configurations. A letter with a nonzero entry has a connected set, so its cells lie in one connected component of the footprint. A configuration that contains a letter with a set that is not connected has weight zero. Such configurations are left out from here on. A failed plaquette occupies consecutive cells. Every finite set of cells is in exactly one way the union of its connected components, and an $n$-tuple counts each family $n!$ times. A valid configuration whose footprint is the union of $Z_1,\dots,Z_n$ as in the lemma is in exactly one way a family of valid configurations with footprints $Z_i$. In the other direction, a family with pairwise different times is merged into one configuration. Coincident times have measure zero. The map keeps Lebesgue measure on the times.
+
+\emph{(d) Signs.} The exponent $\sigma_k$ of a vertex of component $i$ in the merged configuration has extra terms from failed plaquettes of the other components $j$. Let $\pi^i$ be the parities of the failed labels of component $i$. Letters are even. So the change $\Delta$ of $\pi^i$ at the vertex has an even sum over the plaquettes. The extra terms are $\sum_{j\ne i}\sum_{z<x}\Delta_x\pi^j_z$. Consider
+\[
+ \mathcal I=\sum_{i<j}\sum_{z<x}\pi^i_x\pi^j_z\pmod2 .
+\]
+At the vertex $\mathcal I$ changes exactly by the extra terms. For $j>i$ this is the definition. For $j<i$ the change is $\sum_{z<x}\pi^j_x\Delta_z$. It equals $\sum_{z<x}\Delta_x\pi^j_z$ modulo $2$, because $\Delta$ has even sum and vanishes where $\pi^j$ does not. So the sum of the extra terms over all vertices is the total change of $\mathcal I$ over the period. By periodicity it is $0$. All other factors of $\mathsf w_y$ multiply over the components, and the prescribed changes and the veto are the same for the family and for the merged configuration.
+\end{leanproof}
+
+\nolean{No supertrace appears, and no positivity of the marked weights is used. The restriction to $g\ge0$ and $|s|\le\frac12$ is what makes the ordinary path weight nonnegative at real fields. Versions with open boundary in time, or with other diagonal insertions than the spin field of Lemma~A.11, are not verified.}
+
+\subsection{The absolute bound}
+
+The next two lemmas concern an arbitrary finite set of plaquettes and any system of letters with at most $2^{16}$ labels per plaquette, exactly four of which are successes. A general slab length $\tau$ is allowed. A vertex $v$ is \emph{admissible} for a set $T$ of plaquettes and a configuration $\eta$ of failed labels if $X_v\subset T$, its input agrees with $\eta$ on $X_v$, and its labels are $e$ off $X_v$. Let $N(\eta)$ be the number of failed plaquettes. An entry of a letter is given as an ordinary part and a crossed part. Its absolute value means the sum of the two absolute values, and the norm of a letter means the sum of the norms of the two local matrices.
+\lean{FH.\allowbreak{}PC.\allowbreak{}A8.\allowbreak{}Adm,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}A8.\allowbreak{}Nf}
+
+\renewcommand{\thetheorem}{A.8}\begin{lemma}[absolute bound]\label{A.8}
+\begin{enumerate}
+\item[1.] Let $q,c\ge0$, $\tau>0$, $J\ge1$, and let $a\ge0$ be a function of vertices with
+\[
+ \sum_{v\text{ admissible for }(T,\eta)}a(v)\le q\,N(\eta)+c\,|T|\qquad\text{for all }T,\eta .
+\]
+Then for every set $Z$ of cells
+\[
+ \int_{\text{valid, footprint }Z}\ \prod_ka(v_k)\ e^{-qT_f(\omega)}\,d\omega\le2^{16|Z|}\,e^{c\tau|Z|}.
+\]
+\item[2.] Suppose every letter $l$ satisfies $\deg l\ge1$, $1\le|X_l|\le\varsigma(\deg l)$, and item~3 of Lemma~A.5. Let the local norms of the letters of degree $n$ whose set contains a given plaquette add up to at most $B_n$, for every finite set of such letters. Let $\zeta\ge0$ and $a(v)=|\text{entry of }v|\,\zeta^{\deg v}$. Then
+\begin{multline*}
+ \sum_{v\text{ admissible for }(T,\eta)}a(v)\le N(\eta)\big(2^{10\varsigma(1)}\zeta B_1+2^{10\varsigma(2)}\zeta^2B_2\big)\\
+ +|T|\sum_{n\ge3}2^{10\varsigma(n)}\zeta^nB_n .
+\end{multline*}
+\end{enumerate}
+\lean{FH.\allowbreak{}PC.\allowbreak{}A8.\allowbreak{}foot\_\allowbreak{}total,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}A8.\allowbreak{}rate\_\allowbreak{}le}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}PC.\allowbreak{}A8.\allowbreak{}foot\_\allowbreak{}total,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}A8.\allowbreak{}total\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}A8.\allowbreak{}ftc\_\allowbreak{}zs,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}A8.\allowbreak{}sites\_\allowbreak{}foot,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}A8.\allowbreak{}one\_\allowbreak{}letter,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}A8.\allowbreak{}inc,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}A8.\allowbreak{}rate\_\allowbreak{}le}
+\emph{Item 1.} Let $\beta=J\tau$, and let $z(u)$ be the set of plaquettes whose cell at time $u$ belongs to $Z$. All vertices at time $u$ have $X\subset z(u)$. Let $\mathcal E(u)=\exp\big(c\int_u^\beta|z(u')|\,du'\big)$. The claim is that the total weight of all continuations after time $u$, from any failed state $\eta$ and with at most $n$ vertices, is at most $\mathcal E(u)$. This is proved by induction on $n$. Integrate over the time $u'$ of the first vertex and sum over the vertex with the hypothesis. With $p=qN(\eta)$ the weight is at most
+\[
+ e^{-p(\beta-u)}+\int_u^\beta e^{-p(u'-u)}\big(p+c|z(u')|\big)\mathcal E(u')\,du'\le\mathcal E(u).
+\]
+The integrand is minus the derivative of $e^{-p(u'-u)}\mathcal E(u')$. The condition that the failed state returns after the period is dropped, which can only increase the sum. The failed state at time $0$ is summed once. Its failed plaquettes lie in cells of $Z$, so there are at most $(2^{16})^{|Z|}$ choices. Finally $\mathcal E(0)=e^{c\tau|Z|}$.
+
+\emph{Item 2.} Fix a letter with set $X$ and local norm $B$. Given $\eta$, the input label is determined at failed plaquettes and has $4$ values at others, so there are at most $2^{2|X|}$ inputs. For each input the sum of the absolute values of a column over the at most $2^{16|X|}$ outputs is at most $2^{8|X|}B$ by the Cauchy--Schwarz inequality. This gives $2^{10|X|}B$. A letter of degree $1$ or $2$ needs a failed input plaquette, so the sum over such letters is over the $N(\eta)$ failed plaquettes. A letter of degree at least $3$ is counted at a plaquette of $T$.
+\end{leanproof}
+
+\nolean{The recursion treats all slabs at once. No factor is lost at the boundaries between slabs, because the failed state is summed freely only at time zero.}
+
+\renewcommand{\thetheorem}{A.9}\begin{lemma}[extra factors]\label{A.9}
+In the setting of Lemma~A.8(2) let $|X_l|\le2\deg l$, and let $\kappa,C_*,q,\mathsf c,\Lambda\ge0$, $\tau>0$, $J\ge1$. Put $\zeta=\exp\{2(\Lambda+2\kappa)+\kappa C_*\}$, and suppose
+\begin{gather*}
+ 2^{20}\zeta B_1+2^{40}\zeta^2B_2\le q,\qquad \sum_{n\ge3}2^{20n}\zeta^nB_n\le\mathsf c,\\
+ q+\frac{g_t}{16}+\frac{\Lambda+2\kappa+\kappa C_*}\tau\le E_i-\mu q_i\qquad\text{for every failed label }i,
+\end{gather*}
+where $E_i$ is the energy and $q_i$ the charge of $i$ in the system. Here $\mu$ and $g_t$ may be any real numbers. Let $\Gamma_Z$ be the integral of $\exp\{\kappa\lceil C_*(d_{\rm tot}+T_f/\tau)\rceil+\kappa|Z|+g_tT_f/16\}$ against the absolute weight on footprint $Z$. Then for every nonempty $Z$
+\[
+ \Gamma_Z\le\exp\big\{(16\log2+\mathsf c\,\tau-\Lambda)\,|Z|\big\}.
+\]
+\lean{FH.\allowbreak{}PC.\allowbreak{}gam\_\allowbreak{}small}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}PC.\allowbreak{}gam\_\allowbreak{}small,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}A23\textquotesingle{},\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}A8.\allowbreak{}foot\_\allowbreak{}total,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}A8.\allowbreak{}rate\_\allowbreak{}le}
+A cell of $Z$ that is touched by no vertex has its plaquette failed during the whole slab. A vertex touches at most $2\deg l$ cells. Hence
+\[
+ |Z|\le2d_{\rm tot}+T_f/\tau .
+\]
+Since $Z\ne\emptyset$, the tilt together with $e^{\Lambda|Z|}$ is at most $\exp\{(\Lambda+2\kappa)|Z|+\kappa C_*(d_{\rm tot}+T_f/\tau)\}$. By the displayed bound this is at most $\zeta^{d_{\rm tot}}\exp\{(\Lambda+2\kappa+\kappa C_*)T_f/\tau\}$. The third condition absorbs the second factor, the slope and $e^{g_tT_f/16}$ in the energy, and leaves $e^{-qT_f}$. The first two conditions and Lemma~A.8(2) with $\varsigma(n)=2n$ give the hypothesis of Lemma~A.8(1), with $c=\mathsf c$. So $e^{\Lambda|Z|}\Gamma_Z\le2^{16|Z|}e^{\mathsf c\tau|Z|}$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{A.q}\begin{lemma}[small activity]\label{A.q}
+Let the data be good and fix a site basis. There is $c_D>0$ such that for all $\kappa,\Lambda,m_0\ge0$, all
+\[
+ 0<\eps\le\frac{c_D}{1+m_0}\,e^{-(6\Lambda+66\kappa)},
+\]
+all slopes with $|\tau\mu|\le m_0$, all even $L\ge4$, all $J\ge1$ and every nonempty $Z$,
+\[
+ \Gamma_Z\le e^{-\Lambda|Z|}.
+\]
+In this statement $\Gamma_Z$ is the quantity of Definition~A.o.
+\lean{FH.\allowbreak{}R6.\allowbreak{}GZ\_\allowbreak{}exp}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}R6.\allowbreak{}GZ\_\allowbreak{}exp,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}gam\_\allowbreak{}small,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}mat\_\allowbreak{}norms,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}nc\_\allowbreak{}ople,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}sand\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}en\_\allowbreak{}gap,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}X\_\allowbreak{}facts}
+Apply Lemma~A.9 in rescaled time, so with slab length $1$, with $C_*=18$, $\mathsf c=1$, $q=\frac12g_t$ and $\Lambda'=\Lambda+16\log2+1$ in place of $\Lambda$. The change to the site basis does not change norms, and $e^{n/8}\le2^n$. So Lemma~A.5(5) gives $B_1=\tau K'/\eps$, $B_2=2\tau K'$ and $B_n=\tau K'^n\eps^{n-2}$ with $K'=2K$. Here $\zeta=\zeta_0\,e^{2\Lambda+22\kappa}$ with a numerical constant $\zeta_0$. The first condition of Lemma~A.9 compares $\zeta^2/\eps$ with $g_*/\eps^2$. It holds if $\eps\le c\,\zeta^{-2}$. The series is geometric with ratio $2^{20}\zeta K'\eps\le\frac12$, and its sum is of order $\zeta^3\eps$. It is at most $1$ if $\eps\le c\,\zeta^{-3}$. This is the strongest condition and gives the exponent $6\Lambda+66\kappa$. For the gap condition, a failed label has energy at least $g_t$ in these units by Lemma~A.l. The slope and the reduction by $\frac68$ cost at most $6m_0+1$. The rest is at most $\frac7{16}g_t$ if $\eps\le c\,\zeta^{-1}/(1+m_0)$.
+\end{leanproof}
+
+\nolean{The constant $c_D$ is not evaluated, and no explicit numerical threshold for the hopping is claimed in this Part. What matters later is the form of the condition: $\eps$ may be chosen after $\Lambda$ and $\kappa$, and it has to be exponentially small in them.}
+
+\renewcommand{\thetheorem}{A.r}\begin{lemma}[finiteness at every hopping]\label{A.r}
+For good data, every $\eps>0$, every $L\ge4$, every $J\ge1$, every $\kappa\in\R$ and every $Z$, one has $\Gamma_Z<\infty$.
+\lean{FH.\allowbreak{}PB.\allowbreak{}A25S,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}A25S\_\allowbreak{}of}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}PC.\allowbreak{}A25S\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}GamZ\_\allowbreak{}fin,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}mat\_\allowbreak{}summable}
+In a fixed finite volume it is enough that the entries of the letters, multiplied by $e^{c\deg l}$, are summable for every $c$. Then the integral over $n$ vertices is at most $A^nJ^n/n!$ times a bounded factor. The letters of degree $n\ge3$ depend on $\eps$ through $\eps^{n-2}$. So the factor $e^{c(n-2)}$ is the same as replacing $\eps$ by $\eps e^c$, and the series of Lemma~A.5(1) converges absolutely at every $\eps$. The finitely many letters of lower degree do no harm.
+\end{leanproof}
+
+\subsection{The input family}
+
+\renewcommand{\thetheorem}{A.s}\begin{definition}[the starting family]\label{A.s}
+Fix $\kappa$ and $g$. The labels of the starting family $F_0$ are the nonempty connected sets $Z$ of cells with $0<\Gamma_Z<\infty$. The size of $Z$ is $m_Z=|Z|$. Its set $S_Z$ consists of the cells of $Z$ and the midpoints of the edges between neighbouring cells that have at least one end in $Z$. Its auxiliary variable is $\theta=(\omega,\chi)$ with a fair bit $\chi$ and
+\[
+ d\pi_Z(\omega)=\Gamma_Z^{-1}\,e^{\kappa k_Z(\omega)+g_tT_f(\omega)/16}\,d\nu_Z(\omega).
+\]
+Its marks are the prescribed changes at the vertices of $\omega$, and auxiliary edges described in Part~B, which may depend on $\chi$. Marks outside $S_Z$ are discarded. Its coefficient, for an ordinary history $\omega_0$, is
+\[
+ f_Z(\omega_0,\omega;y)=\Gamma_Z\,e^{-\kappa k_Z-g_tT_f/16}\,\frac{\mathsf w_y(\omega)}{|\mathsf w|_{\rm jet}(\omega)}\,1[\text{veto}]
+\]
+if $\omega$ is a valid configuration with footprint in $Z$, and $0$ otherwise. The quotient $0/0$ is read as $0$. There are no flags.
+\lean{FH.\allowbreak{}PB.\allowbreak{}F0B,\allowbreak{}FH.\allowbreak{}PB.\allowbreak{}cfg,\allowbreak{}FH.\allowbreak{}PB.\allowbreak{}orient,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}SZr,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}piZ,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}f0}
+\end{definition}
+
+For a family $F$ of this kind write $\mathcal Z[F](y)$ for the sum over $n\ge0$, with factor $1/n!$, over $n$-tuples of labels with pairwise disjoint sets $S$, of the integral of $\prod_if_{Z_i}$ over the auxiliary variables and the ordinary path measure with the prescribed marks and the field weight.
+\lean{FH.\allowbreak{}C.\allowbreak{}Zrep}
+
+\renewcommand{\thetheorem}{A.10}\begin{lemma}[the starting family and the exact trace]\label{A.10}
+Let the data be good.
+\begin{enumerate}
+\item[1.] Let $\eps>0$, $L\ge4$ even, $J\ge1$, $\kappa\in\R$, $g\ge0$, and let the slab length of the path model be the $\tau$ of the data. For every real field with $|s|\le\frac12$,
+\[
+ \mathcal Z[F_0](y)=\mathcal Z^{\rm ex}_{L,J}(y,g).
+\]
+\item[2.] Each $\pi_Z$ is a probability measure. The marks lie in $S_Z$. The coefficient $f_Z$ is an entire function of $y\in\C^4$, and for $\|y\|\le\frac18$
+\[
+ |f_Z(\omega_0,\omega;y)|\le\Gamma_Z\,e^{-\kappa k_Z(\omega)} .
+\]
+\item[3.] There is $c'_D>0$ such that for all $\kappa,\lambda_0,m_0\ge0$, all $0<\eps\le\frac{c'_D}{1+m_0}e^{-(6\lambda_0+66\kappa)}$, all $|\tau\mu|\le m_0$, all even $L\ge4$, all $J\ge1$ and all real $g$, every cell or edge midpoint $z$ satisfies
+\[
+ \sum_{Z:\ z\in S_Z}\Gamma_Z\,e^{\lambda_0|Z|}\le1 ,
+\]
+the sum running over the labels of $F_0$.
+\end{enumerate}
+\lean{FH.\allowbreak{}PE.\allowbreak{}exact\_\allowbreak{}all,\allowbreak{}FH.\allowbreak{}PB.\allowbreak{}F0B\_\allowbreak{}prob,\allowbreak{}FH.\allowbreak{}PB.\allowbreak{}F0B\_\allowbreak{}inside,\allowbreak{}FH.\allowbreak{}PB.\allowbreak{}F0B\_\allowbreak{}diff,\allowbreak{}FH.\allowbreak{}PB.\allowbreak{}F0B\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}BLe\_\allowbreak{}exp,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}BLe}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}PE.\allowbreak{}exact\_\allowbreak{}all,\allowbreak{}FH.\allowbreak{}PD.\allowbreak{}exact\_\allowbreak{}of3,\allowbreak{}FH.\allowbreak{}PB.\allowbreak{}A10S,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}A10S\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}term\_\allowbreak{}eq,\allowbreak{}FH.\allowbreak{}PB.\allowbreak{}SZr\_\allowbreak{}disj,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}A25S\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}piZ\_\allowbreak{}prob,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}F0\_\allowbreak{}prob,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}f0\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}f0\_\allowbreak{}diff,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}BLe\_\allowbreak{}exp,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}GZ\_\allowbreak{}exp,\allowbreak{}FH.\allowbreak{}PC.\allowbreak{}count\_\allowbreak{}cells,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}Hist.\allowbreak{}A\_\allowbreak{}10\_\allowbreak{}3,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}Num.\allowbreak{}A\_\allowbreak{}10\_\allowbreak{}sum}
+\emph{Item 1.} Two connected sets $Z,Z'$ are disjoint without neighbouring cells exactly when $S_Z\cap S_{Z'}=\emptyset$: a common edge midpoint means that an end in $Z$ equals or neighbours an end in $Z'$. So the families in $\mathcal Z[F_0]$ are those of Lemma~A.7. For such a family the density of $\pi_Z$ cancels the factors $\Gamma_Z$, tilt and $|\mathsf w|_{\rm jet}$ in $f_Z$, and leaves $\mathsf w_y(\omega)\,d\omega$. The path integral depends only on the prescribed changes, so the bit $\chi$ integrates to $1$. By Lemma~A.r the only omitted $Z$ have $\Gamma_Z=0$. For them the absolute weight vanishes almost everywhere on footprint $Z$. The signed weight vanishes wherever the absolute weight does, so these $Z$ contribute zero to Lemma~A.7. Now apply Lemma~A.7.
+
+\emph{Item 2.} The total mass of $\pi_Z$ is $1$ because $0<\Gamma_Z<\infty$. The bound is Lemma~A.p and $g_t\ge0$. In $y$ the weight $\mathsf w_y$ is a finite product of exponentials of linear functions and powers of $y_4$.
+
+\emph{Item 3.} The graph of cells has degree at most $6$. It contains at most $36^{m-1}$ connected sets of $m$ cells through a given cell. If $z$ is a midpoint, $Z$ contains one of its two ends, which gives a factor $2$. By Lemma~A.q with $\Lambda=\lambda_0+\log38$ the sum is at most
+\[
+ 2\sum_{m\ge1}36^{m-1}38^{-m}=1 .
+\]
+The constant $\log38$ is absorbed in $c_D'=c_D\,38^{-6}$.
+\end{leanproof}
+
+\nolean{Item~3 is the smallness of the starting family with which the scheme of Part~C begins. Item~2 together with the count of the auxiliary edges in Lemma~B.2 gives the pointwise bound in terms of the number of edges.}
+
+\subsection{The spin field}
+
+For a label $i$ let $\mathsf s_i=\nu^\up_i-\nu^\dn_i$. For $u\in\R$ and a marked configuration $\omega$ put
+\[
+ \Theta_u(\omega)=\exp\Big\{\tau u\int_0^J\sum_{x\text{ failed}}\mathsf s_{i_x(u')}\,du'\Big\},\qquad u_*=\frac{g_*}{128\,\eps^2}.
+\]
+\lean{FH.\allowbreak{}PH.\allowbreak{}spL,\allowbreak{}FH.\allowbreak{}PH.\allowbreak{}ThU,\allowbreak{}FH.\allowbreak{}PH.\allowbreak{}Iu,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}uStar}
+
+\renewcommand{\thetheorem}{A.11}\begin{lemma}[spin field]\label{A.11}
+Let the data be good. Let $\eps>0$, $|\mu|\le1$, $\kappa\ge0$, $L\ge4$ even, $J\ge1$, let the slab length of the path model be the $\tau$ of the data, and let $|u|\le u_*$. There are measurable functions $\Theta_Z(\theta)$, one for each label $Z$ of $F_0$ at $g=0$, such that
+\begin{enumerate}
+\item[1.] $\Theta_Z=1$ identically if $|Z|<J$;
+\item[2.] for $\|y\|\le\frac18$ the coefficient $\Theta_Zf_Z$ satisfies $|\Theta_Zf_Z|\le\Gamma_Ze^{-\kappa k}$, where $k$ is the number of edges among the marks of $\theta$;
+\item[3.] the family $F_0^\Theta$ with the coefficients $\Theta_Zf_Z$ satisfies
+\[
+ \mathcal Z[F_0^\Theta](0)=\Big(\Tr e^{-\tau J(H_\mu-uS^{\rm tot})}\Big)^2 .
+\]
+\end{enumerate}
+\lean{FH.\allowbreak{}HY.\allowbreak{}A11,\allowbreak{}FH.\allowbreak{}HY.\allowbreak{}SpinFac,\allowbreak{}FH.\allowbreak{}PH.\allowbreak{}A11\_\allowbreak{}of}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}PH.\allowbreak{}A11\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}PH.\allowbreak{}let\_\allowbreak{}sp,\allowbreak{}FH.\allowbreak{}PH.\allowbreak{}sp\_\allowbreak{}lab,\allowbreak{}FH.\allowbreak{}PH.\allowbreak{}sp\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}PH.\allowbreak{}sit\_\allowbreak{}S,\allowbreak{}FH.\allowbreak{}PH.\allowbreak{}sp\_\allowbreak{}const,\allowbreak{}FH.\allowbreak{}PH.\allowbreak{}ThU\_\allowbreak{}one,\allowbreak{}FH.\allowbreak{}PH.\allowbreak{}ThU\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}PH.\allowbreak{}ThU\_\allowbreak{}fam,\allowbreak{}FH.\allowbreak{}PH.\allowbreak{}evU,\allowbreak{}FH.\allowbreak{}PH.\allowbreak{}A7U,\allowbreak{}FH.\allowbreak{}PH.\allowbreak{}ThL\_\allowbreak{}eq,\allowbreak{}FH.\allowbreak{}PH.\allowbreak{}f0U\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}PH.\allowbreak{}zrepU,\allowbreak{}FH.\allowbreak{}PH.\allowbreak{}spinFac\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}PH.\allowbreak{}trU,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}heads\_\allowbreak{}le}
+\emph{The field acts on failures only.} In the site basis $S^{\rm tot}$ of the two layers is diagonal with entry $\sum_x\mathsf s_{\alpha_x}$. It vanishes on the four successes, since $\ket2$ and $\ket4$ have equal numbers of up and down electrons. Ordinary moves therefore do not see the field. Repeat part (a) of the proof of Lemma~A.7 for $\mathsf G+u(S^{{\rm tot}(1)}+S^{{\rm tot}(2)})$. The energy of each failed label is lowered by $u\,\mathsf s_i$, so each configuration gets the factor $\Theta_u$. The integral over failed time is additive, so $\Theta_u$ factorises over components, and parts (b) to (d) are unchanged.
+
+\emph{Item 1.} Every letter conserves $S^{\rm tot}$. So along a valid configuration with nonzero entries the sum of $\mathsf s$ over the failed plaquettes is constant in time. If the footprint has fewer than $J$ cells, some slab contains none of them. At almost every time of that slab nothing is failed, because a failed plaquette would put a cell of the slab into the footprint. So the constant is $0$ and $\Theta_u(\omega)=1$. Define $\Theta_Z=1$ if $|Z|<J$ and $\Theta_Z=\Theta_u(\omega)$ otherwise. On configurations with nonzero weight this agrees with $\Theta_u$.
+
+\emph{Item 2.} One has $|\mathsf s_i|\le8$. Hence $\Theta_u(\omega)\le e^{8\tau|u|T_f}\le e^{g_tT_f/16}$ for $|u|\le u_*$. The factor $e^{-g_tT_f/16}$ in $f_Z$ compensates this. The number of edges is at most $k_Z$ by Lemma~B.2.
+
+\emph{Item 3.} The argument for Lemma~A.10(1) applies with the additional factor, because it depends on $\omega$ only. At $y=0$ and $g=0$ the two layers are independent, and the trace over the doubled space is the square of the trace over one layer.
+\end{leanproof}
+
+\nolean{Lemma~A.11 is used in Part~H to show that a sector with nonzero total spin does not lower the energy. The effect of the field is confined to components that wind around the whole period.}

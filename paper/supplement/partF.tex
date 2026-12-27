@@ -1,0 +1,483 @@
+\renewcommand{\thesection}{F}\section{Excluding a failed size}\label{sec:F}
+
+\nolean{This Part proves the assertions at a side $D$ from the assertions at smaller sides. The method is the same each time. Suppose that an assertion fails at $D$ along a sequence of sides tending to infinity. The failure gives a probability law on histories in a cube of side $D$ whose partition function is large. We call it a witness. Such a law spends little energy, so typical smaller cubes inside it pass all the tests of Part B. For these cubes the assertions at smaller sides apply, and they give a partition function smaller than the assumed one.}
+
+\subsection*{F.0. Setting}
+
+\nolean{Two warnings on letters. In this Part $d$ is the depth fraction of Definition~J.a, while in Part~G it is the side of a torus. The letter $m$ is the net charge of a wall, while in Parts G and J it is the subgradient of the pressure. From Definition~F.g on, the letter $Q$ with an argument, as in $Q(z)$, is a density; it is called $q$ in Parts D and E. Without an argument $Q$ is a cube.}
+
+\renewcommand{\thetheorem}{F.a}\begin{definition}[setting and notation]\label{F.a}
+We fix a valid list of constants (Definition~J.a) that is admissible in the sense of Definition~J.d, the model of Parts A to C, and the rank rule of Part B. We assume the standing bounds
+\[
+|\mu|\le C_s\eps_0,\qquad|\nu-1|^2\le C_s\eps_0,\qquad|p-p_*|\le C_s\eps_0 .
+\]
+For a side $s$ and a price $H\in(0,\infty]$ put
+\begin{gather*}
+a_s(H)=\max\bigl(s^{-\gamma},\min(s^{-\theta_1},H^{-p_1})\bigr),\qquad T_s=a_s(H)^2s^3,\\
+c_*=(4K^2+8)^{-\xi_1},\qquad h(x)=\min(x^2,|x|).
+\end{gather*}
+Write $a$ and $T$ for $a_D(H)$ and $T_D$. The pair $(s,H)$ is \emph{screened} if $H\le s^{\xi_1}$. The \emph{actual price} $H_{act}$ and the field $b\in\R^3$ satisfy at side $s$
+\begin{gather*}
+(1-s^{-\delta})H\le H_{act}\le H,\tag{F1}\\
+|b|\le\min\bigl(s^{-\gamma},\,s^{-\delta}a_s(H)\bigr).\tag{F2}
+\end{gather*}
+These are the conditions (B9) and (B10) of Part~B. Put $\lambda_D=H_{act}/(aD)\in[0,\infty]$. For a wall $\lambda$ of a cube let $m$ be its net charge. The product $H_{act}|m|$ is $0$ for $m=0$, also at $H_{act}=\infty$. The kernels are those of Part B: $Z_o(\lambda;b)$ is the kernel without graph and flags, and $Z(\lambda;b;f)$ is the kernel with a graph $G$, a family of flags and an observable $f$.
+\lean{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}StdAt,\allowbreak{}FH.\allowbreak{}amp,\allowbreak{}FH.\allowbreak{}TT,\allowbreak{}FH.\allowbreak{}cstar,\allowbreak{}FH.\allowbreak{}hfun,\allowbreak{}FH.\allowbreak{}Screened,\allowbreak{}FH.\allowbreak{}B9,\allowbreak{}FH.\allowbreak{}B10,\allowbreak{}FH.\allowbreak{}Case.\allowbreak{}lam,\allowbreak{}FH.\allowbreak{}Hm,\allowbreak{}FH.\allowbreak{}Zo,\allowbreak{}FH.\allowbreak{}Zw}
+\end{definition}
+
+\renewcommand{\thetheorem}{F.b}\begin{definition}[data of a kernel]\label{F.b}
+Let $Q$ be a cube of side $s$.
+\begin{itemize}
+\item The wall is \emph{admitted} if it passes the tests of Part B at price $H$. In the statements about lower bounds we also ask that its caps lie within $8$ of their face.
+\item The wall is \emph{unrestricted} if it consists of any words and finitely many half-actions at sites of $Q$, strictly inside the time interval and in the outer strip of width $16$, without caps.
+\item The exterior is open or conditional. In the second case it can occur, and its markers lie outside $Q$.
+\item The graph $G$ satisfies the conditions of Part B, and each node has an edge.
+\item Flags have scales $r$ with $r_0\le r\le s/K$, coefficients in $[0,1+s^{-\delta}]$, and laws of total mass $1$. The balls of radius $16r$ about them are disjoint and lie in $Q$.
+\item An \emph{extra test} is a flag $e$ of scale $r$ with $B\le r$ and $Kr\le s\le2K^2r$, whose law has total mass $1$. Its \emph{failure probability} is a function of the history. Let $\pi$ be the fraction of admitted placements of its trial cube. According to its mode, the failure probability is $\mathbf 1_{\pi<1/2}$; or $(1-\pi)^{m_r}$ with $m_r=\lceil T_r^2\rceil$; or $1$ if $\pi<\frac12$ and $(1-\pi)^{m_r}$ otherwise.
+\end{itemize}
+\lean{FH.\allowbreak{}Admitted,\allowbreak{}FH.\allowbreak{}Adm,\allowbreak{}FH.\allowbreak{}Unrestr,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}ExtOk,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}GraphOk,\allowbreak{}FH.\allowbreak{}FlagsOk,\allowbreak{}FH.\allowbreak{}ExtraOkv,\allowbreak{}FH.\allowbreak{}Flag.\allowbreak{}padm,\allowbreak{}FH.\allowbreak{}Flag.\allowbreak{}prob}
+\end{definition}
+
+\renewcommand{\thetheorem}{F.c}\begin{definition}[assertions F, P and L at side $s$]\label{F.c}
+All cubes have side $s$, and (F1) holds. In F and P condition (F2) holds, every edge of $G$ has charge at least $\Lambda-s^{-\delta}$, and flags are as in Definition~F.b.
+
+\emph{Assertion F.} Let $H\ne0$. For every admitted wall whose caps are those of $G$, and every extra test at depth at least $ds$ in $Q$ with failure probability $f$,
+\[
+Z(\lambda;b;f)\le\exp\bigl(-s^{-\delta}T_s\bigr)\,Z_o(\lambda;b).
+\]
+
+\emph{Assertion P.} Let $H\ge c_*s^{\xi_1}$. For every unrestricted wall,
+\[
+\log Z(\lambda;b;1)\le p|Q|+C_1|b|^2|Q|+C_2s^{2+\sigma}.
+\]
+
+\emph{Assertion L.} Let $H\ge c_*s^{\xi_1}$. For every admitted wall,
+\[
+\log Z_o(\lambda;0)+H_{act}|m|\ge p|Q|-C_{adm}T_s .
+\]
+\lean{FH.\allowbreak{}U.\allowbreak{}AssertFv,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}AssertP,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}LowerAt}
+\end{definition}
+
+\renewcommand{\thetheorem}{F.d}\begin{definition}[S-prior]\label{F.d}
+\emph{S-prior at $D$}, with threshold $D_{f,0}$, consists of the following.
+\begin{itemize}
+\item The standing bounds, and $D_f\ge\max(1,D_{f,0})$, $D_f^4\le\Lambda$, $e^{2\Lambda^2}\le r_0$, $0\le\eps_0\le e^{-4\Lambda^2}$, $\eps_0D_f\le1$.
+\item The potential satisfies the bounds of Theorem~C.11.
+\item For every $s$ with $\frac32D_f\le s\le(1-c_{gap})D$, assertions F, P and L hold with weaker constants: the exponent in F is $-s^{-\delta}T_s+\frac2{100}$, the right side of P is increased by $\frac1{100}$, and the right side of L is decreased by $\frac1{100}$.
+\item For every $s$ with $\frac{3D_f}{2K}\le s\le(1-c_{gap})D$, every $H\ne0$, every $b$ with (F2) and every admitted wall,
+\[
+\log Z_o(\lambda;b)+H_{act}|m|\ge-C_4s^{3+7\sigma}.
+\]
+\end{itemize}
+All assertions are read with the one potential that belongs to $D$. In this Part ``a sequence'' means a sequence of cases with $D\to\infty$, $H\ne0$, (F1) and S-prior at every $D$. The words ``for large $D$'' refer to such a sequence. The \emph{main range} is $H\ge c_*D^{\xi_1}$.
+\lean{FH.\allowbreak{}U.\allowbreak{}SPrior,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}SPriorv,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}AssertFt,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}AssertPt,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}LowerAtt,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}TermAt,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}Sq,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}Sqv,\allowbreak{}FH.\allowbreak{}Range,\allowbreak{}FH.\allowbreak{}LargeH}
+\end{definition}
+
+\nolean{The last item is Theorem~D.4, a weak lower bound that holds without the induction. The losses $\frac1{100}$ pay for reading an assertion with the potential of $D$ instead of the potential of $s$. The threshold $D_{f,0}$ is always chosen before the sequence.}
+
+\renewcommand{\thetheorem}{F.e}\begin{definition}[witnesses]\label{F.e}
+A \emph{witness} at $D$ consists of a cube $Q$ of side $D$; a wall, an exterior, a graph and flags as above, where every edge of the graph has charge at least $\Lambda-D^{-\delta}$; a field $b$; an observable $0\le f\le1$, measurable in the times of the events; and a real number $\mathcal B$. The wall is unrestricted (a \emph{free} witness) or admitted with the caps of $G$. We require
+\begin{equation*}
+\log Z(\lambda;b;f)+\mathbf 1_{adm}H_{act}|m|\ \ge\ p|Q|-\mathcal B .\tag{F3}
+\end{equation*}
+Its law $\nu$ is the law on histories with density proportional to $f$ times the weight. $E$ is the expectation in $\nu$. A \emph{sequence of witnesses} has bounds $|b|\le C_ba$ and $A\le C_AT$, where
+\begin{equation*}
+A=\max(\mathcal B,0)+|b|^2D^3+D^{2+\sigma}+g .\tag{F4}
+\end{equation*}
+We assume the main range, $\lambda_D\to\ell\in[0,\infty]$, and one of four modes. They fix the number $g$, with a constant $c_\rho>0$.
+\begin{itemize}
+\item \emph{Free}: free witnesses, $g=0$.
+\item \emph{Zero}: admitted, $H<\infty$, $\ell=0$, $g=H_{act}|m|$.
+\item \emph{Positive}: admitted, $H<\infty$, $\ell>0$, $4c_\rho aD\le H_{act}$, $g=2c_\rho aD|m|$.
+\item \emph{Top}: admitted, $H=\infty$, $g=0$.
+\end{itemize}
+Put $\hat A=A+D^{-\kappa_d/2}T$.
+\lean{FH.\allowbreak{}Wit,\allowbreak{}FH.\allowbreak{}Wit.\allowbreak{}mass,\allowbreak{}FH.\allowbreak{}Wit.\allowbreak{}E,\allowbreak{}FH.\allowbreak{}Wit.\allowbreak{}A,\allowbreak{}FH.\allowbreak{}Ahat,\allowbreak{}FH.\allowbreak{}Mode,\allowbreak{}FH.\allowbreak{}Mode.\allowbreak{}Ok,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}WitOk,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}WSqv}
+\end{definition}
+
+\renewcommand{\thetheorem}{F.f}\begin{definition}[random subcubes]\label{F.f}
+A \emph{candidate} is a random subcube $Q'\subset Q$. Its side $u$ is fixed, or uniform in $[r,2r]$. Its phase has a given law, and its shift is uniform in a cube of size $\kappa u$. It is \emph{allowed for} $(c_0,\kappa_0)$ if all its sides are at most $D$, the least of them is at least $D/(2K^2)$, all its placements have distance at least $c_0D$ from the boundary of $Q$, and $\kappa_0\le\kappa\le\frac18$. A placement is \emph{excluded} if one of its time faces lies within $\frac1{200}$ of an integer. In expectations of a function of $Q'$, $E$ includes the average over the placement. The wall that a history induces on $Q'$ is the one defined by the cutting rule of Part B.
+\lean{FH.\allowbreak{}Cnd,\allowbreak{}FH.\allowbreak{}Cnd.\allowbreak{}Ok,\allowbreak{}FH.\allowbreak{}RCand,\allowbreak{}FH.\allowbreak{}RCand.\allowbreak{}Ok,\allowbreak{}FH.\allowbreak{}Wit.\allowbreak{}EC,\allowbreak{}FH.\allowbreak{}Excl,\allowbreak{}FH.\allowbreak{}candRec}
+\end{definition}
+
+\subsection*{F.1. Lower bounds for admitted walls}
+
+\renewcommand{\thetheorem}{F.g}\begin{definition}[densities along a sequence]\label{F.g}
+A \emph{density} is a convex function $Q:\R^3\to\R$ with $c_q|z|^2\le Q(z)\le C_q|z|^2$. We say that \emph{the lower bounds of Part D hold along a sequence} if every subsequence has a further subsequence and a density $Q$ such that Theorems~D.17 and D.19 with this $Q$, and Theorem~D.20, hold along all its subsequences, at all prices $H\ne0$ with (F1). In Theorem~D.17 the cubes may be perturbed by at most $k_{\max}$.
+\lean{FH.\allowbreak{}QOk,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}AtDs,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}Need\_\allowbreak{}D\_\allowbreak{}17,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}Need\_\allowbreak{}D\_\allowbreak{}19,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}Need\_\allowbreak{}D\_\allowbreak{}20}
+\end{definition}
+
+\renewcommand{\thetheorem}{F.1}\begin{lemma}[lower bound at $D$]\label{F.1}
+Let $c_q>0$, $C_q$ and $\sigma\in(0,1)$ be given. There is a constant $C>0$, depending only on them, with the following property. Let $F$ be any list as in Definition~F.a with this $\sigma$, and let $k_{\max}\ge4B+4b_0$. Then there is $D_{f,0}$ such that along every sequence in the main range along which the lower bounds of Part D hold, for large $D$ and all admitted walls of cubes of side $D$,
+\[
+\log Z_o(\lambda;0)+H_{act}|m|\ge p|Q|-C\,T.
+\]
+If moreover $\lambda_D\to0$, then the same holds with $C$ replaced by any $e>0$. If $C\le C_{adm}$, assertion L holds at $D$ for large $D$, for all prices at once.
+\lean{FH.\allowbreak{}U.\allowbreak{}X.\allowbreak{}F\_\allowbreak{}1a\_\allowbreak{}cite,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}X.\allowbreak{}F\_\allowbreak{}1b\_\allowbreak{}cite,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}Y.\allowbreak{}F\_\allowbreak{}1a,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}Y.\allowbreak{}F\_\allowbreak{}1b,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}Y.\allowbreak{}F\_\allowbreak{}1t\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}1t}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}1a\_\allowbreak{}regular,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}X.\allowbreak{}F\_\allowbreak{}1\_\allowbreak{}band,\allowbreak{}FH.\allowbreak{}band\_\allowbreak{}err,\allowbreak{}FH.\allowbreak{}W8.\allowbreak{}trim,\allowbreak{}FH.\allowbreak{}W8.\allowbreak{}rect\_\allowbreak{}err,\allowbreak{}FH.\allowbreak{}W8.\allowbreak{}admit,\allowbreak{}FH.\allowbreak{}W8.\allowbreak{}pad,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}X.\allowbreak{}F\_\allowbreak{}1a\_\allowbreak{}cite,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}X.\allowbreak{}F\_\allowbreak{}1b\_\allowbreak{}cite,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}Y.\allowbreak{}F\_\allowbreak{}1t\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}W8.\allowbreak{}f1,\allowbreak{}FH.\allowbreak{}W8.\allowbreak{}frame,\allowbreak{}FH.\allowbreak{}S8.\allowbreak{}item}
+Suppose the claim fails. Pass to a subsequence of failures on which all pairs $(D,H)$ are screened, or none is. We may also assume that $\lambda_D$ converges and that a density $Q$ is given.
+
+\emph{Not screened.} The normalised fluxes of the walls on dyadic tiles are bounded, because the walls are admitted. By compactness (Part E, item E.13) a subsequence converges to a limiting flux system whose norm is bounded in terms of $\sigma$. By item E.15(1) the limiting problem with this flux has cost at most $K_1N^2/c_q$, where $K_1$ is absolute and $N$ depends on $\sigma$ only. Theorem~D.17 at $H=\infty$, Theorem~D.19 at positive limits of $\lambda_D$, or Theorem~D.20 if $\lambda_D\to0$, gives the lower bound with any constant larger than this cost. Take $C=K_1N^2/c_q+1$. If $\lambda_D\to0$ only Theorem~D.20 is used, and the loss is $eT$.
+
+\emph{Screened.} Here $H\le D^{\xi_1}$. We compare with a simple wall. Remove one layer of elementary tiles from $Q$. Move the time faces by at most $2$ units, so that they are not excluded. On the remaining box take one temporal word at both ends, with discrepancy at most $4$ on every temporal tile, and no incidences. This wall is admitted at $H=\infty$. Its normalised fluxes tend to $0$. So Theorem~D.17 applies to it with cost $o(1)$. The change of volume and the passage from the box to $Q$ cost $O(D^2)$. By Lemma~B.12 the given wall can be joined to the simple one at a cost of smaller order than $T$, since $2+3\sigma+\max(\xi_1,4\sigma)<3-2\theta_1$. So the loss is $o(T)$.
+
+The last claim follows by applying the first to arbitrary sequences of prices.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{F.2}\begin{lemma}[net charge]\label{F.2}
+There is $C$ such that for every cube of side $s\ge\max(1,B)$, every $H\ne0$ and every admitted wall, $|m|\le Cs^{2+3\sigma}$. If $(s,H)$ is not screened, then $|m|\le6\,a_s(H)\,s^2$. Consequently, along a sequence in the main range for which all $(D,H)$ are screened, $\sup H_{act}|m|=o(T)$, where the supremum is over admitted walls.
+\lean{FH.\allowbreak{}F\_\allowbreak{}2,\allowbreak{}FH.\allowbreak{}F\_\allowbreak{}2\_\allowbreak{}proved,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}1c,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}1c\_\allowbreak{}proved}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}F\_\allowbreak{}2\_\allowbreak{}proved,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}1c\_\allowbreak{}proved}
+The net charge is the sum of the charges of the wall actions and of the two end words. Test 2 bounds the number of wall actions by a multiple of $s^{2+3\sigma}$, and each word contributes at most a multiple of $s^2$. This gives the first bound, on every side. If $(s,H)$ is not screened, test 5 bounds the flux through each of the six faces by $a_s(H)s^2$, and the net charge is a signed sum of these fluxes. For the last claim, $H_{act}\le D^{\xi_1}$ gives $H_{act}|m|\le CD^{2+3\sigma+\xi_1}$. In the band $a\ge$ a constant times $D^{-\theta_1}$, so $T\ge cD^{3-2\theta_1}$, and the exponents compare as above.
+\end{leanproof}
+
+\nolean{The label F.3 is not used. The same holds for F.9 to F.11 and F.13 to F.16. What the proof needs in their place is contained in the proofs of Propositions~F.12 and F.17.}
+
+\subsection*{F.2. The pressure bound for bounded fields}
+
+\renewcommand{\thetheorem}{F.n}\begin{lemma}[bare bound]\label{F.n}
+There is $C_b>0$, depending on $\tau$ only, and for all $c_\mu,c_p\ge0$ there is $C>0$, with the following property. Let $\eps_0\ge0$, $|\mu|\le c_\mu\eps_0$ and $|\nu-1|^2\le c_\mu\eps_0$. For all integers $k,l\ge1$ let $(p+c_p\eps_0)kl\ge-2\tau E_{k,l}$, where $E_{k,l}$ is the lowest energy of one layer of the pure model on the open $k\times l$ rectangle. Let the potential satisfy (A1) of Definition~B.D8 with norm $\eps_0$. Let $g\ge0$ be the pin rate and $|b|\le1$. Let $Q$ be a box with spatial sides $L_1,L_2$ and duration $\ell\ge1$, with a wall whose actions lie in the closed box. Then for every exterior
+\begin{equation*}
+\log Z_o(\lambda;b)\le p|Q|+C_b|b|^2|Q|+C(\eps_0+g)|Q|+C(L_1+L_2)\ell .\tag{F8}
+\end{equation*}
+Let moreover $g\le1$, and let a graph for $Q$ with charges at least $0$, a family of flags with scales $r_f$ and coefficients $\varrho_f$, and an observable with values in $[0,1]$ be given. Then $\log Z(\lambda;b;f)$ is at most the right side of (F8) plus $24|b|$ for each full edge plus $\sum_f\varrho_fr_f^{3/2}$.
+\lean{FH.\allowbreak{}F4.\allowbreak{}F8,\allowbreak{}FH.\allowbreak{}F4.\allowbreak{}POk,\allowbreak{}FH.\allowbreak{}F4.\allowbreak{}PTie,\allowbreak{}FH.\allowbreak{}F4.\allowbreak{}bE,\allowbreak{}FH.\allowbreak{}F4.\allowbreak{}InBox,\allowbreak{}FH.\allowbreak{}F4.\allowbreak{}rew}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}F4.\allowbreak{}F8,\allowbreak{}FH.\allowbreak{}F4.\allowbreak{}F8\_\allowbreak{}K,\allowbreak{}FH.\allowbreak{}F4.\allowbreak{}gen\_\allowbreak{}box,\allowbreak{}FH.\allowbreak{}F4.\allowbreak{}H2\_\allowbreak{}shape,\allowbreak{}FH.\allowbreak{}F4.\allowbreak{}gen\_\allowbreak{}form,\allowbreak{}FH.\allowbreak{}F4.\allowbreak{}kernel\_\allowbreak{}mat,\allowbreak{}FH.\allowbreak{}F4.\allowbreak{}edge\_\allowbreak{}n3}
+Between two prescribed actions the free events of $Q$ act as a semigroup on functions of words. If the quadratic form of its generator is at most $\Lambda$, then the kernel is entrywise at most a matrix of norm $e^{\Lambda\ell}$, whatever the prescribed actions are. The generator is compared with two layers of the pure model on the open rectangle. The quadratic bound for the pure model in a constant field gives at most $-2\tau E_{L_1,L_2}$ plus a constant times $|b|^2L_1L_2$, plus a constant times $(\eps_0+g)L_1L_2$ and a constant times $L_1+L_2$. The first constant depends on $\tau$ only. The assumption on $p$ replaces $-2\tau E_{L_1,L_2}$ by $pL_1L_2$ with an error of the third kind. The potential of $Q$ is at most $3\eps_0|Q|$. For the marked kernel, the failure probabilities and the powers of $g$ are at most $1$, and a full edge has a field factor of at most $e^{24|b|}$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{F.4}\begin{proposition}[pressure bound]\label{F.4}
+There are $\mathcal K,C>0$ such that the following holds whenever S-prior holds at $D$ and $D_f\ge256$. Let $b_0\le w\le(1-c_{gap})D$ and $w\le s$. Let $H\ge c_*w^{\xi_1}$, and let (F1) hold at side $w$. Let $Q$ be a box whose three side lengths are at least $w$. Take a field with $|b|\le1$, an unrestricted wall, an exterior and a graph as in Definition~F.b, with charges at least $\Lambda-s^{-\delta}$, and flags allowed at side $s$. Then
+\[
+Z(\lambda;b;1)\le\exp\Bigl(p|Q|+\mathcal K|b|^2|Q|+C|Q|w^{-1+\sigma}\Bigr).
+\]
+\lean{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}ConstantPressure,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}pressure}
+\end{proposition}
+\begin{leanproof}{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}pressure,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}window\_\allowbreak{}model,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}window\_\allowbreak{}of}
+Call a dyadic multiple $v$ of $b_0$ with $v\le w$ \emph{suitable} if $v=b_0$ or $|b|\le v^{-(\gamma+\delta)}$. Take the largest suitable $v$ and divide $Q$ into boxes of side comparable with $v$. On each box use assertion P at a prior side when $v$ lies in its range, and the bare bound (F8) for smaller $v$. The price condition holds at $v$ since it holds at $w$. The cuts cost a constant times the area of the seams, that is $C|Q|v^{-1+\sigma}$ in all. A flag that meets a seam is dropped, and its premium is counted in this cost.
+
+It remains to compare $v$ with $w$. If $2v>w$, then $v^{-1+\sigma}\le2w^{-1+\sigma}$. Otherwise $2v$ is not suitable, so $|b|>(2v)^{-(\gamma+\delta)}$. By (J4), $2(\gamma+\delta)<1-\sigma$, so $(2v)^{-1+\sigma}\le|b|^2$. In both cases $v^{-1+\sigma}\le2(|b|^2+w^{-1+\sigma})$. This gives the two error terms.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{F.4p}\begin{proposition}[F.4$'$, exponential moments of currents]\label{F.4p}
+In the situation of Proposition~F.4 let $R_1,\dots,R_k$ be disjoint boxes and let $z_1,\dots,z_k$ be vectors with $|b|\le1$ and $|b+z_i|\le1$. Let $I_i$ be the current of the history through $R_i$ in the direction $z_i$, with its vertical part centred by the density $\nu$. There are $\mathcal K,C,C'>0$, independent of the boxes and vectors, such that
+\begin{multline*}
+\log Z\Bigl(\lambda;b;e^{\sum_iI_i}\Bigr)\le p|Q|+\mathcal K\Bigl(|b|^2|Q|+\sum_i|z_i|^2|R_i|\Bigr)\\
++C|Q|w^{-1+\sigma}+C'w^\sigma\sum_i\bigl(\ell_1(R_i)+\ell_2(R_i)+\ell_3(R_i)+w\bigr)^2 ,
+\end{multline*}
+where $\ell_1,\ell_2,\ell_3$ are the side lengths.
+\lean{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}Moments,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}moments}
+\end{proposition}
+\begin{leanproof}{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}moments,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}rect\_\allowbreak{}pressure,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}Boxes.\allowbreak{}mass\_\allowbreak{}eq,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}Setup.\allowbreak{}blocks,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}Setup.\allowbreak{}minimum,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}Setup.\allowbreak{}constant,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}Setup.\allowbreak{}profile\_\allowbreak{}est,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}Boxes.\allowbreak{}profile,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}Boxes.\allowbreak{}layer\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}Boxes.\allowbreak{}total\_\allowbreak{}le}
+Inserting $e^{\sum I_i}$ replaces the field $b$ by $b+z_i$ in $R_i$ and leaves it unchanged elsewhere. So a marked kernel with a field that is constant on finitely many disjoint boxes has to be bounded. Divide $Q$ into blocks whose sides are comparable with the largest dyadic multiple of $b_0$ that is at most $w$. On a block where the field is constant, use the bound for constant fields from Proposition~F.4, with $|b+z_i|^2\le2|b|^2+2|z_i|^2$.
+
+A block on which the field is not constant meets the boundary of some $R_i$. Divide it into blocks of half the side, and repeat. At the smallest scale $b_0$ a block that still meets a boundary is bounded by $e^{C|\text{block}|}$.
+
+The blocks of scale $v$ that are treated in this way lie in a layer of width at most $Cv$ about the faces of the $R_i$. The volume of this layer is at most $Cv\sum_i(\ell_1+\ell_2+\ell_3+w)^2$. A division at scale $v$ costs $Cv^{-1+\sigma}$ for each unit of volume. So scale $v$ contributes at most $Cv^\sigma\sum_i(\ell_1+\ell_2+\ell_3+w)^2$. The sum over the dyadic scales $v\le w$ is geometric and gives the last term.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{F.5}\begin{lemma}[a first moment bound]\label{F.5}
+Let $D_{f,0}\ge26$. There is a constant $C$, depending on the fixed constants and on $C_A$, such that for every sequence of witnesses and large $D$ the number $n$ of events of the history (moves and pins) and the number $k$ of full edges of the graph satisfy
+\[
+E\,(n+24k)\le C\,D^3 .
+\]
+\lean{FH.\allowbreak{}FM8.\allowbreak{}first}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}FM8.\allowbreak{}first,\allowbreak{}FH.\allowbreak{}FM8.\allowbreak{}mean\_\allowbreak{}score,\allowbreak{}FH.\allowbreak{}FM8.\allowbreak{}control\_\allowbreak{}ev,\allowbreak{}FH.\allowbreak{}FM8.\allowbreak{}kernel\_\allowbreak{}pin,\allowbreak{}FH.\allowbreak{}FM8.\allowbreak{}forced,\allowbreak{}FH.\allowbreak{}FM8.\allowbreak{}score\_\allowbreak{}ge}
+Consider a score which is the sum of $k$ and of a price for the times of the events, in which short gaps between consecutive events, and between events and the possible clock times of walls, are expensive. It is at least $k+n$. The exponential moment of the score in the kernel is at most $e^{CD^3}$, by the bare bound of Part B with the full charges and all events included. Each pin carries activity $e^{-H_{act}}$, and an admitted wall with net charge $m$ forces at least $|m|$ of them, counted with the sources. This produces a factor $e^{-H_{act}|m|}$, which cancels the corresponding term in (F3). Dividing by the lower bound (F3), and using $\mathcal B\le C_AT\le C_AD^3$, we get $E\,e^{\text{score}}\le e^{C'D^3}$. The inequality $1+x\le e^x$, applied to the difference of the score and $C'D^3$, bounds the mean of the score by $C'D^3+1$. This gives the claim.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{F.6}\begin{lemma}[a small field costs little]\label{F.6}
+There is $D_{f,0}$, and for each $\ell\in[0,\infty]$ a constant $C$, such that the following holds along every sequence in the main range with $\lambda_D\to\ell$ along which assertion L holds at $D$. For large $D$, every admitted wall and every $b$ with (F2),
+\[
+\log Z_o(\lambda;b)\ge\log Z_o(\lambda;0)-C\,D^{-\delta/2}\,T .
+\]
+\lean{FH.\allowbreak{}U.\allowbreak{}X.\allowbreak{}F\_\allowbreak{}6,\allowbreak{}FH.\allowbreak{}N8.\allowbreak{}f6}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}N8.\allowbreak{}f6,\allowbreak{}FH.\allowbreak{}N8.\allowbreak{}low\_\allowbreak{}price,\allowbreak{}FH.\allowbreak{}N8.\allowbreak{}wall\_\allowbreak{}cost,\allowbreak{}FH.\allowbreak{}N8.\allowbreak{}prior\_\allowbreak{}upper,\allowbreak{}FH.\allowbreak{}N8.\allowbreak{}relief}
+Since $H\ge c_*D^{\xi_1}$, there is a finite price $h\le H_{act}$ with $h\le D^{\xi_1}$ for which the upper bounds of Section F.2 are still available at scale $D$. By Lemma~F.2, $h|m|\le RT$ for all admitted walls, with a constant $R$. On screened sides this uses the first bound there, and otherwise the second one and $D^{\xi_1}\le aD$.
+
+Put $u=D^{\delta/2}$. H\"older's inequality compares three kernels: that with activity $e^{-H_{act}}$ and field $0$, that with activity $e^{-H_{act}}$ and field $b$, and that with activity $e^{-h}$ and a field of size $u|b|$ in the reversed direction. Suppose the first is at least $e^{\mathcal A}$ after its term $H_{act}|m|$ is added, and the third is at most $e^{\mathcal B'}$. Then the logarithm of the second is at least that of the first minus $(\mathcal B'-\mathcal A+RT)/u$. Assertion L at $D$ gives $\mathcal A=p|Q|-C_{adm}T$. By (F2), $u|b|\le D^{-\delta/2}a\le a$. The argument of Proposition~F.4, applied to admitted walls at the price $h$, gives $\mathcal B'=p|Q|+C'T$. The loss is at most $(C'+C_{adm}+R)D^{-\delta/2}T$.
+\end{leanproof}
+
+\nolean{Lemma~F.6 is used only in Theorem~F.22, after Lemma~F.1 has been proved at the side $D$.}
+
+\subsection*{F.3. What a witness costs}
+
+\renewcommand{\thetheorem}{F.7}\begin{proposition}[the graph and the flags are cheap]\label{F.7}
+There is $C>0$, chosen before the bounds of the witness, the mode and the sequence, such that if $D_{f,0}\ge256$ then for every sequence of witnesses and large $D$
+\[
+k+\sum_Fr_F^{3/2}\le C\,D^\delta A,
+\]
+where $k$ is the number of full edges and $r_F$ are the scales of the flags.
+\lean{FH.\allowbreak{}F7.\allowbreak{}Charges,\allowbreak{}FH.\allowbreak{}F7.\allowbreak{}item}
+\end{proposition}
+\begin{leanproof}{FH.\allowbreak{}F7.\allowbreak{}item,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}pressure,\allowbreak{}FH.\allowbreak{}F7.\allowbreak{}units,\allowbreak{}FH.\allowbreak{}F7.\allowbreak{}compare,\allowbreak{}FH.\allowbreak{}F7.\allowbreak{}refund,\allowbreak{}FH.\allowbreak{}F7.\allowbreak{}raised,\allowbreak{}FH.\allowbreak{}F7.\allowbreak{}bound\_\allowbreak{}refund,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}Gauge.\allowbreak{}ready}
+Put $s=\frac34D$ and $\omega=\bigl((\frac34)^{-\delta}-1\bigr)D^{-\delta}=s^{-\delta}-D^{-\delta}$.
+
+\emph{Change of the weights.} Lower the charge of every full edge by $\omega$. Drop the flags with $r_F>s/K$. Raise the coefficient of every other flag by $\omega$. The new charges are at least $\Lambda-s^{-\delta}$ and the new coefficients at most $1+s^{-\delta}$, so the new data are allowed at side $s$. The reserved balls of the dropped flags are disjoint. So there are few of them, and their premiums and the missing increments are together at most $CD^2$. The factors of the dropped flags are at most $1$. The other test probabilities do not depend on the charges. Hence the kernel grows by at least the factor
+\[
+\exp\Bigl(\omega\bigl(k+\sum_Fr_F^{3/2}\bigr)-CD^2\Bigr).
+\]
+
+\emph{Admitted walls.} Remove the caps from the wall. The rest is an unrestricted wall, so Proposition~F.4 applies to it. In the modes with a price, lower the price slightly. At least $|m|$ pins are forced, counted with the sources, so the change of the pin activity leaves a loss of at most $g$ in comparison with (F3).
+
+\emph{Comparison.} Proposition~F.4 with $w=s$ bounds the new kernel. Comparing with (F3) gives
+\[
+\omega\Bigl(k+\sum_Fr_F^{3/2}\Bigr)\le\mathcal B+g+C|b|^2D^3+CD^{2+\sigma}+CD^2\le C'A\,.
+\]
+\end{leanproof}
+
+\renewcommand{\thetheorem}{F.8}\begin{proposition}[events selected from a history]\label{F.8}
+There is $L>0$ such that if $D_{f,0}\ge256$ then for every sequence of witnesses and large $D$ the following holds. Let $\bar\Lambda=24$ if $D\le e^{\Lambda^2}$ and $\bar\Lambda=\Lambda$ otherwise. Let $W$ be a nonnegative function on finite lists of moves and times, measurable in the times. Let $f\ge0$ be an observable such that for each history there is a sublist of its ordinary moves on which $W$ is at least $f$. If
+\[
+\sum_n\bigl(2\tau e^{3\bar\Lambda+92}\bigr)^n\sum_{e_1,\dots,e_n}\int W(e,t)\,dt\le e^{Z},
+\]
+where the sum runs over lists of ordinary moves and the integral over increasing times, then $E\,f\le\exp(LD^\delta A+Z)$.
+
+Consequently, with constants $L'$, $L''$ and $L'''$,
+\begin{align*}
+E\sum_{z:\,N_z>N/64}N_z\log N_z&\le L'D^{2\delta}A,\tag{F5}\\
+E\sum_{z:\,n_z>D^\sigma}n_z\log n_z&\le L''D^{2\delta}A,\tag{F6}\\
+E\Bigl(\sum_{g}\log_+\frac{q_D}g+\sum_{t}\log_+\frac{q_D}{\operatorname{dist}(t,\mathcal C)}\Bigr)&\le L'''D^{2\delta}A .\tag{F7}
+\end{align*}
+In (F5), $N=\lfloor D^\sigma\rfloor$, and $N_z$ counts the moves in the cell $z$, a block of $N\times N$ sites times a time interval of length $N^{-2}$. In (F6), $n_z$ counts the moves in the unit cell $z$. In (F7), $t$ runs over the times of the ordinary moves and $g$ over the gaps between consecutive ones. The set $\mathcal C$ consists of all possible cap times, near the time interval of $Q$, of trial cubes with sides in $[D/(2K^2),D]$. Further $\log_+x=\max(\log x,0)$ and $q_D=\exp\bigl(-(2K^2)^{-4\sigma}D^{4\sigma}\bigr)$.
+\lean{FH.\allowbreak{}Ins.\allowbreak{}Selection,\allowbreak{}FH.\allowbreak{}Ins.\allowbreak{}item,\allowbreak{}FH.\allowbreak{}Short17.\allowbreak{}Tight,\allowbreak{}FH.\allowbreak{}Short17.\allowbreak{}tight\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}Sv17.\allowbreak{}Crowd,\allowbreak{}FH.\allowbreak{}Sv17.\allowbreak{}crowd\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}GX8.\allowbreak{}Gaps,\allowbreak{}FH.\allowbreak{}GX8.\allowbreak{}item,\allowbreak{}FH.\allowbreak{}qp}
+\end{proposition}
+\begin{leanproof}{FH.\allowbreak{}Ins.\allowbreak{}item,\allowbreak{}FH.\allowbreak{}Ins.\allowbreak{}single,\allowbreak{}FH.\allowbreak{}Ins.\allowbreak{}transfer,\allowbreak{}FH.\allowbreak{}Ins.\allowbreak{}residual,\allowbreak{}FH.\allowbreak{}Ins.\allowbreak{}within,\allowbreak{}FH.\allowbreak{}F7.\allowbreak{}item,\allowbreak{}FH.\allowbreak{}Short17.\allowbreak{}tight\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}Sv17.\allowbreak{}crowd\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}GX8.\allowbreak{}gaps\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}GX8.\allowbreak{}mean\_\allowbreak{}linear,\allowbreak{}FH.\allowbreak{}GX8.\allowbreak{}together,\allowbreak{}FH.\allowbreak{}GX8.\allowbreak{}exponential}
+First drop the flags. Their test factors are at most $1$, and their premiums are at most $2\sum_Fr_F^{3/2}$, which Proposition~F.7 bounds. Walls and pins are treated as in the proof of Proposition~F.7. Sum over the possible sublists. The selected moves become additional edges of the graph, of charge $\bar\Lambda$. The rate $2\tau e^{3\bar\Lambda+92}$ contains the amplitude of a move, the charge of the new edges and the change of the potential.
+
+If $D>e^{\Lambda^2}$, the charge is $\Lambda$, and Proposition~F.4 at scale $\frac34D$ bounds the kernel with the enlarged graph. If $D\le e^{\Lambda^2}$, use the bare bound, for which charges of at least $24$ suffice. Its errors are small because $\eps_0$ is so small. With (F3) this gives the first claim.
+
+For the other claims let $f$ be the exponential of one quarter of the sum in question. In (F5) and (F6) select all moves in the crowded cells. In (F7) select the moves next to a short gap or near a time in $\mathcal C$, and use the larger of the two penalties. The integrals over the times then give a gain for each selected move that exceeds the rate and the number of choices. So the sum over all lists is at most $e^{D+1}$. This gives a bound for $\log E f$, and $e^x\ge1+x$ turns it into a bound for the mean.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{F.12}\begin{proposition}[mean energy of fluxes]\label{F.12}
+Let $C_b,C_A$, $c_0>0$ and $\kappa_0>0$ be given. There are $C_{abs}>0$ and $D_{f,0}$, and for each $c_\rho>0$ and $\ell$ a constant $C_\ell$, such that for every sequence of witnesses and large $D$ the following holds. Let $Q'$ be an allowed candidate of fixed side $u$, let $0\le j\le j_{\max}(u)$, and put $r_j=2^{-j}u$. Let $\mathcal F_P$ be the flux of the history through a tile $P$ of level $j$ of $Q'$, in the convention of Part B. Then
+\[
+E\sum_{P\text{ of level }j}r_j^3\,h\!\left(\frac{\mathcal F_P}{r_j^2}\right)\le C\Bigl(\frac{r_j}{D}\,\hat A+D^2r_j^\sigma\Bigr),
+\]
+with $C=C_{abs}$ except in the positive mode, where $C=C_\ell$. If $H=\infty$, the bound holds with $A$ in place of $\hat A$.
+\lean{FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}12v,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}Tr.\allowbreak{}R12.\allowbreak{}f12}
+\end{proposition}
+\begin{leanproof}{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}Tr.\allowbreak{}R12.\allowbreak{}f12,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}Tr.\allowbreak{}R12.\allowbreak{}of\_\allowbreak{}moments,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}moments,\allowbreak{}FH.\allowbreak{}FM8.\allowbreak{}first,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}Gauge.\allowbreak{}Tested.\allowbreak{}season,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}Gauge.\allowbreak{}Season.\allowbreak{}translated,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}Tr.\allowbreak{}R12.\allowbreak{}registered\_\allowbreak{}cost,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}Tr.\allowbreak{}R12.\allowbreak{}Ready.\allowbreak{}f19,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}Tr.\allowbreak{}Patch.\allowbreak{}stop,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}Tr.\allowbreak{}Thin.\allowbreak{}trace,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}Tr.\allowbreak{}Thin.\allowbreak{}translated,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}Tr.\allowbreak{}Thin.\allowbreak{}select,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}Tr.\allowbreak{}Thin.\allowbreak{}award\_\allowbreak{}paid,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}Tr.\allowbreak{}Quotes.\allowbreak{}free}
+\emph{Registration.} The flux in the statement uses the convention of Part B, in which cut edges are assigned to lattice faces. It differs from the flux of the lattice current through the face only by edges and moves near the boundary of the tile. After averaging over the shift of $Q'$, whose density is bounded in terms of $\kappa_0$, these differences are bounded with the first moment of Lemma~F.5. The same average turns a sum over all lattice positions of a tile into the factor $r_j/D$.
+
+\emph{Choice of a depth.} Let $x$ be the normalised flux through a tile $P$, so that $h(x)=x\min(x,1)$. Pass from the flux through $P$ to the mean of the current over a prism with base $P$, by doubling the depth $2^k$ of the prism step by step. Each step costs the currents through thin lateral strips, and the pins and sources in the prism. Proposition~F.4$'$ and (F3) bound the mean energy of the strips. Let $k$ be the largest number, with $2^k$ at most a fixed multiple of $r_j$, for which $2^k\min(x,1)$ is at most a budget $\beta D^{-\kappa_d}$. Here $\beta$ is a rate at which the pins of the history can be counted: $\beta E(\text{number of pins})\le CA$. At depth $2^i$ a source is then charged with at most the budget divided by $2^i$. The sum over all scales of these charges is at most $CA$.
+
+If the depth is comparable with $r_j$, the energy of the prism is bounded directly by Proposition~F.4$'$. Tiles with $x\le aD^{-\kappa_d}$ contribute in all at most a constant times $\frac{r_j}DD^{-\kappa_d/2}T$. This is the additional term in $\hat A$. If $H=\infty$ there are no pins. Then the full depth can be used at once, and this term is not needed.
+
+\emph{Energy in the chosen prisms.} There remain tiles with $x>aD^{-\kappa_d}$ and a smaller depth. The chosen prisms depend on the history. From them select disjoint ones, taking the largest flux first. The sum of $h(x)$ over all remaining positions of tiles is at most a constant times the sum of $2^kh(x)$ over the selected ones. For every fixed family of disjoint prisms Proposition~F.4$'$ and (F3) bound an exponential moment. The depth is maximal, so $2^k\min(x,1)$ is at least half of the budget. By the choice of $\beta$ the energy of a selected prism is therefore at least a multiple of $r_j^2D^{2\kappa_d}$. This exceeds the boundary term of the prism in Proposition~F.4$'$ and the logarithm of the number of prisms, which are at most $CD^\sigma r_j^2$. So the choice can be made after the history is known, and the mean energy of the selected prisms is at most $C(A+D^3r_j^{\sigma-1})$. Together with the factor $r_j/D$ this gives the two terms of the claim.
+\end{leanproof}
+
+\nolean{The constant obtained in the proof does not depend on the mode; the statement allows it to do so. The bounds for mean currents, for the cost of sources, and for the difference between lattice and geometric fluxes are steps of the proof above. We do not state them separately.}
+
+\subsection*{F.4. Typical subcubes pass the tests}
+
+\renewcommand{\thetheorem}{F.17}\begin{proposition}[tests]\label{F.17}
+Let $C_b,C_A,c_0>0,\kappa_0>0$ be given. There is $D_{f,0}$ such that for every sequence of witnesses the following hold, uniformly over allowed candidates $Q'$.
+\begin{enumerate}
+\item For large $D$ the excluded placements have measure less than $\frac1{20}$. For every $e>0$ and large $D$, the probability that $Q'$ is not excluded and its wall fails a test of Part B other than test 5 is at most $e$.
+\item For $0<t\le1$ and a subcube $Q'$ of side $u$ which is not screened, let
+\[
+\operatorname{tr}_t(Q')=\frac1{T_u}\sum_{P:\,r_P\le tu}\Bigl(\frac u{r_P}\Bigr)^\sigma r_P^3\,h\Bigl(\frac{\mathcal F_P}{r_P^2}\Bigr).
+\]
+There is a constant $C$, depending also on $c_\rho,\ell$, such that for large $D$ and all $t\in(0,1]$, with $\operatorname{tr}_t=0$ on screened sides,
+\[
+E\operatorname{tr}_t\le C\Bigl(t^{1-\sigma}\frac{\hat A}T+\frac{D^{2+2\sigma}}T\Bigr).
+\]
+\item If $A/T\to0$, then for every $e>0$ and large $D$ the wall of $Q'$ is admitted with probability at least $\frac{19}{20}-e$.
+\end{enumerate}
+\lean{FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}17av,\allowbreak{}FH.\allowbreak{}I17.\allowbreak{}item,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}17bv,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}17b\_\allowbreak{}cite,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}17cv,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}17c\_\allowbreak{}cite,\allowbreak{}FH.\allowbreak{}PassNo5,\allowbreak{}FH.\allowbreak{}trace,\allowbreak{}FH.\allowbreak{}trR}
+\end{proposition}
+\begin{leanproof}{FH.\allowbreak{}I17.\allowbreak{}item,\allowbreak{}FH.\allowbreak{}Sv17.\allowbreak{}item,\allowbreak{}FH.\allowbreak{}Ts17.\allowbreak{}item,\allowbreak{}FH.\allowbreak{}Ts17.\allowbreak{}reduce,\allowbreak{}FH.\allowbreak{}I17.\allowbreak{}remaining,\allowbreak{}FH.\allowbreak{}I17.\allowbreak{}remaining\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}I17.\allowbreak{}funded\_\allowbreak{}model,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}17b\_\allowbreak{}cite,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}17c\_\allowbreak{}cite,\allowbreak{}FH.\allowbreak{}Qt17.\allowbreak{}reduce,\allowbreak{}FH.\allowbreak{}E17.\allowbreak{}three,\allowbreak{}FH.\allowbreak{}Qt17.\allowbreak{}four,\allowbreak{}FH.\allowbreak{}Sv17.\allowbreak{}seven,\allowbreak{}FH.\allowbreak{}Ts17.\allowbreak{}split\_\allowbreak{}test,\allowbreak{}FH.\allowbreak{}Ts17.\allowbreak{}sufficient,\allowbreak{}FH.\allowbreak{}Ts17.\allowbreak{}join,\allowbreak{}FH.\allowbreak{}I17.\allowbreak{}pulse,\allowbreak{}FH.\allowbreak{}I17.\allowbreak{}affected\_\allowbreak{}card,\allowbreak{}FH.\allowbreak{}I17.\allowbreak{}score\_\allowbreak{}sum,\allowbreak{}FH.\allowbreak{}I17.\allowbreak{}Funded.\allowbreak{}paid,\allowbreak{}FH.\allowbreak{}I17.\allowbreak{}Reserve.\allowbreak{}remnant}
+\emph{Claim 2.} This is the sum over $j$ of Proposition~F.12, with $r_P=r_j\le tu$ and $T_u\ge c_KT$. The sum $\sum_{r_j\le tu}(u/r_j)^\sigma r_j/D$ is at most $Ct^{1-\sigma}$.
+
+\emph{Claim 1, tests 1 to 4 and 7.} The time coordinate of the shift has a bounded density on an interval of length at least $\kappa_0D/(2K^2)$. So the excluded set has measure less than $\frac1{20}$. Tests 1 to 3 concern the number of caps and incidences, the charge, and the distance of clock times from the tile planes. Their failure is bounded by counting the events near the faces, whose number is controlled by Lemma~F.5 after averaging over the shift. Test 4 concerns the gaps between clock times. It is bounded by (F7) after averaging over the shift. By Markov's inequality it fails only with small probability, since $2\delta<\sigma$. Test 7 concerns tiles with too many incidences. The excess comes from caps, counted by Proposition~F.7, and from moves in crowded cells, counted by (F6).
+
+\emph{Claim 1, test 6.} Test 6 concerns the \emph{bad} tiles. On these a count or a flux deviates from its mean, or the temporal word is immobile. The test bounds their widths and their total volume. Put $\ell=D^\sigma$. On a regular side that passes tests 1 to 4 and 7, the failure of test 6 is covered by four events.
+\begin{enumerate}
+\item $\operatorname{tr}_1>\ell$. By Claim 2 and Markov's inequality this has small probability.
+\item $\operatorname{tr}_t>\ell^{-18}$ with $t=\ell^{-20}$. Again Claim 2 applies.
+\item There are too many caps, or too many moves in crowded cells. Use Proposition~F.7 and (F6).
+\item The first three events do not occur, and the tiles with an immobile temporal word carry more than half of the allowance.
+\end{enumerate}
+For the fourth event, note that no ordinary move can start on an immobile word. Cut space and time into a fixed lattice of slabs. Call an event of the history \emph{abnormal} if it is a pin or lies in a crowded cell of (F5). Changes of the word spread from the boundary of an immobile region by at most a multiple of $N$ sites in each time step $N^{-2}$, unless there is an abnormal event or an end of an edge nearby. So if a tile is immobile, every free event in its slab lies near an abnormal event or an end of an edge. The number of such free events is at most a power of $N$ times the number of full edges, pins and moves in crowded cells. This is controlled by Proposition~F.7, by the count of pins as in the proof of Proposition~F.12, and by (F5).
+
+Now reduce the activity of all free events in a family of disjoint slabs by a fixed factor. In the pressure bound this lowers the volume term by a fixed multiple of the volume of the family. The boundary terms are smaller because the slabs are thick enough. Compare with (F3), and allow the family to depend on the history. This bounds the mean total volume of the slabs that have few free events. Averaging over the shift gives a bound for the immobile tiles. For large $D$ the fourth event has probability at most $4\ell^{-6}$.
+
+\emph{Claim 3.} If $A/T\to0$ then $\hat A/T\to0$. Since $D^{2+2\sigma}/T\to0$, Claim 2 with $t=1$ and Markov's inequality show that test 5 fails with probability tending to $0$. By Claim 1 the other tests fail with small probability, apart from the excluded placements.
+\end{leanproof}
+
+\nolean{Test 6 is the hardest of these tests. The idea is that a region without free events is expensive, because free events carry a positive part of the pressure.}
+
+\renewcommand{\thetheorem}{F.18}\begin{lemma}[a large failure probability excludes admission]\label{F.18}
+Let $C_b,C_A$ be given. There is $D_{f,0}$ such that the following holds along every sequence of witnesses whose observable is the failure probability of an extra test $e$ at depth at least $dD$. For every $e'>0$ and large $D$, the fraction $\pi$ of admitted placements of $e$ satisfies $\nu(\pi\ge\frac12)\le e'$.
+\lean{FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}18v,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}18\_\allowbreak{}cite}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}18\_\allowbreak{}cite}
+In the first mode the observable vanishes where $\pi\ge\frac12$. In the other modes it is at most $2^{-m_r}$ there, with $m_r\ge T_r^2$. Since $r\ge D/(2K^2)$ and $a\ge D^{-\gamma}$, we have $m_r\ge cD^{6-4\gamma}$. So the kernel restricted to $\pi\ge\frac12$ is at most $2^{-m_r}e^{CD^3}$ by the bare bound of Lemma~B.8, while (F3) gives a lower bound $e^{-CD^3}$. Since $6-4\gamma>4$, the quotient tends to $0$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{F.19}\begin{proposition}[the first failure at infinite price]\label{F.19}
+There is $D_{f,0}$ with the following property. Let $D_f\ge D_{f,0}$, $\Lambda$, $r_0$ and $\eps_0$ be given. There are $c_1>0$ and $s_0$, independent of the hopping and of the slope, such that if S-prior holds at $D\ge s_0$ with these constants and $H=H_{act}=\infty$, then for every cube of side $D$, unrestricted wall, exterior, graph and flags as in Definition~F.b, with charges at least $\Lambda-D^{-\delta}$, and every extra test at depth at least $\frac D8$ with $2Kr\le D$ and failure probability $f$,
+\[
+\log Z(\lambda;0;f)\le p|Q|-c_1T .
+\]
+\lean{FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}19v,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}19fix,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}F29at,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}19\_\allowbreak{}all}
+\end{proposition}
+\begin{leanproof}{FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}19\_\allowbreak{}all,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}19\_\allowbreak{}cite,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}19fix\_\allowbreak{}of\_\allowbreak{}seq,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}17c\_\allowbreak{}cite,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}18\_\allowbreak{}cite}
+Suppose the claim fails. Then there is a sequence of failures along which the loss is at most $T/(k+1)$ at its $k$-th member. With $\mathcal B=T/(k+1)$ the failures form a sequence of free witnesses with $b=0$ and $A/T\to0$. By Lemma~F.18 the fraction of admitted placements is less than $\frac12$ with probability tending to $1$. By item 3 of Proposition~F.17 its mean is at least $\frac{19}{20}-e$. This is a contradiction. The constants of $D_f,\Lambda,r_0,\eps_0$ may be varied along the sequence. So $c_1$ and $s_0$ depend on them only.
+\end{leanproof}
+
+\subsection*{F.5. Assertion P}
+
+\renewcommand{\thetheorem}{F.h}\begin{proposition}[removing one candidate]\label{F.h}
+There are constants $A,A_f>0$, which depend only on the model and the prefix constants, a constant $C_b\ge0$ and a positive function $C_\sigma$ of $\sigma$, chosen before the list of fixed constants, such that the following holds for every list as in Definition~F.a with $d\le\frac1{20}$ and $Ad\le\frac14$. There is $D_{f,0}$ such that for every $e>0$, along every sequence in the main range, and for free witnesses with $f=1$, $|b|\le a$ and (F2), for large $D$: let $Q'$ be an allowed candidate of side $(1-8d)D$ with $c_0=\kappa_0=d$. If $Q'$ is admitted with probability at least $\frac34$, there is a cube $Q''$ of side $(1-Ad)D$ with the following property. Let $U$ satisfy $\log Z_o(\lambda'';b)\le U$ for every unrestricted wall $\lambda''$ and exterior of $Q''$. Then
+\begin{multline*}
+\log Z(\lambda;b;1)\le U+p\bigl(|Q|-|Q''|\bigr)+A_f\,d\max(C_1,C_b)|b|^2D^3\\
++\bigl(C_\sigma(\sigma)(1+C_2)d^\sigma+e\bigr)D^{2+\sigma}.
+\end{multline*}
+\lean{FH.\allowbreak{}U.\allowbreak{}R3.\allowbreak{}Core\_\allowbreak{}F20\_\allowbreak{}cut,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}item}
+\end{proposition}
+\begin{leanproof}{FH.\allowbreak{}RiskF.\allowbreak{}item,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}live\_\allowbreak{}of\_\allowbreak{}long,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}cut\_\allowbreak{}of\_\allowbreak{}long,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}cap\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}paid\_\allowbreak{}frame,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}global\_\allowbreak{}window,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}compare\_\allowbreak{}long,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}at\_\allowbreak{}phase,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}Scope.\allowbreak{}entered,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}Scope.\allowbreak{}clear\_\allowbreak{}all,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}Scope.\allowbreak{}remove\_\allowbreak{}flag,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}Scope.\allowbreak{}remove\_\allowbreak{}edge,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}Scope.\allowbreak{}ladder,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}Scope.\allowbreak{}one\_\allowbreak{}step,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}Scope.\allowbreak{}top\_\allowbreak{}exit,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}all\_\allowbreak{}phases,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}ratio,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}short\_\allowbreak{}bound,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}terminal\_\allowbreak{}margin,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}Inner.\allowbreak{}lower}
+Put $s=(1-8d)D$. We take $A=64$ and $A_f=1024$; $C_b$ is the coefficient of $|b|^2$ in the bare bound, and $C_\sigma$ is the constant of the seams. Fix $Q''$ inside all placements of $Q'$.
+
+\emph{Kernels without edges and flags that meet $Q''$.} Divide $Q$ into $Q''$ and $26$ further boxes. The boxes have side at least a fixed multiple of $dD$. Use $U$ on $Q''$. On the others use a form of Proposition~F.4 with $w=dD$ in which the coefficient of $|b|^2$ comes from $\max(C_1,C_b)$ and that of the surface term from $1+C_2$. The volume outside $Q''$ is at most a constant times $dD^3$. This gives the second and third terms of the claim. The surface terms give $C(dD)^{\sigma-1}dD^3=Cd^\sigma D^{2+\sigma}$. The cuts cost $O(D^2)$ more. Let $e^t$ be the resulting bound. It is uniform in the wall, the exterior, the graph and the flags.
+
+\emph{Long case: $s\ge\frac32D_f$.} Assertions at side $s$ are prior. Fix a placement $V$ of $Q'$, and restrict the kernel to histories for which $V$ is admitted. Drop the flags near the boundary of $V$ and open the exterior of $Q$. This costs $O(D^2)$ in the exponent. We claim that the restricted kernel is then at most $e^t$. Argue by induction on the number of full edges plus flags.
+
+If a flag is centred deep in $V$, separate its premium from it and keep its test as an observable. If there is no such flag, but a node $x$ of the graph lies in $Q''$, then $x$ is the end of a full edge. In both cases consider trial cubes about the point, of scales that grow by the factor $K$ at each step. For a flag the test at its own scale is already the observable, and we start at the next scale. For a node we start at $\min(\frac32D_f,\frac sK)$. At each scale there are two possibilities.
+\begin{itemize}
+\item At least half of the placements of the trial cube are admitted. Cut out one of these and average over the placement; this costs a factor $2$. In the cut cube the kernel is small, because it contains a full edge or because the test at the preceding scale fails. In the second case this is assertion F at a prior side. The prior lower bounds allow us to replace the content of the cut cube by an empty one. There are then fewer full edges and flags, and the induction hypothesis applies.
+\item Fewer than half are admitted. This failure is an extra test at the present scale. Keep it as the observable and pass to the next scale.
+\end{itemize}
+At the last scale the test is an extra test in $V$ itself, which is admitted. Use assertion F at side $s$ and cut out $V$. After this no edge or flag meets $Q''$, and the bound $e^t$ applies. The small factors pay for the premium of the flag and for the sum over the scales. This proves the claim.
+
+Averaging over placements and phases bounds the kernel restricted to histories for which $Q'$ is admitted. Admission has probability at least $\frac34$, so the whole kernel is at most a constant times this.
+
+\emph{Short case: $s<\frac32D_f$.} Here $D<3D_f$. Since $r_0\ge e^{2\Lambda^2}>D$, there is no flag. If there is a full edge, its charge is at least $\Lambda-1\ge D_f^4-1$. This is larger than any multiple of $D^3$ for large $D$. The number $U$ is at least $-5|Q''|$, as the empty history on $Q''$ shows. So the bare bound suffices. If there is no full edge, no node lies in $Q''$, and the division above applies.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{F.20}\begin{theorem}[assertion P at $D$]\label{F.20}
+Let $A,A_f,C_b,C_\sigma$ be as in Proposition~F.h. Suppose the list satisfies
+\[
+d\le\tfrac1{20},\quad Ad\le\tfrac14,\quad A_fd\max(C_1,C_b)\le\tfrac{C_1}4,\quad C_\sigma(\sigma)(1+C_2)d^\sigma\le\tfrac{C_2}4 .
+\]
+There is $D_{f,0}$ such that the following holds along every sequence. Suppose that for large $D$ the unmarked upper bound of Theorem~G.17 holds at side $s=(1-Ad)D$ with the potential of $D$: for all prices $H\ge\frac12c_*s^{\xi_1}$, all $H_{act}$ with (F1) and all fields with (F2) at side $s$, and every unrestricted wall and exterior of a cube of side $s$,
+\[
+\log Z_o(\lambda;b)\le p|Q|+\tfrac{C_1}4|b|^2|Q|+\tfrac{C_2}4s^{2+\sigma}+\tfrac1{100}.
+\]
+Then assertion P holds at $D$ for large $D$.
+\lean{FH.\allowbreak{}U.\allowbreak{}R3.\allowbreak{}F\_\allowbreak{}20\_\allowbreak{}cite,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}UAt,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}20t}
+\end{theorem}
+\begin{leanproof}{FH.\allowbreak{}U.\allowbreak{}R3.\allowbreak{}F\_\allowbreak{}20\_\allowbreak{}cite,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}item,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}17c\_\allowbreak{}cite,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}step7\_\allowbreak{}of}
+Suppose assertion P fails at $D$ along a sequence. The failures give free witnesses with $f=1$ and $\mathcal B=0$. By (F2) and $D^{2+\sigma}=o(T)$ we have $A/T\to0$. The candidate of side $(1-8d)D$ with $c_0=\kappa_0=d$ is allowed. By item 3 of Proposition~F.17 it is admitted with probability at least $\frac34$ for large $D$. Proposition~F.h with $e=\frac14$ gives an upper bound for $\log Z(\lambda;b;1)$, with $U$ given by the hypothesis. The coefficient of $|b|^2D^3$ is at most $\frac{C_1}4+\frac{C_1}4$. That of $D^{2+\sigma}$ is at most $\frac{C_2}4+\frac{C_2}4+\frac14$. Since $C_2\ge1$ and $\frac1{100}\le\frac14D^{2+\sigma}$, the sum is at most the bound in assertion P. This is a contradiction.
+\end{leanproof}
+
+\subsection*{F.6. The sharp upper bound for marked kernels}
+
+\renewcommand{\thetheorem}{F.21}\begin{proposition}[sharp upper bound on dyadic cubes]\label{F.21}
+Let $c_q>0$ and $C_q$ be given. There is $D_{f,0}$ such that the following holds along every sequence and for every density $Q$ with these constants. Suppose the sharp upper bound of Theorem~G.20 holds with $Q$: for boxes whose side lengths are fixed fractions of $D$ up to at most $b_0$, unmarked kernels with activity between $0$ and $\exp(-D^{\kappa_1})$ and field $D^{-\gamma}z$, for large $D$,
+\[
+\log Z_o\le p|S|+D^{-2\gamma}|S|(Q(z)+e).
+\]
+Then for each $z\in\R^3$ there is $j_0$ such that for all $j\ge j_0$ and $e>0$, for large $D$, every cube $S$ of side $2^{-j}D$, every unrestricted wall with open exterior, every graph and family of flags as in Definition~F.b with charges at least $\Lambda-(2^{-j}D)^{-\delta}$, with price and actual price $D^{\kappa_1}$ and field $D^{-\gamma}z$ satisfy
+\[
+\log Z\le p|S|+D^{-2\gamma}|S|(Q(z)+e).
+\]
+\lean{FH.\allowbreak{}V22.\allowbreak{}Fixed,\allowbreak{}FH.\allowbreak{}V22.\allowbreak{}MarkedAt,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}GAt,\allowbreak{}FH.\allowbreak{}Fp21.\allowbreak{}model,\allowbreak{}FH.\allowbreak{}Fp21.\allowbreak{}use\_\allowbreak{}item}
+\end{proposition}
+\begin{leanproof}{FH.\allowbreak{}Fp21.\allowbreak{}use\_\allowbreak{}item,\allowbreak{}FH.\allowbreak{}Fp21.\allowbreak{}model,\allowbreak{}FH.\allowbreak{}Fp21.\allowbreak{}test,\allowbreak{}FH.\allowbreak{}Fp21.\allowbreak{}fixed\_\allowbreak{}fraction,\allowbreak{}FH.\allowbreak{}Fp21.\allowbreak{}all\_\allowbreak{}phases,\allowbreak{}FH.\allowbreak{}Fp21.\allowbreak{}mark,\allowbreak{}FH.\allowbreak{}Fp21.\allowbreak{}contract,\allowbreak{}FH.\allowbreak{}Fp21.\allowbreak{}improve,\allowbreak{}FH.\allowbreak{}Fp21.\allowbreak{}combine,\allowbreak{}FH.\allowbreak{}Fp21.\allowbreak{}iterate,\allowbreak{}FH.\allowbreak{}Fp21.\allowbreak{}sharp,\allowbreak{}FH.\allowbreak{}Fp21.\allowbreak{}base,\allowbreak{}FH.\allowbreak{}Fp21.\allowbreak{}border,\allowbreak{}FH.\allowbreak{}Fp21.\allowbreak{}pave,\allowbreak{}FH.\allowbreak{}Fp21.\allowbreak{}budget,\allowbreak{}FH.\allowbreak{}Fp21.\allowbreak{}short\_\allowbreak{}bound,\allowbreak{}FH.\allowbreak{}Fp21.\allowbreak{}shrink,\allowbreak{}FH.\allowbreak{}Fp21.\allowbreak{}Seat.\allowbreak{}share,\allowbreak{}FH.\allowbreak{}Fp21.\allowbreak{}Small,\allowbreak{}FH.\allowbreak{}Fp21.\allowbreak{}tiny,\allowbreak{}FH.\allowbreak{}Fp21.\allowbreak{}strength,\allowbreak{}FH.\allowbreak{}Fp21.\allowbreak{}field}
+Fix $z$. Call a number $\alpha>0$ \emph{small} if $2\alpha\le1$ and $|z|\le(2\alpha)^{-\gamma}$. If $\alpha$ is small and $D$ is large, the field $D^{-\gamma}z$ satisfies (F2) on cubes of side about $\alpha D$. The second part of (F2) holds because of the price $D^{\kappa_1}$ and the inequality $\kappa_1p_1+\delta<\gamma$ from (J2). Fix $\eta'>0$. For $M\ge0$ let the claim with bound $M$ be the inequality with $Q(z)+\eta'+M$ in place of $Q(z)+e$, for every small $\alpha$, all cubes of side $\alpha D$ up to a bounded rounding, and large $D$. The pressure bound of Section~F.2 gives it for some finite $M$.
+
+\emph{Improvement.} Suppose the claim holds with bound $M$. We show it with bound $M(1-2^{-16})$. If it fails on a cube $S$ of side $s$, the failure is a free witness at side $s$ with $\mathcal B=0$, because the claimed density is at least $p$. So $A/T\to0$ along such failures. By item 3 of Proposition~F.17 the centred candidate of side $(1-8d)s$ in $S$ is admitted with probability at least $\frac34$. Every placement of it contains a fixed cube $S'$ of side $\frac s{16}$. The edges and flags that meet $S'$ are cleared as in the proof of Proposition~F.h, where the short case is treated separately. On $S'$ the hypothesis on unmarked kernels gives the density $Q(z)+\frac{\eta'}2$ for large $D$.
+
+Divide $S\setminus S'$ into boxes and these into cubes of side $\alpha'D$ with a much smaller $\alpha'$. This $\alpha'$ is small too, so the claim with bound $M$ applies to the cubes. The strips that remain have a small part of the volume, and there the first bound is used. The cost of the division is at most a part $\eta'/524288$ of $\eta'$. The other cuts cost $O(s^2)$, which is also smaller than such a part. Since $|S'|\ge2^{-16}|S|$, the total density is at most $Q(z)+\eta'+M(1-2^{-16})$.
+
+\emph{Iteration.} Repeating the improvement a finite number of times makes $M(1-2^{-16})^k$ smaller than $\eta'$. The set of small $\alpha$ is the same in every step. So $j_0$ depends on $z$ and on the fixed constants only: it is enough that $2^{-j}$ is small for all $j\ge j_0$.
+\end{leanproof}
+
+\nolean{Varying fields are not needed as a separate statement. In the next section they are approximated by fields which are constant on dyadic cubes.}
+
+\subsection*{F.7. Assertion F}
+
+\renewcommand{\thetheorem}{F.i}\begin{lemma}[an interior estimate]\label{F.i}
+For every $\omega\ge1$ there are $C>0$ and $\eta>0$ with the following property. Let $Q$ be a density with $C_q/c_q=\omega$, and let $J$ be a square-integrable vector field without divergence on a cube of side $\rho$ such that $J(x)\in\partial Q(\nabla u(x))$ almost everywhere for some function $u$ in the first Sobolev space. Then for concentric cubes of side $s\le\rho$, $\int_{Q_s}|J|^2\le C(s/\rho)^{2+\eta}\int_{Q_\rho}|J|^2$.
+\lean{FHE.\allowbreak{}Interior.\allowbreak{}gain,\allowbreak{}FHE.\allowbreak{}Gain}
+\end{lemma}
+\begin{leanproof}{FHE.\allowbreak{}Interior.\allowbreak{}gain}
+This is an interior regularity estimate for the minimisers of the limiting problem of Part E, where it is proved.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{F.j}\begin{proposition}[test 5 at positive limits of $\lambda_D$]\label{F.j}
+Let $c_q>0$ and $C_q$ be given. There are $\eta>0$ and a function $K_t$ of the list, which reads none of the constants excluded in Proposition~J.e, such that for every list as in Definition~F.a with $\eta_0\le\eta$ and $K\ge K_t$, and every $k_{\max}\ge4B+4b_0$, the following holds with a threshold $D_{f,0}$. Consider a sequence in the main range with $\lambda_D\to\ell\in(0,\infty]$ and with $H=\infty$ at every member or at none, along which assertion L holds at $D$. Let $Q$ be a density for which the sharp upper bound of Theorem~G.20 holds along the sequence, and for which the lower bounds of Part D hold along every subsequence. Suppose assertion F fails at every $D$, with extra test $e$. In the witness law, the probability that test 5 fails on a subcube of $e$ that is not screened is at most $\frac14$ for large $D$.
+\lean{FH.\allowbreak{}U.\allowbreak{}X.\allowbreak{}Core\_\allowbreak{}F22,\allowbreak{}FH.\allowbreak{}U22.\allowbreak{}item,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}Fails,\allowbreak{}FH.\allowbreak{}bad5}
+\end{proposition}
+\begin{leanproof}{FH.\allowbreak{}U22.\allowbreak{}item,\allowbreak{}FH.\allowbreak{}T22.\allowbreak{}of\_\allowbreak{}edges,\allowbreak{}FH.\allowbreak{}T22.\allowbreak{}early\_\allowbreak{}params,\allowbreak{}FH.\allowbreak{}T22.\allowbreak{}schedule,\allowbreak{}FH.\allowbreak{}T22.\allowbreak{}join,\allowbreak{}FH.\allowbreak{}T22.\allowbreak{}model,\allowbreak{}FH.\allowbreak{}T22.\allowbreak{}clash,\allowbreak{}FH.\allowbreak{}V22.\allowbreak{}controller,\allowbreak{}FH.\allowbreak{}V22.\allowbreak{}of\_\allowbreak{}coarse,\allowbreak{}FH.\allowbreak{}V22.\allowbreak{}split,\allowbreak{}FH.\allowbreak{}V22.\allowbreak{}tails,\allowbreak{}FH.\allowbreak{}V22.\allowbreak{}normalized,\allowbreak{}FH.\allowbreak{}V22.\allowbreak{}extract,\allowbreak{}FH.\allowbreak{}G22.\allowbreak{}sharp,\allowbreak{}FH.\allowbreak{}G22.\allowbreak{}current,\allowbreak{}FH.\allowbreak{}H22.\allowbreak{}represented,\allowbreak{}FH.\allowbreak{}H22.\allowbreak{}honors,\allowbreak{}FH.\allowbreak{}R22.\allowbreak{}complete,\allowbreak{}FH.\allowbreak{}R22.\allowbreak{}control,\allowbreak{}FH.\allowbreak{}S22.\allowbreak{}decay,\allowbreak{}FH.\allowbreak{}S22.\allowbreak{}low,\allowbreak{}FH.\allowbreak{}S22.\allowbreak{}away,\allowbreak{}FH.\allowbreak{}U22.\allowbreak{}all\_\allowbreak{}edges,\allowbreak{}FH.\allowbreak{}U22.\allowbreak{}edges,\allowbreak{}FH.\allowbreak{}S22.\allowbreak{}Fund,\allowbreak{}FH.\allowbreak{}T22.\allowbreak{}reach,\allowbreak{}FH.\allowbreak{}T22.\allowbreak{}skip,\allowbreak{}FH.\allowbreak{}T22.\allowbreak{}Input.\allowbreak{}excludes,\allowbreak{}FH.\allowbreak{}V22.\allowbreak{}Run.\allowbreak{}select,\allowbreak{}FH.\allowbreak{}V22.\allowbreak{}obey,\allowbreak{}FH.\allowbreak{}V22.\allowbreak{}inside\_\allowbreak{}bounds,\allowbreak{}FH.\allowbreak{}V22.\allowbreak{}strip\_\allowbreak{}eventually,\allowbreak{}FH.\allowbreak{}V22.\allowbreak{}Trace.\allowbreak{}lower,\allowbreak{}FH.\allowbreak{}V22.\allowbreak{}Trace.\allowbreak{}floors,\allowbreak{}FH.\allowbreak{}V22.\allowbreak{}raised,\allowbreak{}FH.\allowbreak{}V22.\allowbreak{}strip\_\allowbreak{}bound,\allowbreak{}FH.\allowbreak{}G22.\allowbreak{}Sharp.\allowbreak{}functional,\allowbreak{}FH.\allowbreak{}H22.\allowbreak{}Genuine.\allowbreak{}identity,\allowbreak{}FH.\allowbreak{}H22.\allowbreak{}discount,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}Functional.\allowbreak{}represent,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}current,\allowbreak{}FH.\allowbreak{}U22.\allowbreak{}axisPrice}
+\emph{Choice of $\eta$ and $K$.} Let $\eta'$ be the exponent and $C$ the constant of Lemma~F.i for $\omega=\max(C_q,c_q)/c_q$. Put $\eta=\eta'/2$. If $\eta_0\le\eta$, then $2\gamma-1+\eta'>0$ by (J1). The energy of a limiting current in a cube of side $z$, at distance at least a multiple of $d$ from the boundary, is at most $C'z^{2+\eta'}$. In the units of test 5 this gives $C''z^{2\gamma-1+\eta'}$. We take $K_t$ so large that this is below a fixed small number, depending on $\sigma$, for all $z\le2/K$, and that $K\ge96/d$. The constant $C''$ depends on $\omega,d,\sigma$ and on the norm of limiting traces, and these are fixed before $K$.
+
+\emph{Fine levels.} For tiles of width at most $2^{-j}$ times the side, the trace has mean at most $C2^{-j(1-\sigma)}\hat A/T+o(1)$ by item 2 of Proposition~F.17. Here $\hat A/T$ is bounded. So for $j$ large this mean is at most $\frac1{16}$, and the trace over these tiles is at least $\frac12$ with probability at most $\frac18$. It remains to show: for each fixed $j$, the event that test 5 fails and the trace over the fine tiles is less than $\frac12$ has probability at most $\frac18$ for large $D$.
+
+\emph{Coarse levels.} Suppose this fails along a subsequence. The normalised fluxes of the walls converge along a further subsequence to a limiting trace $x$. Its norm $N$ is bounded in terms of $\sigma$ (Part E, item E.13). Its cost $\mathcal C$ in the limiting problem is finite (item E.15(1)).
+
+Let $M$ be the number of pins of a history, counted with the sources, so that $M\ge|m|$. Consider test fields that are constant on the cubes of a dyadic grid, with values in a finite set, and zero on the outermost layer of cubes along three faces of $Q$. For such a field $w$ let $\langle I,w\rangle$ be the current of the history tested with $w$, in units of $T$. We bound the exponential moment, in the witness law, of $T\langle I,w\rangle+(H_{act}-D^{\kappa_1})M$. The second term lowers the price of the pins to $D^{\kappa_1}$. If $H=\infty$ there are no pins and it is absent. Proposition~F.21 bounds this moment from above on the cubes where $w$ may differ from zero. On the outermost layer Proposition~F.4 with zero field is used. The normalisation is bounded from below by the failure, by Lemma~F.6 and by Theorem~D.17 for $H=\infty$ or D.19 for $H<\infty$, with the limiting trace. For each grid there are finitely many such fields. So for every $e>0$ and every fine enough grid, with probability tending to $1$ all of them satisfy
+\[
+\Delta+\langle I,w\rangle\le\int Q(w)+\mathcal C+e,\qquad \Delta=\frac{(H_{act}-D^{\kappa_1})(M-|m|)}T ,
+\]
+where $\Delta=0$ if $H=\infty$. For large $D$ we have $\Delta\ge0$.
+
+\emph{The limiting functional.} Choose an ultrafilter on the pairs of a member of the subsequence and a history. It contains all events whose probability tends to $1$. It also contains the event that more than $\frac1{16}$ of the placements fail test 5 with a trace less than $\frac12$ over the fine tiles. Let $\Delta_\infty\ge0$ be the limit of $\Delta$ along it. Take the limit of $\langle I,w\rangle$ along it, for $w$ close to a continuous field $g$, and then a limit over finer and finer grids. This gives a linear functional $\mathcal L$ on continuous fields on the unit cube, with
+\[
+\mathcal L(g)\le\mathcal C-\Delta_\infty+\int Q(g)\qquad\text{for every continuous }g .
+\]
+
+\emph{Boundary values.} Let $\psi$ be a smooth function on the unit cube. In each history conservation of charge gives an exact identity. The sum of $\psi$ over the wall, weighted with the charges, equals the sum of the increments of $\psi$ along edges and moves plus the sum of $\psi$ over the pins, weighted with their charges. Let $\sigma_0=\pm1$ be the sign of the net charge $m$ along the ultrafilter. Suppose that $-2\ell<\sigma_0\psi<0$ on the closed cube, where the lower bound is omitted if $\ell=\infty$. Then the sum over the pins, in units of $T$, is at most $\Delta$. In the limit
+\[
+\langle x,\psi\rangle-\mathcal L(\nabla\psi)\le\Delta_\infty ,
+\]
+where $\langle x,\psi\rangle$ is the pairing of the limiting trace with $\psi$.
+
+\emph{Duality.} These two inequalities are the assumptions of Theorem~E.16. We recall how it is used. By the first inequality $\mathcal L$ is bounded in $L^2$. So it is given by a field $J\in L^2$, and $\int Q^*(J)\le\mathcal C-\Delta_\infty$ for the convex dual $Q^*$ of $Q$. Adding the second inequality gives
+\[
+\int Q^*(J)+\langle x,\psi\rangle-\int J\cdot\nabla\psi\le\mathcal C
+\]
+for every $\psi$ as above. The cost $\mathcal C$ is the supremum of $\langle x,\psi\rangle-\int Q(\nabla\psi)$ over these $\psi$ (item E.15(3)). It follows that $J$ has no divergence. Also $\int Q^*(J)\le\mathcal C$, so $\int|J|^2\le\omega C_P^2N^2$, where $C_P$ is a Poincar\'e constant. Finally, gradients of suitable functions $\psi$ that nearly attain the supremum converge in $L^2$ to $\nabla u$ for some $u$, and equality holds in the limit. Hence $J\in\partial Q(\nabla u)$ almost everywhere.
+
+\emph{Decay for the histories.} Lemma~F.i bounds the energy of $J$ in all cubes that are small and not too close to the boundary, at the scales of the placements of $e$. These have side at most $\frac2K$ and distance at least $d$ from the boundary, in units of $D$. This gives a bound for the histories in one direction. For each $e'>0$ the ultrafilter contains the event that for every box $S\subset Q$ of the lattice and each coordinate direction, the current of the history through $S$ in this direction, divided by $aD^3$, has square at most
+\[
+2\,\frac{|S|}{|Q|}\int_{S}|J|^2+e' .
+\]
+Here $S$ is rescaled to the unit cube in the integral.
+
+\emph{Comparison with the fluxes.} The fluxes in test 5, for tiles of the first $j$ levels, are compared with mean currents over prisms whose depth is a small fixed fraction of $D$. The mean error is small. This is shown by registration and by doubling the depth, as in the proof of Proposition~F.12, for a fixed number of levels and with the count of sources, pins and events. So, up to an event of probability at most $\frac1{32}$, the following holds. If the currents of the history satisfy the bounds above for some $J$ with the decay of Lemma~F.i, then at most $\frac1{16}$ of the placements fail test 5 with a trace less than $\frac12$ over the fine tiles. This contradicts the choice of the ultrafilter.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{F.22}\begin{theorem}[assertion F at $D$]\label{F.22}
+Let $\eta,K_t$ be as in Proposition~F.j and let the list satisfy $\eta_0\le\eta$ and $K\ge K_t$. There is $D_{f,0}$ such that the following holds along every sequence. Suppose that assertion L holds at every $D$, and that along every subsequence there are a further subsequence and a density $Q$ for which the sharp upper bound of Theorem~G.20 holds and the lower bounds of Part D hold along all its subsequences. Then assertion F holds at $D$ for large $D$.
+\lean{FH.\allowbreak{}U.\allowbreak{}X.\allowbreak{}F\_\allowbreak{}22\_\allowbreak{}cite,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}22t,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}AtDG}
+\end{theorem}
+\begin{leanproof}{FH.\allowbreak{}U.\allowbreak{}X.\allowbreak{}F\_\allowbreak{}22\_\allowbreak{}cite,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}X.\allowbreak{}F22\_\allowbreak{}II,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}X.\allowbreak{}F22\_\allowbreak{}III,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}contra\_\allowbreak{}core,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}fail\_\allowbreak{}ok,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}Hm\_\allowbreak{}small,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}X.\allowbreak{}need\_\allowbreak{}B13,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}item,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}step8\_\allowbreak{}of}
+Suppose assertion F fails at $D$ along a sequence. The failure is an admitted witness whose observable is the failure probability of an extra test $e$. By (F3) in the form of the failure, by assertion L at $D$ and by Lemma~F.6, its loss is at most
+\[
+\bigl(C_{adm}+D^{-\delta}+C_6D^{-\delta/2}\bigr)T .
+\]
+After passing to a subsequence one of three cases holds.
+
+\emph{Case I: $H<c_*D^{\xi_1}$.} Theorem~B.13 excludes the failure directly.
+
+\emph{Case II: main range and $\lambda_D\to0$.} By Lemma~F.1 the constant $C_{adm}$ in the bound for the loss can be replaced by any $\kappa>0$. Moreover $H_{act}|m|=o(T)$. On screened sides this is the last claim of Lemma~F.2. On other sides it follows from $|m|\le6aD^2$ and $\lambda_D\to0$. Hence the failures form a sequence of witnesses in the zero mode, with $A\le6\kappa T$ for large $D$. Item 2 of Proposition~F.17 and Markov's inequality give probability at most $\frac14$ that test 5 fails.
+
+\emph{Case III: main range and $\lambda_D\to\ell\in(0,\infty]$.} Pass to a subsequence on which $H=\infty$ always or never. Take $c_\rho=\frac18\min(\ell,1)$. The failures form a sequence of witnesses in the positive or the top mode, with $C_A=C_{adm}+16$. Proposition~F.j gives probability at most $\frac14$ that test 5 fails.
+
+In Cases II and III let $\pi$ be the fraction of admitted placements of $e$. By Lemma~F.18, $E\pi\le\frac12+\frac1{100}$ for large $D$. A placement which is not admitted is excluded, or fails a test other than test 5, or fails test 5. So by Proposition~F.17
+\[
+1\le\Bigl(\frac12+\frac1{100}\Bigr)+\frac1{20}+\frac1{100}+\frac14=0.82 .
+\]
+This is a contradiction.
+\end{leanproof}
+
+\nolean{Theorems~F.20 and F.22 with Lemma~F.1 are what Part J needs from this Part, together with Proposition~F.19 for the tori. The orders of dependence are: L at $D$, then F.6, then F at $D$; and separately P at $D$.}

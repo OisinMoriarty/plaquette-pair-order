@@ -1,0 +1,593 @@
+\renewcommand{\thesection}{D}\section{Unmarked lower bounds: fillings}\label{sec:D}
+
+\nolean{This Part proves lower bounds for kernels with prescribed wall data. The guiding idea is to fill a box by smaller boxes whose lower bounds are known, to choose integer data on the new interfaces, and to integrate over the times of the new interface actions so that gluing costs only a surface term. The results go to Part J, where they are used as the lower half of the induction.}
+
+\subsection{Setting}
+
+Histories, letters, moves and the weight are those of Part A. Boxes, dyadic tiles, wall records, fluxes, tests and kernels are those of Part B. We recall what is needed. The letters are $e,d$ (blank) and $c,s$ (single), with $n(e)=0$, $n(d)=2$, $n(c)=n(s)=1$. A word on a set $R$ of sites is \emph{mobile} if it has a blank letter or two equal adjacent singles; otherwise it is \emph{frozen}. A tile $P$ of level $j$ of a box of nominal side $s$ has width $r_P=s/2^j$, centred outward flux $F_P$ and number of incident actions $K_P$. We write $h(u)=\min(u^2,|u|)$ and $\log_+x=\max(0,\log x)$. The last level of tiles is the \emph{elementary} level; its widths lie in $[B,2B)$. \lean{FH.\allowbreak{}Mobile,\allowbreak{}FH.\allowbreak{}flux,\allowbreak{}FH.\allowbreak{}KP,\allowbreak{}FH.\allowbreak{}hfun,\allowbreak{}FH.\allowbreak{}logp,\allowbreak{}FH.\allowbreak{}allTiles,\allowbreak{}FH.\allowbreak{}lastLevel}
+
+\renewcommand{\thetheorem}{D.0}\begin{definition}[constants, states, runs]\label{D.0}
+\lean{FH.\allowbreak{}D1,\allowbreak{}FH.\allowbreak{}ExpOk,\allowbreak{}FH.\allowbreak{}StateOk,\allowbreak{}FH.\allowbreak{}MOk,\allowbreak{}FH.\allowbreak{}SOk,\allowbreak{}FH.\allowbreak{}DR.\allowbreak{}MeasOk,\allowbreak{}FH.\allowbreak{}SPrior\_\allowbreak{}D,\allowbreak{}FH.\allowbreak{}Run,\allowbreak{}FH.\allowbreak{}Near,\allowbreak{}FH.\allowbreak{}KOk,\allowbreak{}FH.\allowbreak{}CPis,\allowbreak{}FH.\allowbreak{}Wc}
+Fix parameters $P_0$ and constants $c=(h_*,C_{\rm ra},C_{\rm gen},c_P,k_0,c_{\rm gap},c_\mu,M_p,C_{\rm sep},\mathrm{str})$.
+\begin{enumerate}[label=(\alph*)]
+\item The relations (D1) are: $h_0,C_0,h_*>0$; $C_{\rm ra}\ge1$; $C_{\rm gen}\ge6$; $h_0\le\frac1{400}$; $|\nu-1|\le\frac1{400}$; $16C_{\rm ra}h_0\le h_*$; $8C_{\rm ra}B^{-2}\le h_*$; $C_{\rm gen}B^{-2}\le h_0/4$; $32c_P\le B$; $256\le c_P$; $B=256\cdot2^i$; $4B+4c_P\le k_0$; $0<c_{\rm gap}\le\frac14$; $C_{\rm sep}\ge10$.
+\item The exponents satisfy $\sigma,\theta_1>0$, $\theta_1<\gamma<\frac12$, $0<p_1<1$, $\zeta<1$; $50\sigma$ is smaller than each of $1-2\gamma$, $1-\zeta$, $3\zeta-2$, $\theta_1$, $\xi_1=\theta_1/p_1$; $\gamma<p_1(1-\gamma)$; $\xi_1+3\sigma+2\theta_1<1$ and $7\sigma+2\theta_1<1$.
+\item A \emph{state} $S=(P,\Phi,D_f,\Lambda,r_0)$ is \emph{allowed} if $P$ has the fixed parameters of $P_0$, (a) and (b) hold, $\Phi$ is an admissible potential of norm at most $\eps_0$ with connected nonempty supports, $|\mu|\le c_\mu\eps_0$, $|\nu-1|^2\le c_\mu\eps_0$, $|p|\le M_p$ and $\eps_0\ge0$. It is \emph{measurable} if in addition $\Phi$ is measurable in the times. It is \emph{priced} if in addition $p$ is either the limit per volume of the open suprema at zero field for the potential of $S$, or the exact pressure of a good local model with parameter in $(0,\eps_0]$.
+\item \emph{S-prior}$(D)$ means: the assertions F, P and L of Definition~F.c and the prefix statement of Theorem~C.11 hold at all sides $s$ with $\frac32D_f\le s\le(1-c_{\rm gap})D$; and $D_f\ge1$, $D_f^4\le\Lambda$, $e^{2\Lambda^2}\le r_0$, $\eps_0\le e^{-4\Lambda^2}$, $\eps_0D_f\le1$.
+\item A \emph{run} is a sequence of allowed states $S_n$ and sides $D_n\ge1$, $D_n\to\infty$, with S-prior$(D_n)$. All other data of $S_n$ may vary with $n$. Whenever a statement below is about a class of runs, the potentials of all runs in the class are assumed to be measurable in the times.
+\item A box $Q$ of nominal side $s$ is \emph{near} if it is on the lattice and its three side lengths differ from $s$ by at most $\min\{k_0,s/16+2c_P\}$. For $k\ge4B+4c_P$, ``of class $k$'' means that $k_0$ is replaced by $k$.
+\end{enumerate}
+We put $W(s,J)=J^2s^3+s^{2+20\sigma}$.
+\end{definition}
+
+For a record $\lambda$ on $Q$, $Z(Q,\lambda)$ is the unpinned kernel at zero field, and $Z_\circ(Q,\lambda)$ is the kernel with activity $g=e^{-H_{\rm act}}$ for pins, both at zero field and both for a given exterior. An exterior is either open or a history outside $Q$; in the second case it must fit the record and be a valid history. All lower bounds below hold for every such exterior. When a filling is used, the kernels of the small boxes are open or conditional in the same sense. \lean{FH.\allowbreak{}Zfree,\allowbreak{}FH.\allowbreak{}Zcirc,\allowbreak{}FH.\allowbreak{}Ext.\allowbreak{}ok,\allowbreak{}FH.\allowbreak{}lower}
+
+\renewcommand{\thetheorem}{D.5}\begin{definition}[palette and regular data]\label{D.5}
+\lean{FH.\allowbreak{}Palette,\allowbreak{}FH.\allowbreak{}StdLateral,\allowbreak{}FH.\allowbreak{}StdTemporal,\allowbreak{}FH.\allowbreak{}RegFace,\allowbreak{}FH.\allowbreak{}Regular}
+A \emph{palette} consists of a number $N$, slots $[\ell_k,\ell_k+\ell']$ with $\ell'>0$, separated from each other and from $0$ by a gap $>0$, and for each rectangle $R$ with sides at least $16$, each integer $n$ with $|n-|R||\le|R|/2$ and each parity $\pi$, a mobile word on $R$ with count $n$ and parity $\pi$.
+A record $\lambda$ on $Q$ is \emph{regular with anchors} $(v_f)_f$ if
+\begin{enumerate}[label=(\roman*)]
+\item it is well formed, has only half-actions, and has net count $0$ and net parity $0$;
+\item on each elementary tile $P$ of a lateral face the inner half-actions are $|F|$ exchanges of $c$ and $e$ in the direction of the sign of an integer $F$, and for odd parity one more pair consisting of an $s$--$e$ exchange and an opposite $c$--$e$ exchange; the times lie in slots of the palette, counted from the initial time of $P$;
+\item on each elementary tile of a time face the end word is the palette word with the count and the parity of that tile;
+\item for every dyadic tile $P$ of a face $f$,
+\[|F_P-v_fr_P^2|\le4;\tag{R1}\]
+\item two actions at the same site have time distance at least the gap.
+\end{enumerate}
+\end{definition}
+
+\renewcommand{\thetheorem}{D.l}\begin{definition}[standing conditions on the palette]\label{D.l}\lean{FH.\allowbreak{}R8.\allowbreak{}palD,\allowbreak{}FH.\allowbreak{}Palette.\allowbreak{}Fits,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}A.\allowbreak{}large,\allowbreak{}FH.\allowbreak{}CPis}
+From here on the palette and the constants satisfy
+\begin{equation}\label{D:pal}
+\ell_N\le B/2,\quad N\ge2(B^2+16),\quad C_{\rm ra}\ge1024^7,\quad h_*\le\tfrac1{1024},\quad c_P=256q_P,\ q_P\ge1,
+\end{equation}
+in addition to (D1).
+\end{definition}
+
+\renewcommand{\thetheorem}{D.P5}\begin{definition}[(P5)]\label{D.P5}\lean{FH.\allowbreak{}P5At,\allowbreak{}FH.\allowbreak{}DR.\allowbreak{}RatioBelowv}
+(P5) holds \emph{with constant $L$ up to} $D$ if for every near box $Q$ with $B\le s\le D$, every regular record with $|v_f|\le J\le h_*$, and every valid exterior,
+\[\log Z(Q,\lambda)\ge p|Q|-L\,W(s,J).\tag{P5}\]
+It holds \emph{below} $w$ if this is required for $B\le s<w$ only.
+\end{definition}
+
+\subsection{Terminal cells}
+
+\renewcommand{\thetheorem}{D.4}\begin{theorem}[terminal cells]\label{D.4}\lean{FH.\allowbreak{}R7.\allowbreak{}kernel\_\allowbreak{}ge,\allowbreak{}FH.\allowbreak{}R7.\allowbreak{}d4\_\allowbreak{}proof}
+Let $\sigma>0$, $\gamma,\theta_1\ge0$, $\zeta\le1$, $\xi_1\le1+4\sigma$, $|\mu|\le1$, $|\nu-1|\le\frac14$, $h_0\le\frac1{400}$. There is $s_0(\tau,\sigma)$ such that the following holds for $s\ge s_0$. Let $Q$ be a cube of side $s$, let $H_{\rm act}\le H\le\infty$, with $H=\infty$ if $H_{\rm act}=\infty$, let $b\in\R^3$ with $|b_i|\le1$, let $\lambda$ be admitted at $(s,H)$, and let $\Phi$ be a function of histories with $\Phi\ge-3|Q|$. Then the kernel with activity $e^{-H_{\rm act}}$, field $b$ and potential $\Phi$ satisfies
+\[\log Z(Q,\lambda)+H_{\rm act}|m_Q|\ge-300\,s^{3+7\sigma},\]
+where $m_Q$ is the net count of $\lambda$. In particular, let a good plaquette, the constants of Part J with its $\tau$, and a prefix be given. There are $s_0$ and thresholds for the parameters such that the bound holds with the constant $C_4$ of Part J in place of $300$, for all parameters beyond the thresholds, all $D\ge1$, all $\mu$ with $|\mu|\le c_\mu\eps_0(1+D^{-\delta_\mu})$, $\delta_\mu=\gamma/2$, and a density that belongs to $\mu$, all potentials with (A1), which is the admissibility condition of Definition~B.D8, and norm at most $\eps_0$, all cubes of side $s\ge s_0$, all $0<H\le\infty$ with (B9), all fields with (B10), all records admitted at $(s,H)$ with caps near their faces, and all valid exteriors.
+\end{theorem}
+
+\begin{leanproof}{FH.\allowbreak{}R7.\allowbreak{}kernel\_\allowbreak{}ge,\allowbreak{}FH.\allowbreak{}R7.\allowbreak{}d4\_\allowbreak{}proof,\allowbreak{}FH.\allowbreak{}R7.\allowbreak{}clean,\allowbreak{}FH.\allowbreak{}R7.\allowbreak{}prep,\allowbreak{}FH.\allowbreak{}R7.\allowbreak{}prepP,\allowbreak{}FH.\allowbreak{}R7.\allowbreak{}fin,\allowbreak{}FH.\allowbreak{}R7.\allowbreak{}goalN,\allowbreak{}FH.\allowbreak{}R7.\allowbreak{}goalP,\allowbreak{}FH.\allowbreak{}R7.\allowbreak{}count\_\allowbreak{}ok,\allowbreak{}FH.\allowbreak{}R7.\allowbreak{}low,\allowbreak{}FH.\allowbreak{}R7.\allowbreak{}gap\_\allowbreak{}ge}
+The proof constructs explicit histories and integrates over their times. Let $D$ be the sum of the two spatial sides and $R$ the set of sites.
+
+\emph{Moving letters.} A blank next to a single can be exchanged with it by one ordinary move. If a word has two equal singles and a blank, then $O(D)$ moves reduce the number of singles by two. After $n(12D+3)$ such moves, $n$ the number of singles, at most one $c$ and at most one $s$ are left. With at most two singles, any two letters can be exchanged in $20$ times their distance. Hence any required letter can be brought to any site in at most $40D+1$ moves, provided the count lies in $[3,2|R|-3]$. If up to four pins may be used, no condition on the count is needed, and at most $40D+5$ moves suffice. Call a word reduced if it has at most one $c$ and at most one $s$. Two reduced words with the same count and parity are joined by at most $20D|R|$ moves.
+
+\emph{The program.} The recorded actions are processed in order of time. Between two of them, the letters required by the next one are brought to its site. In front of the first and behind the last, the given end word is brought to the standard form.
+
+\emph{Regular sides.} The $|m_Q|$ pins forced by the net count are all placed before the first recorded action. The counts must then stay away from $0$ and $2|R|$. This is where the order of the caps in test 3 is used: it says that the caps on a tile seen before any time carry a net count of modulus at most one more than the total of that tile. With the bounds of test 6 the caps contribute at most $2h_0s^2+1$ on each time face and the actions on each lateral face at most $h_0s^2$. So the net count before any time has modulus at most $8h_0s^2+2$, and hence counts within $19h_0s^2+4$ of $\nu|R|$, while $40h_0s^2+32\le|R|$.
+
+\emph{Screened sides.} Here up to four pins are allowed at each action. At most $4n+4|R|+2$ pins are used, and since $H\le s^{\xi_1}$, their price is at most $21s^3a^7$, where $a=s^\sigma$.
+
+\emph{The integral.} A gap that contains $k$ moves is divided into $k+1$ equal parts, and each of the first $k$ parts contains one move. An interior gap needs at most $100D+20$ moves, each of the two end gaps at most $3000s^3$. The end gaps are at least $q_s=\exp(-s^{4\sigma})$ by test 3. For the interior gaps, $\log_+(1/g)\le\log_+(q_s/g)+s^{4\sigma}$; test 4 bounds the sum of the first terms by $s^2a$ and test 2 bounds the number of terms by $s^2a^3$. All these contributions, together with $\mu$, the field and $\Phi\ge-3|Q|$, add up to at most $270s^3a^7$. On screened sides the pins add at most $21s^3a^7$. The total is below $300s^3a^7$.
+
+For the last sentence, an admissible potential of norm at most $\eps_0$ is bounded below by $-3|Q|$, and $C_4\ge300$.
+\end{leanproof}
+
+\subsection{Integer flows}
+
+A graph here is a finite set $E$ of oriented edges with ends in a finite set $V$. Loops and multiple edges are allowed. The divergence of $f:E\to\R$ at $v$ is the sum over edges leaving $v$ minus the sum over edges entering $v$. \lean{FH.\allowbreak{}Fin.\allowbreak{}dv}
+
+\renewcommand{\thetheorem}{D.6}\begin{lemma}[integer flows and splitting]\label{D.6}
+\lean{FH.\allowbreak{}Fin.\allowbreak{}D\_\allowbreak{}6\_\allowbreak{}1,\allowbreak{}FH.\allowbreak{}Fin.\allowbreak{}D\_\allowbreak{}6\_\allowbreak{}2,\allowbreak{}FH.\allowbreak{}Fin.\allowbreak{}D\_\allowbreak{}6\_\allowbreak{}3\_\allowbreak{}step,\allowbreak{}FH.\allowbreak{}Fin.\allowbreak{}D\_\allowbreak{}6\_\allowbreak{}3,\allowbreak{}FH.\allowbreak{}Fin.\allowbreak{}balance}
+\begin{enumerate}[label=(\arabic*)]
+\item If $f:E\to\R$ has integer divergence at every vertex, there is $g:E\to\Z$ with the same divergences and $g(e)\in\{\lfloor f(e)\rfloor,\lceil f(e)\rceil\}$ for all $e$.
+\item If the graph is connected on its vertex set $S$, there is a set of $|S|-1$ edges such that every family of parities on $S$ with even sum is the boundary of a family of parities supported on these edges.
+\item Let $N\in\Z$ be written as $N=\nu\sum_{c=1}^4a_c+v\sum_{c=1}^4b_c+E_0$ with real numbers $\nu,v,a_c,b_c$. There are integers $n_c$ with $\sum_cn_c=N$, each the floor or the ceiling of $\nu a_c+vb_c+E_0/4$, so that $|n_c-\nu a_c-vb_c|\le1+|E_0|/4$. Let $a,b$ be additive functions of dyadic squares. If a root total has discrepancy at most $4$ from $\nu a+vb$, it can be distributed over all dyadic subsquares, additively over children, with discrepancy at most $2$ at every level $j\ge1$.
+\item On a graph connected on $S$, let integers $d_v$ with $\sum_vd_v=0$ and real targets $a_e$ be given. There is an integer flow with divergence $d$ and
+\[|f_e-a_e|\le1+\sum_{v\in S}|d_v-(\operatorname{div}a)_v|\qquad(e\in E).\]
+\end{enumerate}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}Fin.\allowbreak{}D\_\allowbreak{}6\_\allowbreak{}1,\allowbreak{}FH.\allowbreak{}Fin.\allowbreak{}integer\_\allowbreak{}flow\_\allowbreak{}bounds,\allowbreak{}FH.\allowbreak{}Fin.\allowbreak{}spanning\_\allowbreak{}tree,\allowbreak{}FH.\allowbreak{}Fin.\allowbreak{}D\_\allowbreak{}6\_\allowbreak{}2,\allowbreak{}FH.\allowbreak{}Fin.\allowbreak{}D\_\allowbreak{}6\_\allowbreak{}3\_\allowbreak{}step,\allowbreak{}FH.\allowbreak{}Fin.\allowbreak{}D\_\allowbreak{}6\_\allowbreak{}3,\allowbreak{}FH.\allowbreak{}Fin.\allowbreak{}balance}
+(1) Induct on the number of edges with a non-integer value. If there is such an edge, integrality of the divergences forces a cycle of such edges. Push a circulation along the cycle until one of its values becomes an integer. No value crosses an integer, so the floor and ceiling bounds persist.
+(2) Take a spanning tree and remove leaves one at a time; the demand at a leaf determines the bit of its edge.
+(3) One step is (1) for a star with four edges. Iterate: a discrepancy $E$ becomes at most $1+E/4$, so $4\mapsto2$ and $2\mapsto\frac32$.
+(4) Correct the residual divergence of $a$ along a spanning tree. This changes each value by at most the sum of the residuals. Then round by (1).
+\end{leanproof}
+
+\subsection{A coarse lower bound}
+
+\renewcommand{\thetheorem}{D.7}\begin{lemma}[elementary boxes and the coarse lower bound]\label{D.7}
+\lean{FH.\allowbreak{}L8.\allowbreak{}Elementary,\allowbreak{}FH.\allowbreak{}M8.\allowbreak{}elementary,\allowbreak{}FH.\allowbreak{}D7c,\allowbreak{}FH.\allowbreak{}M8.\allowbreak{}d7c}
+Assume \eqref{D:pal}. For every $k\ge4B+4c_P$ the following hold for all priced states of class $k$, near boxes of class $k$, regular records and valid exteriors.
+\begin{enumerate}[label=(\arabic*)]
+\item There is $C$ with $\log Z(Q,\lambda)\ge-C$ if $B\le s<2B$ and $|v_f|\le\frac1{512}$.
+\item There is $C_B$ with $\log Z(Q,\lambda)\ge-C_Bs^3$ if $s\ge B$ and $|v_f|\le J\le h_*$.
+\end{enumerate}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}M8.\allowbreak{}elementary,\allowbreak{}FH.\allowbreak{}T8.\allowbreak{}terminal,\allowbreak{}FH.\allowbreak{}T8.\allowbreak{}grouped,\allowbreak{}FH.\allowbreak{}T8.\allowbreak{}potential,\allowbreak{}FH.\allowbreak{}L8.\allowbreak{}split,\allowbreak{}FH.\allowbreak{}L8.\allowbreak{}iterate,\allowbreak{}FH.\allowbreak{}L8.\allowbreak{}coarse,\allowbreak{}FH.\allowbreak{}M8.\allowbreak{}d7c}
+\emph{Grouped terminals.} Suppose that the actions of a record on a rectangle $R$ can be collected into groups of at most $|R|/8$ actions at distinct sites, that consecutive groups and the two ends have time distance at least $\delta$, that the count before each group is within $|R|/4$ of $|R|$, that the end words are mobile, and that the net count and the net parity vanish. Before each group bring all letters that it needs to their sites. This takes a number $K$ of moves that depends on $|R|$ and the diameter only. Dividing the gaps equally gives
+\[\log Z\ge-(n+1)K\,\Bigl|\log\Bigl(\frac\tau2\,\frac\delta{K+1}\Bigr)\Bigr|-(2\tau|c_\mu|+3)|Q|\]
+for $n$ groups, where $\Phi\ge-3|Q|$ was used.
+
+(1) A regular record on an elementary box has a bounded number of actions. Cutting its list of times at the longer gaps produces groups as above with $\delta$ a fixed multiple of the gap of the palette. Mobility of the end words is part of the palette. The anchor bound and $h_0,B^{-2}$ small keep the counts and the group sizes in range.
+
+(2) A regular near box with $s\ge2B$ is split into its eight dyadic children. The value on each of the twelve new faces has a target. Its centred part is the mean of the anchors of the two parallel outer faces, both taken in the direction of the coordinate axis. By Lemma D.6 there are integer totals that balance all eight children, with errors bounded by an absolute number, integer totals on all smaller tiles with (R1), and parities. The children are regular, near, and their anchors obey
+\[|u_f|\le A+\frac{300}{(s/2)^2}\quad\text{if the parent has}\quad|v_f|\le A+\frac{300}{s^2},\qquad A\le\tfrac1{128}.\]
+The times of the new crossings are integrated over their slots. One of these choices of times is at least as good as the average, so one good choice can be fixed. The loss is at most $Cs^2$, with $C=289+8(B^2+8)(|\log\frac\tau2|+|\log\ell'|)$. Iterating down to the elementary level costs at most $C s^2 2^j\le C's^3$, and (1) bounds the $8^j$ elementary boxes from below by $-C8^j\ge-C''s^3$. The anchors stay below $\frac1{512}$ because $h_*\le\frac1{1024}$ and $B\ge8192$.
+\end{leanproof}
+
+\subsection{Boxes with a raw face}
+
+\nolean{A box at the wall of a larger box inherits wall data that are only controlled by the tests. Such a face is called raw. The next proposition bounds the kernel of one such box directly. It replaces a decomposition into regular boxes and terminal boxes with separate bookkeeping.}
+
+Let $Q$ be a box with record $\lambda$, let $W$ be a box with record $\lambda_W$, and let $I$ be a set of faces of $W$. The \emph{raw data come from} $(Q,\lambda)$ if every dyadic tile of $W$ on a face of $I$ is a dyadic tile of $Q$ of the same width, on the same face, with the same actions and end letters. The \emph{root tests} with parameters $(\theta,\zeta_0,E,T)$ for $(Q,\lambda)$, $\theta\in[1,2]$, are, with $s=s_Q$: \lean{FH.\allowbreak{}RawFrom,\allowbreak{}FH.\allowbreak{}RootTests}
+\begin{enumerate}[label=(T\arabic*),start=2]
+\item $\sum_PK_P\le\theta s^{2+3\sigma}$ over elementary tiles; \lean{FH.\allowbreak{}RootTests,\allowbreak{}FH.\allowbreak{}test2}
+\item the clock times are distinct and at distance at least $q_s$ from the elementary time planes, and the caps are ordered as in test 3 of Part B; \lean{FH.\allowbreak{}RootTests,\allowbreak{}FH.\allowbreak{}test3}
+\item $\sum_g\log_+(q_s/g)\le\theta s^\sigma T/s$ over the gaps $g$ of the clock; \lean{FH.\allowbreak{}RootTests}
+\end{enumerate}
+and, in place of test 7, $\sum_{r_P\le3s^{\zeta_0}}r_P\,(K_P-\theta C_0s^{2\sigma}r_P^2)_+\le E$. \lean{FH.\allowbreak{}RootTests}
+
+\renewcommand{\thetheorem}{D.8}\begin{proposition}[one-cell raw bound]\label{D.8}
+\lean{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}RawBound,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}raw\_\allowbreak{}direct}
+Assume \eqref{D:pal}. There are constants $C_1$ (absolute) and $C_\rho$ (depending on $P_0$) such that for every $c_H$, every $r_s\ge2B$ and every $C_{\rm s}$ there are $K'\ge0$ and $L_0$ with the following property. Let $S$ be a measurable state and $L\ge0$. Let $0<h\le2h_0$, $1\le\theta\le2$, $\zeta_0\in\{\zeta,1-14\sigma\}$, $E\ge0$, $T>0$. Let $(Q,\lambda)$, $(W,\lambda_W)$ and $I\ne\emptyset$ be as above, with $s_Q\ge L_0$, $r_s<s_W\le s_Q$, $3s_Q^{\zeta_0}\le s_W$, $W$ near and the exterior of $W$ valid. Assume:
+\begin{enumerate}[label=(\alph*)]
+\item (P5) holds with constant $L$ up to $s_W$;
+\item $(Q,\lambda)$ passes the root tests $(\theta,\zeta_0,E,T)$, and the number of added actions on every tile $P$ is at most $\frac{h_0}4r_P^2+1$;
+\item the raw data come from $(Q,\lambda)$, and every bad raw tile, with threshold $h$, has width at most $s_Q^{\zeta_0}$;
+\item $\lambda_W$ is well formed with net count and net parity $0$; $I$ contains no two opposite faces; no whole face in $I$ is bad; each face $f\notin I$ has standard ports, palette end words and (R1) with an anchor $v_f$;
+\item the times are separated: added actions of $W$ are pin letters within depth $4$ of their face, with orthogonal foot; they are at distance at least $s_Q^{-C_{\rm s}}$ from each other, from the clock of $\lambda$ and from the elementary time planes of $W$. The actions on a face $f\notin I$ with $I\ne\{f^{\rm opp}\}$ have the same distances, also from each other and from the added actions of $\lambda$. Actions at one site on faces outside $I$ are separated by the gap of the palette. The elementary time planes of $W$ are among those of $Q$. Caps lie near their face;
+\item for $f\notin I$: $|v_f|\le H_a$, with $0\le H_a\le\min\{c_H,h_*/(2\max(C_{\rm ra},1))\}$; $|v_f|\le T_0$ if $f^{\rm opp}\notin I$; $|v_f|\le N_0$ if $f^{\rm opp}\in I$.
+\end{enumerate}
+Put $\Sigma=\sum F_P^2/r_P$ over the good raw tiles of $W$ and $V=\sum r_P^3$ over the bad ones. Then
+\begin{align*}
+\log Z(W,\lambda_W)\ge{}&p|W|-L(|C_1|+|C_\rho|)\bigl(T_0^2s_W^3+N_0^2s_W^3+s_W^2+\Sigma+s_W^{2+20\sigma}\bigr)\\
+&-K'\Bigl[s_Q^{4\sigma}\bigl((1+s_Q^{2\sigma})(s_Q^2+V)+E\bigr)
++\max(r_s,2s_Q^{\zeta_0})\,s_Q^\sigma\frac T{s_Q}+s_Q^2(1+\log s_Q)\Bigr].
+\end{align*}
+\end{proposition}
+
+\begin{leanproof}{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}raw\_\allowbreak{}direct,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}R.\allowbreak{}correction,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}R.\allowbreak{}terminal\_\allowbreak{}kernel,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}R.\allowbreak{}Setup.\allowbreak{}moves,\allowbreak{}FH.\allowbreak{}R7.\allowbreak{}goalN,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}R.\allowbreak{}start,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}R.\allowbreak{}split\_\allowbreak{}first,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}R.\allowbreak{}rough,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}R.\allowbreak{}tight,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}R.\allowbreak{}energy\_\allowbreak{}step,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}R.\allowbreak{}loss\_\allowbreak{}step,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}R.\allowbreak{}reserve\_\allowbreak{}step,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}R.\allowbreak{}timing,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}R.\allowbreak{}root\_\allowbreak{}loss,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}R.\allowbreak{}root\_\allowbreak{}reserve}
+The proof is a dyadic recursion on $W$. It treats all scales at once and never collects a list of final boxes.
+
+\emph{Scales.} The new crossings get slots of a common width $\delta=s_Q^{-(\max(C_{\rm s},0)+2)}$. For $s_Q$ large, $q_{s_Q}\le\delta\le s_Q^{-C_{\rm s}}$ and $(1+|\log\delta|)(1+\log s_Q)\le s_Q^{4\sigma}$. Slots are chosen so as to avoid neighbourhoods of all prescribed times.
+
+\emph{The step.} Consider a box $U$ of the recursion with set of raw faces $I_U$. If $I_U=\emptyset$, apply (P5). If $s_U\ge2B$ and no first-level tile of a raw face is bad, split $U$ into eight children. Each child keeps those raw faces of $U$ that it touches, so a raw face goes to four children. By Lemma D.6 choose integer totals on the twelve new faces which balance every child. The imbalance caused by the raw fluxes $F_P$ of the first-level tiles is sent straight across, in the direction of the raw face. Then the anchors of all children are at most $24$ times the largest anchor of $U$ plus a multiple of $e$. A child with the same number of raw faces as $U$ satisfies the sharper bound with factor $3$ and only the \emph{tangential} anchors of $U$, those with $f,f^{\rm opp}\notin I_U$. Here $e$ is chosen such that $e(s_U/2)^2\ge1$, $e(s_U/2)^2\ge|F_P|$ for all first-level tiles $P$ of the raw faces, and $e^2(s_U/2)^3\le\sum_P(F_P^2+1)/r_P$ over these tiles. The bound $C_{\rm ra}\ge1024^7$ makes the anchors stay below $h_*$ although they may grow by a fixed factor each time a raw face is lost.
+
+\emph{Why the sum converges.} Let
+\[\mathcal E(U)=10^{7|I_U|}\Bigl(\max_{f\notin I_U}|u_f|^2+100\max_{f,f^{\rm opp}\notin I_U}|u_f|^2\Bigr)s_U^3 .\]
+There are at most four children which keep $|I_U|$ and each has an eighth of the volume; the others gain a factor $10^{-7}$. In a child that keeps $|I_U|$ the tangential anchors are at most the larger of the tangential anchors of $U$ and $e$. The two anchor bounds give
+\[\sum_{U'\ \text{child of }U}\mathcal E(U')\le\mathcal E(U)+C e^2s_U^3,\qquad e^2s_U^3\le C\Bigl(s_U^{-1}+\sum_PF_P^2/r_P\Bigr).\]
+The sums $\sum F_P^2/r_P$ over raw tiles add up to at most $\Sigma$. Similarly $4\cdot2^{-(2+20\sigma)}<1$, so the terms $s_U^{2+20\sigma}$ along a raw face sum to at most a multiple, depending on $\sigma$, of $s_W^{2+20\sigma}$. The gluing cost of one step is $C(1+|\log\delta|)s_U^2$, and its sum over the scales is at most $C(1+|\log\delta|)s_W^2(1+\log s_W)$.
+
+\emph{Stopped boxes.} A box with a raw face which is not split has $s_U<2B$ or a bad first-level raw tile, hence $s_U\le2s_Q^{\zeta_0}$ or $s_U<2B$, and
+\[s_U^3\le2B|I_U|s_U^2+8\sum_{P\ \rm bad}r_P^3 .\]
+Here the construction for regular sides in the proof of Theorem D.4 is used, without pins. The recorded actions are processed one at a time. The signed net count before any time is at most $s_U^2/100$ on each face: for caps this uses their order, for added actions (b), for half-actions on a raw face the fact that the whole face is not bad, and for half-actions on the other faces their small number. So all counts stay away from the extremes. The number of moves is at most $3000s_U^3$ at the ends and $420s_U$ per action. The number of actions times $s_U$ is bounded by the root version of test 7. Each clock gap of the root is charged once, with $\log_+(q_{s_Q}/g)$, and (T4) bounds the sum. This produces the bracket with $K'$. Finally the values at $W$ are inserted.
+\end{leanproof}
+
+\subsection{Periodic histories and repeatable cells}
+
+\nolean{To gain flux at the cost of order $a^2$ per volume we need histories with a prescribed current that can be repeated in space and time. They are found on a torus, where the pressure as a function of the field is under control.}
+
+For $m$ divisible by $256$, $Z_{\rm per}(w)$ is the partition function of the torus of side $m$ in space and time with field $w\in\R^3$ and with the periodic potential built from the prefix of Part C; $Z_{\rm per}(w;f)$ is the same integral with a function $f\ge0$ inserted. A placement $y$ cuts the torus open to a cube. The cut history defines a record $\lambda_y$ on this cube. The prior data at the state are assumed at all torus sides $m\le(1-c_{\rm gap})D$ (Part G). \lean{FH.\allowbreak{}Zper,\allowbreak{}FH.\allowbreak{}ZperF,\allowbreak{}FH.\allowbreak{}cutBox,\allowbreak{}FH.\allowbreak{}cutRec,\allowbreak{}FH.\allowbreak{}Tori}
+
+\renewcommand{\thetheorem}{D.9}\begin{lemma}[moments on the torus]\label{D.9}\lean{FH.\allowbreak{}DT.\allowbreak{}D9,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}Moments,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}d9\_\allowbreak{}ready}
+There is $C_1$ and for every $C_2$ there are $C,d_0$ such that the following holds for priced states with S-prior$(D)$ and the torus data, all $m\ge d_0$ with $256\mid m$, $m\le(1-c_{\rm gap})D$, all $|w|\le\frac12$, all $A$ with
+\[C_1|w|^2m^3+m^{2+\sigma}\le A\le C_2m^3,\qquad \log Z_{\rm per}(w)\ge pm^3-A,\]
+and all admissible residues of the placement lattice. The averages below are taken with the weight of $Z_{\rm per}(w)$, divided by $Z_{\rm per}(w)$. Those in (3) are also averaged over placements. Write $\delta=\sigma/8$, and $r=m/2^j$ for a level $j$ up to the elementary one.
+\begin{enumerate}[label=(\arabic*)]
+\item The mean number of moves is at most $Cm^3$. If $K$ runs over the numbers of moves in cells (site)$\times$(unit time interval), the mean of the sum of $K\log K$ over cells with $K>\min(1,C_0/2)m^{2\sigma}$ is at most $Cm^{2\delta}A$.
+\item The mean of $\sum_g\log_+(q'_m/g)$ over the cyclic gaps $g$ of all times is at most $Cm^{2\delta}A$.
+\item On the cut record, for each level $j$:
+\begin{align*}
+\Bigl\langle\sum_{P}r^3h(F_P/r^2)\Bigr\rangle&\le C\Bigl(\frac rmA+m^2r^\sigma\Bigr),\\
+\Bigl\langle\sum_{P\ \rm temporal,\ (*)}r^3\Bigr\rangle&\le C\Bigl(m^{3\delta}\frac rmA+m^2r^\sigma\Bigr),\\
+\Bigl\langle\sum_{P\ \rm spatial,\ bad}r^3\Bigr\rangle&\le C(1+\log m)^2\Bigl(m^{3\delta}\frac rmA+m^{2+5\sigma}\Bigr).
+\end{align*}
+Here $(*)$ means that the end word is not mobile on $P$ or that its count differs from $\nu|P|$ by at least $h_0r^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}DT.\allowbreak{}d9\_\allowbreak{}ready,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}d9,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}d9\_\allowbreak{}two,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}d9\_\allowbreak{}three,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}d9\_\allowbreak{}four,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}d9\_\allowbreak{}five,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}act\_\allowbreak{}exp,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}num\_\allowbreak{}bound,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}Charge.\allowbreak{}charge,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}Charge.\allowbreak{}zero\_\allowbreak{}exp,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}Charge.\allowbreak{}crowd\_\allowbreak{}bound,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}crowd\_\allowbreak{}law,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}Alter.\allowbreak{}poly\_\allowbreak{}bound,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}Alter.\allowbreak{}gap\_\allowbreak{}law,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}Net.\allowbreak{}trace,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}Net.\allowbreak{}VolumePressure.\allowbreak{}moment,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}volume\_\allowbreak{}law,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}Net.\allowbreak{}checker,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}Net.\allowbreak{}ColumnPressure.\allowbreak{}moment,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}Net.\allowbreak{}frozen\_\allowbreak{}sample,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}column\_\allowbreak{}law,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}Mirror.\allowbreak{}thin\_\allowbreak{}column,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}Probe.\allowbreak{}pressure,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}Inspect.\allowbreak{}tiny,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}Rows.\allowbreak{}segments,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}Rows.\allowbreak{}bad\_\allowbreak{}pay,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}Rows.\allowbreak{}bs\_\allowbreak{}mix}
+Most estimates come from an upper bound for a modified partition function at zero field and the assumed lower bound for $Z_{\rm per}(w)$. The field is removed by Cauchy's inequality, which doubles it. This is why $|w|\le\frac12$ is assumed: the upper bound for $Z_{\rm per}$ is used at fields of modulus at most $1$. The gap sum and the number of moves are estimated directly at field $w$.
+
+\emph{Number of moves.} The mean is bounded by an exponential moment of the number of moves.
+
+\emph{Crowded cells.} At zero field, prescribing $k$ additional moves in the open kernel costs at most
+\[\exp\bigl((3\sqrt{\log m}+20)k+Cm^{2+\sigma}\bigr).\]
+For $m>e^{\Lambda^2}$ this is the form of the assertion P with marked moves. For $m\le e^{\Lambda^2}$ we have $\eps_0m\le1$, and it follows from a direct bound. The times of $k$ ordered moves in a cell of unit length have volume $1/k!$. In a crowded cell $k$ exceeds a power of $m$, so $1/k!$ outweighs the cost. This bounds the exponential moment of a fixed multiple of $\sum K\log K$ over the crowded cells. Cauchy's inequality then gives the bound at field $w$.
+
+\emph{Gap sum.} Changing the times of moves without changing their order changes the density by at most a constant factor for each move whose time is changed. Hence it has small weight that a gap is short. The mean of the gap sum is at most $q'_m$ times a power of $m$ times a mean of a power of the number of moves. That last mean is at most a power of $m$, and $q'_m$ is smaller than every power. So the mean gap sum is at most $1$ for large $m$, which is less than the bound in (2).
+
+\emph{Trace.} The upper bound at zero field on open boxes is transferred to the torus by the prefix comparison C.11 and a division into dyadic boxes. It holds for fields that are constant on separated boxes, with a quadratic price. Optimising over finitely many values of the field gives an exponential moment for the sum of $8^ih(\cdot)$ over boxes of side comparable to $2^i$, applied to the mean current in the box. All three components of the current are included; the third is the centred occupation. The flux through a tile of width $r$ is compared with averages at the scales $2^i\le r$. By the conservation law, the change of the flux in the normal direction is expressed by differences of the transverse currents in the tangential directions. The sum over the scales is averaged over placements. The factor $r/m$ comes from this average.
+
+\emph{Temporal bad tiles.} A count that is off by at least $h_0r^2$ is paid by the trace estimate. A tile with a frozen word contains a frozen square of a dyadic mesh of comparable width, at a time of a mesh. For a family $g$ of separated squares of width $2^i$ at mesh times, the partition function at zero field restricted to histories that are frozen on all of them is at most
+\[\exp\bigl(pm^3+C(\text{surface cost})_i-c\,4^i|g|\bigr),\qquad c>0 .\]
+The discount has the following origin. A frozen word alternates between the two singles. During a fixed short time the kernel started from such a word is bounded by means of a function that counts the disagreements with the alternating pattern: moves are possible only at disagreements and at the boundary. A trial state on two sites shows that $p$ is at least $\tau/8$, up to $O(\eps_0)$. The remaining errors are of the order of the perimeter and of $\eps_0$ times the area. A reflection in time shows that the end faces of the column over a square of side $d$ cost at most $O(\eps_0d^2)+1$, for every height of the column. The number $\eps_0$ is below the required threshold because $\eps_0D_f\le1$ and $D_f$ is chosen large. The sum over the families $g$ is absorbed by the discount.
+
+\emph{Spatial bad tiles.} A bad spatial tile has an initial or a final time segment of flux larger than $h_0r^2$. Divide the tile into its four subtiles. In one half of the time interval the segment is everything or nothing, so its flux there is bounded by the fluxes of subtiles. Continue in the other half. After the last level the remainder is bounded by the excess $(K_P-C_0m^{2\sigma}r_P^2)_+$ of tiles of the last level, up to a term smaller than the threshold. The excess is paid by the crowded cells and the fluxes by the trace estimates of the levels. Cauchy's inequality for the sum over the levels gives the factor $(1+\log m)^2$. For tiles of width at most a small power of $m$ the bound follows from their total volume.
+\end{leanproof}
+
+Let $\gamma'=\frac12(1-20\sigma)$. For $\kappa>0$ write $(S,D,m,a)\in\mathcal S_\kappa$ if $S$ is priced, S-prior$(D)$ and the torus data hold, $256\mid m$, $0<m\le(1-c_{\rm gap})D$ and $\kappa m^{-\gamma'}\le a\le\kappa^{-1}m^{-\gamma'}$. Put $T_m=a^2m^3$. For a torus history, let $X$ be its integrated current and $v=X/(am^3)$ its velocity. \lean{FH.\allowbreak{}Set10,\allowbreak{}FH.\allowbreak{}γp,\allowbreak{}FH.\allowbreak{}curT,\allowbreak{}FH.\allowbreak{}velT}
+
+\renewcommand{\thetheorem}{D.10}\begin{lemma}[velocities and good placements]\label{D.10}
+\lean{FH.\allowbreak{}D\_\allowbreak{}10\_\allowbreak{}1,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}d101,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}gp\_\allowbreak{}gain,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}net\_\allowbreak{}hull,\allowbreak{}FH.\allowbreak{}KQ.\allowbreak{}D\_\allowbreak{}10\_\allowbreak{}3O,\allowbreak{}FH.\allowbreak{}KQ.\allowbreak{}In13.\allowbreak{}d103,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}d10\_\allowbreak{}law}
+\begin{enumerate}[label=(\arabic*)]
+\item For every closed torus history with distinct times, and every placement that does not cut at a time of a move, the flux through each full face $f$ of the cut cube is $(X\cdot\nu_f)/m=a(v\cdot\nu_f)m^2$.
+\item There is $c_{\rm per}>0$ such that for $\kappa,M>0$ and a unit vector $u$ there is $d_0$ with
+\[\log Z_{\rm per}(aMu)\ge pm^3+\tfrac18c_{\rm per}M^2T_m\qquad\text{on }\mathcal S_\kappa,\ m\ge d_0.\]
+\item If $c_p,H,M_0>0$ and $4H\le c_pM_0$, there are finitely many unit vectors $u_k$ such that for all vectors $v_k$ with $u_k\cdot v_k\ge\frac12c_pM_0$ and $|v_k|\le C'M_0$ the convex hull of the $v_k$ contains the ball of radius $H$.
+\item There are $c_p>0$, $C'$ such that for all $M_0>0$, all finite families of unit vectors $u_k$ and all $\eps_f>0$ there is $C_H$ and for every $\kappa>0$ a $d_0$ with the following property. On $\mathcal S_\kappa$ with $m\ge d_0$, for each $k$, the average over placements of the share of $Z_{\rm per}(aM_0u_k)$ carried by histories that are not good is at most $\eps_f$. A history is \emph{good} at a placement if $u_k\cdot v\ge\frac12c_pM_0$, $|v|\le C'M_0$, the cut record satisfies the face bounds (D.b) below with constant $C_H$ and aperture $q'_m$, and the sum of $\log_+(q'_m/g)$ over all cyclic gaps satisfies the corresponding bound.
+\end{enumerate}
+\end{lemma}
+
+\renewcommand{\thetheorem}{D.b}\begin{definition}[face bounds]\label{D.b}\lean{FH.\allowbreak{}FaceBounds}
+The \emph{face bounds} with constant $C_H$ and aperture $q$ for a record on a cube of side $m$ are: $\sum_Pr_P^3h(F_P/r_P^2)\le C_HT_m$; no bad tile has width $\ge m^{1-14\sigma}$; the volume $\sum r_P^3$ of bad tiles is at most $m^{-9\sigma}T_m$; the sum $\sum r_P(K_P-C_0m^{2\sigma}r_P^2)_+$ over $r_P\le3m^{1-14\sigma}$ is at most $m^{-9\sigma}T_m$; there are at most $m^{2+3\sigma}$ actions; all times have distance at least $q$ from the elementary time planes; and on each face separately, $\sum_g\log_+(q/g)\le m^\sigma T_m/m$ over the gaps $g$ of its times. Here $q'_m=\exp(-(2K^2)^{-4\sigma}m^{4\sigma})$.
+\end{definition}
+
+\begin{leanproof}{FH.\allowbreak{}DT.\allowbreak{}d101,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}gp\_\allowbreak{}gain,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}d10\_\allowbreak{}law,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}tail\_\allowbreak{}law,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}trials,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}d103\_\allowbreak{}cond,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}bd\_\allowbreak{}power,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}bd\_\allowbreak{}limit,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}net\_\allowbreak{}hull,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}d103,\allowbreak{}FH.\allowbreak{}KQ.\allowbreak{}In13.\allowbreak{}d103}
+(1) Sum the changes of the particle number over the moves, weighted with a coordinate of the cut cube. For a closed history the sum is $0$. A move inside the cube contributes its displacement, and a move cut by a face contributes the displacement minus $m$ times its sign. This gives $X\cdot\nu_f=mF_f$ for the lateral faces. The particle number is the same at all times, which gives the claim for the time faces.
+(2) Suppose the bound fails along a sequence. Part G gives a quadratic lower bound for $\log Z_{\rm per}-pm^3$ at a smaller field in the same direction, of comparable size. Together with the upper bound at field $0$ and the convexity of $\log Z_{\rm per}$ along the ray this gives a contradiction.
+(3) Take a net $u_k$ of the unit sphere that is fine relative to $c_p/C'$. For every unit vector $e$ there is $u_k$ near $e$ with $v_k\cdot e\ge\frac12c_pM_0-\frac14c_pM_0\ge H$. If the hull did not contain the ball, some unit vector $e$ would satisfy $v_k\cdot e<H$ for all $k$.
+(4) The complement of the two conditions on $v$ is covered by seven events. One is that the current in direction $u_k$ is small; it is compared with field $0$ by (2). The other six are that one of the six signed coordinates of $v$ is large; they are compared with the fields $aM_0(u_k\pm e_i)$, where a quadratic upper bound holds, and (2) bounds the denominator. The share of these events is at most the exponential of a negative multiple of $M_0^2T_m$. Lemma D.9 is applied at $w=aM_0u_k$ with $A=CT_m$, where $C$ depends on $M_0$, and Markov's inequality is applied to each of the remaining bounds. The number of actions on the cut faces and the distances of times from the time planes are averaged over placements. For the bad tiles the powers are as follows. Let $r\ge m^{1-14\sigma}$ be the width of one bad tile. Then $r^3$ is compared with $m^{3\delta}\frac rmT_m$ and with $m^{2+5\sigma}$, up to logarithms; for this one uses $r^2\ge m^{2-28\sigma}$ and $r^3\ge m^{3-42\sigma}$. For the total volume of the bad tiles with $r\le m^{1-14\sigma}$ the factor $r/m\le m^{-14\sigma}$ is compared with $m^{-9\sigma}$, and $m^{2+5\sigma}$ with $m^{-9\sigma}T_m$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{D.a}\begin{definition}[repeatable cells]\label{D.a}\lean{FH.\allowbreak{}CellRec,\allowbreak{}FH.\allowbreak{}CellRecOk}
+A \emph{cell record} for a cube of side $m$ consists of a placement $y$, one end word used at both ends, and $n$ ordinary moves across the cut faces, each with a half-open dyadic interval $I_i$. It is \emph{good} for $(C_H,a,\eps,v)$ if: each move joins the two sites opposite to each other on opposite lateral faces; the $I_i$ are disjoint, dyadic relative to the initial time and contained in the time range; $\sum_i\log(1/|I_i|)\le\eps T_m$; and for all choices $t,t'\in\prod_iI'_i$, where $I'_i$ is the middle half of $I_i$, of the times of the two halves of each move \emph{independently},
+\begin{enumerate}[label=(\roman*)]
+\item the open kernel with these data, without internal moves at times in $\bigcup I_i$ and without the potential terms that read the boundary, has logarithm at least $pm^3-(C_H+\eps)T_m$;
+\item the face bounds (D.b) hold with aperture $q'_m/2$;
+\item the flux through each full face $f$ is $a(v\cdot\nu_f)m^2$.
+\end{enumerate}
+\end{definition}
+
+\renewcommand{\thetheorem}{D.11}\begin{lemma}[existence of a record]\label{D.11}\lean{FH.\allowbreak{}KQ.\allowbreak{}D\_\allowbreak{}11O,\allowbreak{}FH.\allowbreak{}KQ.\allowbreak{}In13.\allowbreak{}d11}
+Let $C_H>0$, $c_p,C',M_0\in\R$, $|u|=1$, $\kappa,\eps>0$. There is $d_0$ such that on $\mathcal S_\kappa$, $m\ge d_0$, for every placement $y$ in the admissible lattice: if the histories that are good at $y$ in the sense of Lemma D.10(4) carry at zero field a weight of logarithm at least $pm^3-C_HT_m$, then there are $v$ with $u\cdot v\ge\frac12c_pM_0$, $|v|\le C'M_0$ and a cell record at $y$ that is good for $(C_H,a,\eps,v)$.
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}KQ.\allowbreak{}In13.\allowbreak{}d11,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}d11,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}one,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}d11\_\allowbreak{}cp\_\allowbreak{}local,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}outer,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}inner,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}d11\_\allowbreak{}tail}
+Suppose that no cell record at $y$ is good. To each good history assign a list: the end word, the crossing moves, and for each crossing time a dyadic interval that contains it in its middle half. The length of the interval of an event $j$ is at most $q'_m e^{-G_j}/(200m^6)$ up to a factor, where $G_j$ is the term of $j$ in the cyclic gap sum. So all other events are far from the interval compared with its length. By the assumption, for each list there is a choice of times $t,t'\in\prod_iI'_i$ for which the kernel in (i) of Definition D.a is below $\exp(pm^3-(C_H+\eps)T_m)$: the other conditions hold for all choices. Indeed, moving the two halves of the crossing moves inside the intervals $I'_i$ keeps their order, the face bounds survive with half the aperture, and the flux through the faces depends on the list only, so the velocity of one history serves for the whole list.
+
+Moving the crossing times and removing the potential terms at the boundary changes the kernel of a history by a factor $e^{O(m^2)}$. Now sum over the lists. There are at most $\frac12m^{2+3\sigma}$ crossings. The end words give a factor $16^{m^2}$, the labels, the times and the lengths of the intervals give $\exp(O(m^{2+3\sigma}\log m))$, and $\sum_i\log(1/|I_i|)\le Cm^{2+7\sigma}+m^{\sigma-1}T_m$. All these exponents are $o(T_m)$, because $T_m\ge\kappa^2m^{2+20\sigma}$. So the good histories would carry less than $\exp(pm^3-C_HT_m)$, against the hypothesis.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{D.12}\begin{lemma}[blocks]\label{D.12}\lean{FH.\allowbreak{}KG.\allowbreak{}D\_\allowbreak{}12Q,\allowbreak{}FH.\allowbreak{}KG.\allowbreak{}d12Q}
+Let $C_H\in\R$ and $\kappa,\eps>0$. There are $d_0$ and $\eps_1>0$ such that for $(S,D,m,a)\in\mathcal S_\kappa$ with $m\ge d_0$, every cell record good for $(C_H,a,\eps_1,v)$ and all $n_1,n_2,n_3\ge1$, the open kernel of the block of $n_1n_2n_3$ translates satisfies
+\[\log Z\ge n_1n_2n_3\bigl(pm^3-(C_H+\eps)T_m\bigr).\]
+On the outer faces the block carries the crossing data of the copies, with times chosen in $\prod I'_i$ independently for every copy and every side.
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}KG.\allowbreak{}d12Q,\allowbreak{}FH.\allowbreak{}KG.\allowbreak{}d12E,\allowbreak{}FH.\allowbreak{}KG.\allowbreak{}glue\_\allowbreak{}all,\allowbreak{}FH.\allowbreak{}KG.\allowbreak{}rec\_\allowbreak{}id,\allowbreak{}FH.\allowbreak{}KG.\allowbreak{}KE\_\allowbreak{}cr,\allowbreak{}FH.\allowbreak{}KG.\allowbreak{}cutb\_\allowbreak{}noe}
+All copies have the same end word, so they can be stacked in time. On a common lateral face the two copies must use the same time for each crossing; this common time is integrated over $I'_i$. The gluing formula sums over all orders of the crossing times. By (i) of Definition D.a the lower bound for each copy holds for all times on its two sides independently, so the integrand is a product of quantities with fixed lower bounds and the integral over the times factorises. The kernels in (i) have no internal moves at times in the intervals $I_i$. Hence each of these intervals contains exactly one crossing of the given face, and the crossings of a glued history can be recognised. The measure of the times costs $\sum_i(\log(1/|I_i|)+O(1))\le\eps_1T_m+O(m^{2+3\sigma}\log m)$ per copy. Restoring the potential terms that read the boundary costs $O(\eps_0m^2)$ per copy.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{D.13}\begin{lemma}[records for all directions with a common phase]\label{D.13}\lean{FH.\allowbreak{}D\_\allowbreak{}10\_\allowbreak{}13,\allowbreak{}FH.\allowbreak{}D\_\allowbreak{}13\_\allowbreak{}3,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}d1013\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}Rec\_\allowbreak{}13}
+There are $c_p>0$ and $C'$ such that for every $H_v>0$ there are $M_0>0$ and vectors $u_1,\dots,u_N\in\R^3$ with (A) and (B).
+\begin{enumerate}[label=(\Alph*)]
+\item If $u_k\cdot v_k\ge\frac12c_pM_0$ and $|v_k|\le C'M_0$ for all $k$, the hull of the $v_k$ contains the ball of radius $H_v$.
+\item There is $C_H>0$ such that for every $k_0'\ge4B+4c_P$, $\kappa,\eps>0$ there is $d_0$ with the following property. Let $(S,D,m,a)\in\mathcal S_\kappa$ with class constant $k_0'$, $m\ge d_0$, $256q_P\mid m$, and let $o\in\Z^2$. There is a measurable set $\Theta\subset[0,c_P)$ of measure at least $\frac45c_P$, such that for each $\theta\in\Theta$ there are $v_k$ as in (A) and cell records good for $(C_H,a,\eps,v_k)$, $k=1,\dots,N$, all with spatial placement congruent to $o$ modulo $256q_P$ and initial time in $\theta+c_P\Z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}K.\allowbreak{}d1013\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}net\_\allowbreak{}hull,\allowbreak{}FH.\allowbreak{}KQ.\allowbreak{}d133\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}KQ.\allowbreak{}gpU,\allowbreak{}FH.\allowbreak{}KQ.\allowbreak{}bad\_\allowbreak{}ph,\allowbreak{}FH.\allowbreak{}KQ.\allowbreak{}rec13\_\allowbreak{}of}
+Part (A) is Lemma D.10(3) with $M_0$ large. The $u_k$ given by that lemma are unit vectors. For (B), use Lemma D.10(4) with $\eps_f=1/(10(N+1)(c_P^2+1))$. The placements with the spatial residue $o$ are a share $q_P^{-2}$ of the placement lattice. So for each $k$ the set of phases for which, at every placement of this residue and phase, the histories that are not good carry more than half of $Z_{\rm per}(aM_0u_k)$ has measure at most $2\eps_fq_P^2c_P$. The union over $k$ has measure at most $c_P/5$. For the remaining phases there is a placement at which the good histories carry at least half of $Z_{\rm per}(aM_0u_k)$. Such histories have $|X|\le C'M_0am^3$, so removing the field costs at most $|C'|M_0^2T_m$. Moreover $Z_{\rm per}(aM_0u_k)\ge\exp(pm^3-T_m)$ for large $m$. This follows from the lower bound of Part G at a smaller field, the upper bound at field $0$ and convexity. Together this gives the hypothesis of Lemma D.11, with a constant $C_H\ge|C'|M_0^2+2$ which depends on $M_0$ but not on $k_0'$ and $\kappa$.
+\end{leanproof}
+
+\subsection{Two operations}
+
+\renewcommand{\thetheorem}{D.c}\begin{lemma}[Operation A: inherited data]\label{D.c}\lean{FH.\allowbreak{}OpA\_\allowbreak{}19,\allowbreak{}FH.\allowbreak{}InhPorts,\allowbreak{}FH.\allowbreak{}errA,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}op\_\allowbreak{}a19}
+A record on $Q$ is \emph{inherited} with $(C_m,a)$ if it is well formed, has only half-actions, net count and net parity $0$, and, with $\Lambda(r)=1+r\log(2+r)$: every tile has $|F_P|\le ar_P^2+C_m\Lambda(r_P)$; every lateral tile has $K_P\le(a+6B^{-2})r_P^2+C_m\Lambda(r_P)$; end words are mobile on temporal tiles of width at least $C_m$; times are at distance at least $s^{-C_m}$ from the elementary time planes, and two actions at one site are at that distance from each other.
+
+There are $C'>0$, $c_A>0$ such that for every $k\ge4B+4c_P$ and $C_m\ge0$ there are $C'',O\ge0$ and $w_0$ with the following property. Let $S$ be a measurable state of class $k$, $Q$ a near box with $s\ge\max(B,w_0)$, the exterior valid, the record inherited with $(C_m,a)$, $0\le a\le c_A$, $L\ge1$, and (P5) with constant $L$ below $s$. Then
+\[\log Z(Q,\lambda)\ge p|Q|-C'L\bigl(a^2s^3+s^{2+20\sigma}+C''s^2\bigr)-O\,s^2(1+\log s)^2.\]
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}op\_\allowbreak{}a19,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}op\_\allowbreak{}a,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}A.\allowbreak{}op\_\allowbreak{}a\_\allowbreak{}of\_\allowbreak{}short,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}A.\allowbreak{}Setup.\allowbreak{}step,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}A.\allowbreak{}Setup.\allowbreak{}child,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}A.\allowbreak{}Setup.\allowbreak{}bound,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}A.\allowbreak{}wc\_\allowbreak{}reg,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}A.\allowbreak{}four\_\allowbreak{}sum,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}A.\allowbreak{}loss\_\allowbreak{}step,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}A.\allowbreak{}terminal\_\allowbreak{}loss,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}A.\allowbreak{}short,\allowbreak{}FH.\allowbreak{}T8.\allowbreak{}grouped}
+The proof is a dyadic recursion of the same kind as in Proposition D.8, now with all six faces inherited at the start. A child keeps the inherited faces that it touches. So after the first step no box has two opposite inherited faces. A box which has lost all its inherited faces is regular and strictly smaller than $Q$, so (P5) below $s$ applies.
+
+\emph{Anchors.} The term $C_m\Lambda(r)$ is absorbed for widths $r\ge R$, with $R$ depending on $C_m$, $B$ and $h_*$: there it is at most $r^{-1/2}r^2$, so the fluxes are at most $(a+r^{-1/2})r^2$. The anchors of a box of side $r$ in the recursion are at most $1024^7(a+r^{-1/2})$. Since $(r^{-1/2})^2r^3=r^2\le r^{2+20\sigma}$, the cost $W$ of a regular box at these anchors is at most a fixed multiple of $W(r,a)$.
+
+\emph{Sum.} The new crossings get slots of width $\delta=s^{-(C_m+4)}$. For a box of side $r$ with $i$ inherited faces the induction carries the loss
+\[L(c_1+i\,c_2)W(r,a)+i\,K'(1+|\log\delta|)\,r^2(1+\log r),\]
+with $c_1$ absolute and $c_2$ depending on $\sigma$. Each inherited face passes to four children, and $4W(r/2,a)\le\varrho W(r,a)$ with $\varrho<1$ depending on $\sigma$. Hence the losses of the children and the gluing cost $O((1+|\log\delta|)r^2)$ add up to at most the loss of the parent.
+
+\emph{Stopped boxes.} The recursion stops at sides below $2R$. A stopped box has bounded size, and the grouped construction of Lemma D.7 costs at most $K(1+|\log\delta|)$. This is at most the second term of the loss. At $r=s$ this term is at most $O\,s^2(1+\log s)^2$. The constants $c_1$, $c_2$ and $c_A$ depend neither on $k$ nor on $C_m$. In this proof one can take $C''=0$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{D.d}\begin{lemma}[Operation B: a cube of cells]\label{D.d}\lean{FH.\allowbreak{}X.\allowbreak{}OpB,\allowbreak{}FH.\allowbreak{}PortsB,\allowbreak{}FH.\allowbreak{}X.\allowbreak{}CutConv,\allowbreak{}FH.\allowbreak{}errB,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}op\_\allowbreak{}b19}
+Say that a record on a cube $Q$ of side $2^km$ has \emph{ports of velocity $v$ up to $\omega$} if all lateral elementary tiles have standard ports, the end words are palette words, and for each tile $P$ of level $k$ there is $u_P$ with $|u_P-a\,v\cdot\nu_P|\le\omega a$ and $|F_{P'}-u_Pr_{P'}^2|\le4$ for all dyadic $P'\subset P$.
+
+For all $C_H,M_v$ there is $C_{\rm B}>0$ such that for every class constant $k_0'\ge4B+4c_P$, all $\kappa,\eps>0$ and $K\in\N$ there are $d_0$, $\eps_1>0$, $\omega>0$ with the following property. Let $2\le k\le K$, $(S,D,m,a)\in\mathcal S_\kappa$ of class $k_0'$, $m\ge d_0$, $256q_P\mid m$. Let a cell record be good for $(C_H,a,\eps_1,v)$, with $|v\cdot\nu_f|\le M_v$ for all $f$. Let $Q$ be a cube of side $2^km$ on the lattice, whose spatial corner is congruent to that of the cell modulo $256q_P$, whose initial time differs from that of the cell by a multiple of $c_P$, and whose dyadic planes are rounded down in both directions. Let the record on $Q$ have ports of velocity $v$ up to $\omega$, let the exterior be valid, $L\ge1$, and let (P5) hold with constant $L$ below $2^km$. Then, with $n=2^k$,
+\[\log Z(Q,\lambda)\ge p|Q|-n^3(C_{\rm B}+\eps)T_m-C_{\rm B}L\,n^2\bigl(T_m+m^{2+20\sigma}\bigr)-\eps n^2T_m .\]
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}op\_\allowbreak{}b19,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}op\_\allowbreak{}b\_\allowbreak{}direct,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}OpB\_\allowbreak{}raw,\allowbreak{}FH.\allowbreak{}KG.\allowbreak{}d12Q,\allowbreak{}FH.\allowbreak{}Fin.\allowbreak{}balance}
+Divide $Q$ into $n^3$ cells of side $m$. The $(n-2)^3$ inner cells form a block, bounded below by Lemma D.12. The remaining at most $6n^2$ cells form a shell. On the faces between shell cells choose integer data by Lemma D.6(4), with the data on $\partial Q$ and on the block given and with targets $a(v\cdot\nu)m^2$. The faces of the block have this flux exactly, and the faces of $Q$ have it up to $\omega am^2+4$, so the residuals are small. So all anchors are at most $C_5a$, with $C_5$ depending on $M_v$ and $C_H$ only.
+
+A shell cell without a face on the block is regular; (P5) gives a loss $L(C_5^2T_m+m^{2+20\sigma})$. A shell cell with a face on the block has exactly one such face. It is raw, and its data are those of the cell record. Proposition D.8 applies. Its root has side $m$ and carries the data of the cell record on this face, $\zeta_0=1-14\sigma$, $E=m^{-9\sigma}T_m$, $T=T_m$ and $\theta=1$. The face bounds (D.b) give the root tests. The first bound in (D.b) gives $\Sigma\le C_HT_m$. The bracket with $K'$ is at most $C\bigl(m^{2+6\sigma}+m^{6\sigma-9\sigma}T_m+m^{\sigma-14\sigma}T_m+m^2(1+\log m)\bigr)$, and this is a small multiple of $T_m$ for large $m$.
+
+The crossing times on the surface of the block are integrated over their intervals, and the times of the other new crossings over their slots. By the bound for $\sum_i\log(1/|I_i|)$ in Definition D.a this costs at most $E_g\bigl(m^2(1+\log m)^2+m^{2+4\sigma}+\eps_1T_m\bigr)$ in total, with $E_g$ depending on $K$ but not on $\eps_1$. So it is at most a small multiple of $T_m$ if $\eps_1$ is small and $m$ is large.
+\end{leanproof}
+
+\subsection{The macroscopic field and the filling}
+
+For vector fields on the unit cube, $J\in L^2$ has normal trace $\ell$ if $\operatorname{div}J=0$ and $J\cdot n=\ell$ weakly, where $\ell$ is an additive function on the dyadic tiles of the surface. \lean{FH.\allowbreak{}L2,\allowbreak{}FH.\allowbreak{}IsNormal}
+
+\renewcommand{\thetheorem}{D.15}\begin{lemma}[macroscopic field]\label{D.15}\lean{FH.\allowbreak{}D\_\allowbreak{}15,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}d15}
+Let $\rho>0$. There are $C_{\rm tet},C$ such that for all $\bar g\ge0$, $H_v>C_{\rm tet}\bar g$ and $\eta>0$ there are $j_{\max},N$ with the following property. Let $w_1,\dots,w_n\in\R^3$ have a convex hull that contains the ball of radius $H_v$, let $|w_k|\le M$, and let $g_f$, $|g_f|\le\bar g$, be six numbers with $\sum_fg_f=0$. There is $U\in L^2$ with normal trace $g_f$ on each face $f$, $|U|\le C(\bar g+M)$, and a partition of the cube into at most $N$ dyadic cubes of level at most $j_{\max}$, each called pure or exceptional, such that $U$ equals one of the $w_k$ on each pure cube, every cube that touches the surface is exceptional, and
+\[\sum_{\rm exceptional}(\text{side})^{2+\rho}<\eta .\]
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}K.\allowbreak{}d15,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}lam}
+\emph{First step.} There is an explicit divergence-free field $U_0$ with the given normal traces that is constant on the pieces into which the planes $x_1=x_2$ and $x_2=x_3$ cut the cube. Its finitely many values lie in the ball of radius $C_{\rm tet}\bar g$. Cubes that meet the planes or the surface are exceptional. There are $O(4^j)$ of them at level $j$, so $\sum(\text{side})^{2+\rho}=O(2^{-\rho j})$.
+
+\emph{Second step.} On a cube where $U_0$ is a constant vector $u$, write $u$ as a convex combination of at most four of the $w_k$. By induction it is enough to split $u=\lambda w+(1-\lambda)w'$, where $w'$ is a combination of fewer vectors. Put $d=w-w'$, take a unit vector $\nu\perp d$, and let $\varphi$ be the minimum of the distance to the surface and of a small multiple of a sawtooth function of $\nu\cdot x$. The field $\nabla\varphi\times(d\times\nu)$ is divergence free, vanishes outside the cube, and added to $u$ gives $w$ or $w'$ except near the surface of the cube and near finitely many planes. The exceptional cubes are again those near two-dimensional sets, and $\rho>0$ makes their contribution small if the dyadic level is large. The number of levels is fixed before the $w_k$, because only the dimension and the bounds enter.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{D.e}\begin{lemma}[filling a box along a field]\label{D.e}\lean{FH.\allowbreak{}X.\allowbreak{}Core\_\allowbreak{}fill14,\allowbreak{}FH.\allowbreak{}QF.\allowbreak{}fill14}
+There is an absolute $C_7$ with the following property. Let $\bar g,H_b\in\R$, $J\ge j_{\max}+2$ and $k\ge2c_P(2^J+1)+4B+4c_P$. There are $C_m,E_g\ge0$ and for each $\omega>0$ an $s_0$ such that for priced states of class $k$, near boxes $Q$ with $s\ge s_0$, valid exteriors and regular records whose mean normal fluxes are at most $\bar ga$, $a=s^{-\gamma'}$, the following holds. Let $256q_P\mid m$ and $|m-s2^{-J}|\le c_P/2$. There is a set $\Theta_b$ of measure at most $c_P/2$ such that for all $\theta\in[0,c_P)\setminus\Theta_b$ and every field $U$ as in Lemma D.15 with the normalised mean fluxes of $\lambda$ as traces, with $|w_i|\le H_b$ and all levels at least $1$, $Q$ can be filled by boxes $V_q$, one for each cube $q$ of the partition, with these properties.
+\begin{enumerate}[label=(\alph*)]
+\item $\sum_q|V_q|=|Q|$, and $V_q$ has nominal side $2^{J-j}m$ if $q$ has level $j$.
+\item For pure $q$, $V_q$ is an exact cube with planes rounded down, spatial corner congruent to the offset of $Q$ modulo $256q_P$, initial time in $\theta+c_P\Z$, and ports of velocity $w_{\kappa(q)}$ up to $\omega$, where $U=w_{\kappa(q)}$ on $q$.
+\item For exceptional $q$, $V_q$ is near and its record is inherited with $(C_m,C_7H_ba)$.
+\item There is a nonempty set of interface times such that if $\log Z(V_q)\ge x_q$ for all $q$, all these times and all valid exteriors, then
+\[\log Z(Q,\lambda)\ge\sum_qx_q-E_gs^2(1+\log s)^2 .\]
+\end{enumerate}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}QF.\allowbreak{}fill14,\allowbreak{}FH.\allowbreak{}QF.\allowbreak{}mesh\_\allowbreak{}field,\allowbreak{}FH.\allowbreak{}QF.\allowbreak{}ints,\allowbreak{}FH.\allowbreak{}QF.\allowbreak{}con\_\allowbreak{}z,\allowbreak{}FH.\allowbreak{}QF.\allowbreak{}mx\_\allowbreak{}round,\allowbreak{}FH.\allowbreak{}QF.\allowbreak{}fill1,\allowbreak{}FH.\allowbreak{}QF.\allowbreak{}pure\_\allowbreak{}ok,\allowbreak{}FH.\allowbreak{}QF.\allowbreak{}exc\_\allowbreak{}ok,\allowbreak{}FH.\allowbreak{}QF.\allowbreak{}timesF,\allowbreak{}FH.\allowbreak{}QF.\allowbreak{}pack,\allowbreak{}FH.\allowbreak{}QF.\allowbreak{}glueD,\allowbreak{}FH.\allowbreak{}QF.\allowbreak{}bad\_\allowbreak{}m,\allowbreak{}FH.\allowbreak{}QF.\allowbreak{}phase\_\allowbreak{}num}
+Lay a mesh of $2^J$ cells of side $m$ in each direction, in the prescribed residue class and phase. The box $Q$ need not be a union of such cells, so the boundary cells are stretched by up to $O(c_P2^J)$; this is why $k$ depends on $J$.
+
+\emph{Mesh fluxes.} The field $U$ need not be continuous. So the flux of $U$ through a face of the mesh $2^{-J}$ of the unit cube is defined as a limit, along a subsequence, of integrals of $U$ against smooth cutoff functions of the face. These numbers are balanced in every mesh cell. In the outward direction they equal $g_f4^{-J}$ on the boundary, and they equal $w_{\kappa(q)}\cdot\nu\,4^{-J}$ on the mesh faces in a pure cube $q$. Their modulus is at most $H_b4^{-J}$. Multiply them by $as^2$. The totals on $\partial Q$ are replaced by the actual ones, and the family is made integral and balanced, with correct parities, by Lemma D.6. The error is $O(s(1+\log s))$, with a constant that depends on $J$. Inside each mesh face the elementary tiles get integers by rounding the prefix sums in both directions, with an error at most $2$ for each rectangle of elementary tiles.
+
+\emph{The boxes.} The boxes $V_q$ are unions of mesh cells. There are crossings only on the faces between different boxes. A dyadic tile of the grid of an exceptional box is a rectangle in the common mesh up to boundary strips, and its flux and count deviate by at most $C(1+r\log(2+r))$. This is the inherited condition. A pure box has the common mesh as its own dyadic grid and has standard ports. The new end words are palette words on the mesh.
+
+\emph{Gluing.} Each new crossing time is integrated over a window of length $s^{-6}$ in its slot of the palette, away from the given times. The set $\Theta_b$ consists of the phases for which a dyadic time plane of some dyadic cube of mesh cells comes within $s^{-6}$ of a given time of $\lambda$. Since all possible dyadic cubes are treated at once, $\Theta_b$ does not depend on $U$.
+\end{leanproof}
+
+\subsection{The regular lower bound}
+
+\renewcommand{\thetheorem}{D.14}\begin{theorem}[regular boxes]\label{D.14}\lean{FH.\allowbreak{}DR.\allowbreak{}D\_\allowbreak{}14g,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}D\_\allowbreak{}14\_\allowbreak{}direct,\allowbreak{}FH.\allowbreak{}X.\allowbreak{}D\_\allowbreak{}14\_\allowbreak{}of\_\allowbreak{}citations}
+Assume \eqref{D:pal} and the conclusion of Lemma D.13. There are $k\ge4B+4c_P$, $L>0$ and $D_f^0$ such that for every priced state of class $k$ with S-prior$(D)$, the torus data and $D_f\ge D_f^0$, every near box $Q$ with $B\le s\le D$, every regular record with $|v_f|\le J\le h_*$ and every valid exterior,
+\[\log Z(Q,\lambda)\ge p|Q|-L\bigl(J^2s^3+s^{2+20\sigma}\bigr).\]
+\end{theorem}
+
+\begin{leanproof}{FH.\allowbreak{}X.\allowbreak{}D\_\allowbreak{}14\_\allowbreak{}of\_\allowbreak{}citations,\allowbreak{}FH.\allowbreak{}X.\allowbreak{}box14,\allowbreak{}FH.\allowbreak{}sum\_\allowbreak{}fill,\allowbreak{}FH.\allowbreak{}X.\allowbreak{}contract14,\allowbreak{}FH.\allowbreak{}L8.\allowbreak{}core\_\allowbreak{}loc,\allowbreak{}FH.\allowbreak{}M8.\allowbreak{}d7c,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}op\_\allowbreak{}a19,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}op\_\allowbreak{}b19,\allowbreak{}FH.\allowbreak{}QF.\allowbreak{}fill14,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}d15}
+Write $\rho=20\sigma$, so $2\gamma'=1-\rho$.
+
+\emph{Constants.} They are chosen in the following order: $C_6$ from the localisation below; $C_8=1+C_6$ and the bound $\bar g=C_8+4$ for the normalised mean fluxes; $H_v>C_{\rm tet}\bar g$; $M_0$, the directions and $C_H$ from Lemma D.13; $C_{\rm B}$ from Lemma D.d; $H_b=\max\{C(\bar g+M_v),M_v\}$, where $C$ is the constant of Lemma D.15 and $M_v$ the bound for the velocities in Lemma D.13; $\eta$, small in terms of the constant $C'$ of Lemma D.c, $C_7$ and $H_b$; $j_{\max}$ and $N$ from Lemma D.15; $J\ge j_{\max}+2$ with $4NC_{\rm B}2^{-\rho J}\le\frac1{32}$; the class constant $k=2c_P(2^J+1)+4B+4c_P$; then $C_m$, $E_g$ and the thresholds.
+
+\emph{Small anchors.} Let $|v_f|\le C_8s^{-\gamma'}$ and let (P5) hold with $L\ge1$ up to $D$. For $s_1\le s\le D$,
+\begin{equation}\label{D:box14}
+\log Z(Q,\lambda)\ge p|Q|-\Bigl(\frac L8+K_1\Bigr)s^{2+\rho},
+\end{equation}
+with $K_1$ independent of $L$. To see this, put $a=s^{-\gamma'}$, so $a^2s^3=s^{2+\rho}$, and let $m$ be the multiple of $256q_P$ nearest to $s2^{-J}$. The sets $\Theta$ of Lemma D.13 and $[0,c_P)\setminus\Theta_b$ of Lemma D.e have measures at least $\frac45c_P$ and $\frac12c_P$ in an interval of length $c_P$, so they intersect. A phase in the intersection gives records and velocities $v_k$; their hull contains the ball of radius $H_v$; Lemma D.15 gives the field and Lemma D.e the filling. On a pure cube of $n^3$ cells, $n=2^{J-j}$, Lemma D.d applies with $\eps=1$. The terms $n^3T_m$ and $n^2T_m$ without a factor $L$ are at most $(C_{\rm B}+2)s^{2+\rho}$ together. The terms with $L$ satisfy
+\[C_{\rm B}L\,n^2\bigl(a^2m^3+m^{2+\rho}\bigr)\le4C_{\rm B}L\,2^{-\rho J}s^{2+\rho}.\]
+There are at most $N$ pure cubes, so the sum of the terms with $L$ is at most $\frac L{32}s^{2+\rho}$. On the exceptional cubes Lemma D.c is used with anchors at most $C_7H_ba$. Since $(\text{side})^3\le(\text{side})^{2+\rho}$ on the unit scale, the quadratic terms and the terms $s_q^{2+\rho}$ add up to at most
+\[8C'L\bigl((C_7H_b)^2+1\bigr)\,\eta\,s^{2+\rho}\le\tfrac L{32}s^{2+\rho}\]
+by the choice of $\eta$. The terms with $C''$ are at most $C'C''NLs^2\le\frac L{32}s^{2+\rho}$ for $s\ge s_1$. The remaining terms do not contain $L$. They are at most a constant times $s^2(1+\log s)^2$, hence at most $2s^{2+\rho}$ for $s\ge s_1$. So \eqref{D:box14} holds with $K_1=N(C_{\rm B}+2)+2$.
+
+\emph{Localisation.} For $s2^{-j}\ge B$, $Q$ can be divided into at most $8^j$ regular near boxes of side $w=s2^{-j}$ with anchors at most $J+C_6w^{-2}$, at a price $C_Ls^2 2^j$. This is the iterated splitting of Lemma D.7.
+
+\emph{Contraction.} There is $L_0$ such that (P5) with $L\ge L_0$ up to $D$ implies (P5) with $L/2$ up to $D$. Let $J\le s^{-\gamma'}$ and $s\ge s_1$. Then \eqref{D:box14} is enough. If $J>s^{-\gamma'}$, take $w=s2^{-j}$ maximal with $J\le w^{-\gamma'}$, so that $w^{-2\gamma'}\le2J^2$. Put $w_1=\max(s_1,B)$. If $w\ge w_1$, apply \eqref{D:box14} to each small box. The loss is
+\[\Bigl(\frac L8+K_1\Bigr)w^{2+\rho}\Bigl(\frac sw\Bigr)^3+\frac{C_Ls^3}w\le\Bigl(\frac L4+C\Bigr)J^2s^3,\]
+because $w^{\rho-1}=w^{-2\gamma'}\le2J^2$ and $w^{-1}\le w^{-2\gamma'}$. If $w<w_1$ or $s<s_1$, Lemma D.7 and $|p|\le M_p$ give a loss $C_Bs^3$ with respect to $p|Q|$, and either $J$ is bounded below or $s$ is bounded, so this is at most $C W(s,J)$.
+
+\emph{Start.} By Lemma D.7, (P5) holds up to $D$ with the constant $C_B\max(D,1)$. Halving finitely many times gives a constant at most $L_0$, uniformly in the state and in $D$.
+\end{leanproof}
+
+\subsection{The limit density}
+
+Let $d_j=d_j(D)$ be $2^{-j}D$ rounded down to a multiple of $256$, $Q^{(j)}$ the cube of side $d_j$ at the origin, and $a_D=D^{-\gamma}$. Along a run, $(q_j)$, $q$ are the \emph{limit densities} if for all large $j$ and all $z\in\R^3$ the supremum of $\log Z(Q^{(j)},\lambda;a_Dz)$ over open kernels with arbitrary data in a strip of width $\mathrm{str}$ satisfies
+\[\sup_\lambda\log Z(Q^{(j)},\lambda;a_Dz)=p|Q^{(j)}|+a_D^2|Q^{(j)}|(q_j(z)+o(1))\]
+as $n\to\infty$, and $q_j(z)\to q(z)$ for all $z$. We write $q^*(v)=\sup_z(z\cdot v-q(z))$. \lean{FH.\allowbreak{}dj,\allowbreak{}FH.\allowbreak{}Qj,\allowbreak{}FH.\allowbreak{}openSup,\allowbreak{}FH.\allowbreak{}Density,\allowbreak{}FH.\allowbreak{}QjLim,\allowbreak{}FH.\allowbreak{}qstar}
+
+\renewcommand{\thetheorem}{D.16}\begin{lemma}[properties of the density]\label{D.16}\lean{FH.\allowbreak{}D\_\allowbreak{}16\_\allowbreak{}ig,\allowbreak{}FH.\allowbreak{}KQ.\allowbreak{}j16\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}d16\_\allowbreak{}of}
+Along runs of the sequences used in the theorem, if $q_j,q$ are the limit densities, there are $c_{\rm per}>0$, $C_3$, $C_q$ independent of the run and $j_0$ such that for $j\ge j_0$ and all $z$,
+\[c_{\rm per}|z|^2\le q_j(z)\le\min(C_3,C_q)|z|^2,\qquad q_j(z)\le q_{j+1}(z),\]
+$q_j$ is convex, $q$ is convex with the same two bounds, and $q_j\to q$ uniformly on bounded sets.
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}KQ.\allowbreak{}j16\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}KQ.\allowbreak{}low\_\allowbreak{}j,\allowbreak{}FH.\allowbreak{}KQ.\allowbreak{}up\_\allowbreak{}j,\allowbreak{}FH.\allowbreak{}KQ.\allowbreak{}mono\_\allowbreak{}j,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}d16\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}qj\_\allowbreak{}cvx}
+Lower bound: the open supremum is at least the open kernel obtained by cutting a torus, up to $O(d^2\log d)$, and Lemma D.10(2) in the form of the periodic lower pressure gives $c_{\rm per}|az|^2$ per volume; the surface error is $o(a^2d^3)$. The torus estimate is used at a fixed amplitude slightly below the limit, and convexity along the ray through $z$ gives the limit. Upper bound: divide $Q^{(j)}$ into cubes of a side $s$ between $256D^\vartheta$ and $1024D^\vartheta$ and thin slabs, where $2\gamma/(1-\sigma)<\vartheta<\gamma/(\gamma+\delta)$, and apply the upper bound of the assertion P to the cubes. With this choice of $\vartheta$ the surface terms and the errors of P are $o(a^2)$ per volume, and the slabs have too small a volume to matter. Monotonicity: cut the cube of side $d_j$ into eight cubes of side $d_{j+1}$ and a thin remainder; the logarithm of the open supremum is subadditive up to a surface term. Convexity in $z$ holds before the limit, since $\log Z$ is convex in the field and suprema of convex functions are convex. Local uniformity follows from convexity and pointwise convergence.
+\end{leanproof}
+
+\subsection{Exposed slopes}
+
+\nolean{At a point where $q$ is differentiable with gradient $v$, near-maximisers of the open problem at field $a_Dz$ have current close to $a_Dv$ on most of the cube. The next lemma turns this into a lower bound at zero field for a core with prescribed good wall data. Three features matter: the lower bound is for an integral over a finite family of wall data, the good phases have measure bounded below, and the tilt is removed only after the integration.}
+
+For $k\ge5$ and a cube $Q_v$ of side $d$, the \emph{core} $Q_v^\circ$ is the box between the planes with numbers $2$ and $2^k-2$ of the division into $2^k$ parts, so its sides are about $(1-4\cdot2^{-k})d$. Its faces are unions of faces of cubes of the division, and the dyadic tiles of these cubes are used as tiles on it. \lean{FH.\allowbreak{}coreBox,\allowbreak{}FH.\allowbreak{}coreTiles}
+
+\renewcommand{\thetheorem}{D.f}\begin{definition}[good core data]\label{D.f}\lean{FH.\allowbreak{}GoodCore,\allowbreak{}FH.\allowbreak{}X.\allowbreak{}CoreRec}
+A record on $Q_v^\circ$ is \emph{good} for $(a,\omega,v)$ if it is well formed and has only half-actions, its net count and net parity vanish and, with $T=a^2d^3$: the elementary tiles carry at most $d^{2+3\sigma}$ incidences; the times are distinct and at distance at least $q_d$ from the elementary time planes of $Q_v$; $\sum_g\log_+(q_d/g)\le d^\sigma T/d$; bad tiles have width less than $d^\zeta$ and total volume at most $d^{-10\sigma}T$; $\sum_{r_P\le3d^\zeta}r_P(K_P-C_0d^{2\sigma}r_P^2)_+\le d^{-10\sigma}T$; and
+\[\sum_Pr_P^3\,h\Bigl(\frac{F_P}{r_P^2}-a\,v\cdot\nu_P\Bigr)\le\omega T .\]
+\end{definition}
+
+\renewcommand{\thetheorem}{D.17p}\begin{lemma}[D.17$'$, exposed core]\label{D.17p}\lean{FH.\allowbreak{}X.\allowbreak{}D\_\allowbreak{}17\textquotesingle{}c,\allowbreak{}FH.\allowbreak{}R8.\allowbreak{}d17\_\allowbreak{}proved}
+Consider runs of the sequences used in the theorem, with $\zeta=1-\theta_1/2$ and limit densities $q_j,q$. Let $q$ be differentiable at $z$ with gradient $v$, $k\ge5$, $\omega>0$. There are $c_1>0$ and $j_1$ such that for $j\ge j_1$, for all large $n$ and all $o\in\Z^2$, there is a measurable $\Theta\subset[0,1)$ of measure at least $c_1$ such that for each $\theta\in\Theta$ there are:
+\begin{enumerate}[label=(\alph*)]
+\item an exact cube $Q_v$ of side $d=d_j(D_n)$ with corner congruent to $o$ modulo $c_P$ and initial time in $\theta+\Z$;
+\item finitely many distinct lists of discrete data on $Q_v^\circ$ (end words and $n_i$ crossing moves), and measurable sets $G_i$ of increasing times, such that all resulting records $\lambda_i(t)$, $t\in G_i$, are good for $(a_D,\omega,v)$;
+\end{enumerate}
+and
+\[\log\sum_i\int_{G_i}\Bigl(\frac\tau2\Bigr)^{n_i}Z(Q_v^\circ,\lambda_i(t))\,dt\ge p|Q_v^\circ|-a_D^2|Q_v^\circ|\,(q^*(v)+\omega)\]
+for open kernels at zero field.
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}R8.\allowbreak{}d17\_\allowbreak{}proved,\allowbreak{}FH.\allowbreak{}J40.\allowbreak{}d17,\allowbreak{}FH.\allowbreak{}J38.\allowbreak{}d17\_\allowbreak{}of\_\allowbreak{}frozen,\allowbreak{}FH.\allowbreak{}J29.\allowbreak{}d17\_\allowbreak{}of\_\allowbreak{}six,\allowbreak{}FH.\allowbreak{}J23.\allowbreak{}d17\_\allowbreak{}of\_\allowbreak{}coarse,\allowbreak{}FH.\allowbreak{}J21.\allowbreak{}d17\_\allowbreak{}of\_\allowbreak{}six\_\allowbreak{}trace,\allowbreak{}FH.\allowbreak{}J19.\allowbreak{}d17\_\allowbreak{}of\_\allowbreak{}surface,\allowbreak{}FH.\allowbreak{}J12.\allowbreak{}d17\_\allowbreak{}of\_\allowbreak{}law,\allowbreak{}FH.\allowbreak{}J10.\allowbreak{}d17\_\allowbreak{}of\_\allowbreak{}average,\allowbreak{}FH.\allowbreak{}J9.\allowbreak{}d17\_\allowbreak{}of\_\allowbreak{}place,\allowbreak{}FH.\allowbreak{}J8.\allowbreak{}d17\_\allowbreak{}of\_\allowbreak{}tilt,\allowbreak{}FH.\allowbreak{}J12.\allowbreak{}average}
+\emph{The law.} Take the parent cube $Q^{(j)}$ of side $d$ with data at field $a_Dz$ whose logarithm is within $1$ of the supremum, and the probability law given by its open kernel. The virtual cube $Q_v$ has the same side. It is displaced against the parent cube by a random rigid shift of order at most $2^{-k}d$, chosen so that the core stays inside the parent cube at a distance of order $2^{-k}d$ from its surface. The two spatial shifts run over the residue class of $o$ modulo $c_P$. The time shift is an integer plus a phase that is uniform on a unit interval. The three shifts are independent. Below, the mean of a quantity is its mean over the shifts and the law. It suffices to show that the probability of all failures together is at most $\frac12$.
+
+\emph{Currents.} Consider the parent cube with a field that is $a_Dz$ outside and $a_D(z+\xi)$ inside a rectangle whose sides are fixed fractions of $d$. The upper bound for the open suprema on all such rectangles follows from the limits $q_j$ by a division into cubes, with a coarser bound from the assertion P on the thin remainder. This gives an exponential moment for the volume current of the rectangle. Differentiability of $q$ at $z$ then shows that the mean of the distance between the volume current and $a_Dv$ times the volume of the rectangle is at most $\eps a_Dd^3$, for every $\eps>0$, all large $j$ and then all large $n$. \lean{FH.\allowbreak{}J8.\allowbreak{}rect16,\allowbreak{}FH.\allowbreak{}J11.\allowbreak{}chernoff,\allowbreak{}FH.\allowbreak{}J11.\allowbreak{}concentration}
+
+\emph{Tests 2 and 3.} The mean number of all moves is $O(d^3)$ by an exponential moment. A given move crosses a face of the core for a share $C_k/d$ of the shifts, so the mean number of crossings is $O(d^2)$. A given time lies in the forbidden neighbourhood of a time plane for a small set of phases. \lean{FH.\allowbreak{}J14.\allowbreak{}rate\_\allowbreak{}low,\allowbreak{}FH.\allowbreak{}J15.\allowbreak{}estimates,\allowbreak{}FH.\allowbreak{}J15.\allowbreak{}inc\_\allowbreak{}cost,\allowbreak{}FH.\allowbreak{}J16.\allowbreak{}fail\_\allowbreak{}cost,\allowbreak{}FH.\allowbreak{}J16.\allowbreak{}spot}
+
+\emph{Tests 4 and 7.} Both use an upper bound for the kernel at zero field with marked additional moves, and then Cauchy's inequality with the upper bound at field $2a_Dz$. For the gap sum the endpoints of the charged gaps are marked; the smallness of $q_d$ outweighs the cost of the marks. For test 7 the moves in crowded cells are marked, as in Lemma D.9. In both cases a crossing of the core has a share $C_k/d$ of the shifts. \lean{FH.\allowbreak{}J18.\allowbreak{}eventually\_\allowbreak{}price,\allowbreak{}FH.\allowbreak{}J18.\allowbreak{}Scope.\allowbreak{}gap,\allowbreak{}FH.\allowbreak{}J19.\allowbreak{}rest,\allowbreak{}FH.\allowbreak{}J20.\allowbreak{}hot\_\allowbreak{}cell,\allowbreak{}FH.\allowbreak{}J20.\allowbreak{}avg,\allowbreak{}FH.\allowbreak{}J21.\allowbreak{}test\_\allowbreak{}cost}
+
+\emph{The trace.} For tiles with $r\le2^{-L}d$ the open trace estimate has the factor $r/d$ and sums to $C2^{-L}T$. For the finitely many coarser levels, the flux of a tile is compared with the average flux of parallel tiles in a thin slab. By the conservation law the difference of two parallel tiles is at most the difference of the fluxes through the opposite sides of the slab between them, in the two transverse directions. These sides are narrow strips, and the open trace estimate applies to them. The average is a volume current. \lean{FH.\allowbreak{}J23.\allowbreak{}fine\_\allowbreak{}cost,\allowbreak{}FH.\allowbreak{}J24.\allowbreak{}upper,\allowbreak{}FH.\allowbreak{}J26.\allowbreak{}transverse,\allowbreak{}FH.\allowbreak{}J29.\allowbreak{}coarse}
+
+\emph{Bad spatial tiles.} Divide the time interval of a tile of width $r$ into equal slices. An initial or a final segment consists of full slices and one partial slice. For each full slice take the excess of the modulus of its flux over a small multiple of its area. If the sum of these excesses is at most a small multiple of $r^2$, the full slices do not make the tile bad. The mean of this sum is bounded by the open trace estimate, applied to nearly square pieces of the slices. The flux in the partial slice is at most twice the number of moves in it. The number of slices is a large multiple of $d^{2\sigma}$, so this is small compared with $r^2$ unless crowded cells contribute. \lean{FH.\allowbreak{}J30.\allowbreak{}strip,\allowbreak{}FH.\allowbreak{}J30.\allowbreak{}pay,\allowbreak{}FH.\allowbreak{}J31.\allowbreak{}segments,\allowbreak{}FH.\allowbreak{}J32.\allowbreak{}partial\_\allowbreak{}ok,\allowbreak{}FH.\allowbreak{}J32.\allowbreak{}protects,\allowbreak{}FH.\allowbreak{}J33.\allowbreak{}cold}
+
+\emph{Bad temporal tiles.} If a temporal tile is bad, its count is wrong or its word is frozen. The first case is paid by the open trace estimate. In the second case the tile contains a frozen dyadic square of comparable width, and different shifts give different squares or times. The number of frozen squares has a bounded mean by the discount of Lemma D.9 on the open cube. So the word is frozen with probability at most $Cd^{3\sigma}(a_D^2+r^{\sigma-1})$. \lean{FH.\allowbreak{}J34.\allowbreak{}price,\allowbreak{}FH.\allowbreak{}J39.\allowbreak{}avg,\allowbreak{}FH.\allowbreak{}DT.\allowbreak{}Free.\allowbreak{}count\_\allowbreak{}bound,\allowbreak{}FH.\allowbreak{}J40.\allowbreak{}big,\allowbreak{}FH.\allowbreak{}J40.\allowbreak{}ice}
+
+\emph{Test 6.} Charge $r^2\min(r,d^\zeta)$ for each bad tile of width $r$. The bad spatial tiles that are due to crowded cells are paid by the quantity estimated for test 7. The mean charge of the others is small compared with $d^{-10\sigma}T$, because $50\sigma<1-\zeta$ and $50\sigma<1-2\gamma$. So the total charge exceeds $d^{-10\sigma}T$ with small probability only. If the total is at most $d^{-10\sigma}T$, no bad tile has width at least $d^\zeta$, because $d^{-10\sigma}T<d^{3\zeta}$. This last inequality uses $\zeta=1-\theta_1/2$ and $\theta_1<\gamma$. Then the total charge is the volume of the bad tiles. \lean{FH.\allowbreak{}J35.\allowbreak{}total,\allowbreak{}FH.\allowbreak{}J36.\allowbreak{}failure,\allowbreak{}FH.\allowbreak{}J36.\allowbreak{}good,\allowbreak{}FH.\allowbreak{}J36.\allowbreak{}law,\allowbreak{}FH.\allowbreak{}J37.\allowbreak{}price,\allowbreak{}FH.\allowbreak{}J37.\allowbreak{}separated}
+
+\emph{Selection.} For each phase take the best spatial shift and the best integer time shift. The mean over the phases of its probability of success is at least $\frac12$. So the phases for which it is at least $\frac14$ contain a measurable set of measure at least $\frac14$. For such a position the parent cube is divided into the core and the $26$ rectangles around it. The rectangles are bounded above at field $a_Dz$ with the limit density $q(z)$ per volume. The parent law carries $q_j(z)$ per volume, and $q_j(z)\to q(z)$. So the core must carry
+\[p|Q_v^\circ|+a_D^2|Q_v^\circ|(q(z)-o(1))\]
+at field $a_Dz$, with good data. The number of crossings is bounded for good data, so the family of discrete data is finite. \lean{FH.\allowbreak{}J10.\allowbreak{}extract,\allowbreak{}FH.\allowbreak{}J9.\allowbreak{}quote,\allowbreak{}FH.\allowbreak{}J9.\allowbreak{}Hit.\allowbreak{}lower\_\allowbreak{}bound,\allowbreak{}FH.\allowbreak{}J9.\allowbreak{}d17\_\allowbreak{}of\_\allowbreak{}place,\allowbreak{}FH.\allowbreak{}J10.\allowbreak{}records}
+
+\emph{Removal of the field.} Let $G(x)$ be the logarithm of the integral over the good data at field $a_Dx$. $G$ is convex by H\"older's inequality. It is known from below at $z$ and from above at $(1+\eta)z$ by $q$. Convexity along the ray from $0$ through $z$ bounds $G(0)$ from below by
+\[p|Q_v^\circ|+a_D^2|Q_v^\circ|\Bigl(q(z)-\frac{q((1+\eta)z)-q(z)}\eta-o(1)\Bigr).\]
+As $\eta\to0$ the bracket tends to $q(z)-z\cdot v=-q^*(v)$. No condition on the total current of the core is needed. \lean{FH.\allowbreak{}J8.\allowbreak{}ray,\allowbreak{}FH.\allowbreak{}J8.\allowbreak{}hold,\allowbreak{}FH.\allowbreak{}J8.\allowbreak{}d17\_\allowbreak{}of\_\allowbreak{}tilt}
+\end{leanproof}
+
+\renewcommand{\thetheorem}{D.g}\begin{lemma}[the region around the core]\label{D.g}\lean{FH.\allowbreak{}X.\allowbreak{}Core\_\allowbreak{}shell17,\allowbreak{}FH.\allowbreak{}C8.\allowbreak{}shell17,\allowbreak{}FH.\allowbreak{}X.\allowbreak{}FillOk,\allowbreak{}FH.\allowbreak{}FillGlue}
+Assume the setting of Lemma D.17$'$. For $M_v>0$ there is $C_5\ge0$, for $k\ge5$ there is $C_\xi\ge0$, such that for $\omega,\eps'\in(0,1]$, every run, $|v|\le M_v$, $c_1>0$ and $j$ there are $C_m,C_{\rm s},E_g$ with the following property for all large $n$. Put $a=a_D$, $d=d_j$, $T=a^2d^3$. Let $Q$ be a near box of nominal side $d$ with a valid exterior and a regular record with $|u_f-a\,v\cdot\nu_f|\le\eps'a$. Then $d^3\le2|Q|$, and there are $o\in\Z^2$ and a set of phases of measure less than $c_1$ such that for every other phase $\theta\in[0,1)$, every exact cube $Q_v$ of side $d$ in the class $(o,\theta)$ and every good core record $\mathfrak c$ the region $Q\setminus Q_v^\circ$ can be filled by at most $12\cdot4^k$ near boxes of side $2^{-k}d$, each regular, inherited or with raw faces coming from a root of side $d$. All their anchors are at most
+\[\bigl(C_5+C_\xi(\sqrt\omega+\eps')\bigr)a ,\]
+and the sum of $\Sigma$ over the raw boxes is at most $C_5(\omega+2^{-k})T$. The gluing loss of this filling is at most $E_gd^2(1+\log d)^2$. If the kernels of the region are at least $e^x$ for all good core data in a finite measurable family, and the integral over the family of the core kernels, as in Lemma D.17$'$, is at least $e^y$, then $\log Z(Q,\lambda)\ge x+y-E_gd^2(1+\log d)^2$.
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}C8.\allowbreak{}shell17,\allowbreak{}FH.\allowbreak{}C8.\allowbreak{}reduce,\allowbreak{}FH.\allowbreak{}C8.\allowbreak{}goals,\allowbreak{}FH.\allowbreak{}C8.\allowbreak{}Wall.\allowbreak{}built,\allowbreak{}FH.\allowbreak{}C8.\allowbreak{}skin\_\allowbreak{}int,\allowbreak{}FH.\allowbreak{}C8.\allowbreak{}skin\_\allowbreak{}par,\allowbreak{}FH.\allowbreak{}C8.\allowbreak{}trace\_\allowbreak{}small,\allowbreak{}FH.\allowbreak{}C8.\allowbreak{}contact,\allowbreak{}FH.\allowbreak{}C8.\allowbreak{}expenses\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}C8.\allowbreak{}reserve\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}C8.\allowbreak{}assemble,\allowbreak{}FH.\allowbreak{}C8.\allowbreak{}excluded\_\allowbreak{}m,\allowbreak{}FH.\allowbreak{}C8.\allowbreak{}choose\_\allowbreak{}all,\allowbreak{}FH.\allowbreak{}C8.\allowbreak{}code\_\allowbreak{}sum,\allowbreak{}FH.\allowbreak{}C8.\allowbreak{}shifted\_\allowbreak{}glue,\allowbreak{}FH.\allowbreak{}C8.\allowbreak{}link,\allowbreak{}FH.\allowbreak{}Fin.\allowbreak{}balance}
+Translating the core kernel by multiples of the periods, one may assume that $Q_v$ lies within $O(c_P)$ of $Q$. The mesh is that of $Q_v$ with its outer planes moved to the faces of $Q$. The region between $Q$ and the core consists of two layers of cells. The data on $\partial Q$ and on the core are given. The data on the faces between two cells of the region have targets $a\,v\cdot\nu_f$ times the area; on time faces the density $\nu$ times the number of sites is added. They are made integral and balanced, with correct parities, by Lemma D.6 on the graph of these cells.
+
+A cell that touches the core along a face has exactly one such face. This face is raw, with root $Q_v$. All other cells have inherited data. The last condition of Definition D.f gives $|F_P-a\,v\cdot\nu_Pr_P^2|\le C_k\sqrt\omega\,ar_P^2$ for the tiles of width $r_P=2^{-k}d$, and so the anchor bound. The same condition bounds $\Sigma$. Each tile of the core faces one cell only, so the terms with $F_P-a\,v\cdot\nu_Pr_P^2$ sum to at most $2\omega T$. The terms with $a\,v\cdot\nu_P$ are at most $CM_v^2a^2(2^{-k}d)^3$ for each cell, and there are at most $12\cdot4^k$ cells. This gives $\Sigma\le C(\omega+2^{-k})T$. The excluded phases are those for which a dyadic time plane of a new cell is too close to a time of $\lambda$.
+
+For the last sentence, the common times of the core and the region are integrated. The filling is chosen for each core record separately, and no measurability in the record is needed. A crossing move of the core can have several outer halves with the same inner half; the filling is made for the choice that gives the smallest product. The end words of the core are summed, which costs a factor $e^{O(d^2)}$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{D.h}\begin{lemma}[cost of a filling]\label{D.h}\lean{FH.\allowbreak{}X.\allowbreak{}fill\_\allowbreak{}cost\_\allowbreak{}raw}
+Assume the conclusion of Theorem D.14, Proposition D.8 and Lemma D.c. There are $\hat C\ge0$ and $A_0>0$ such that for all $C_m,E_g\ge0$, $C_{\rm s}\in\R$, $\kappa,\eta>0$, $N_c$ and $e$ there is $d_0\ge1$ with the following property. Let a region of volume $V$ be filled, with gluing loss at most $E_gd^2(1+\log d)^2$, by $N\le N_c$ near boxes of side $2^{-e}d$ which are regular, inherited with $(C_m,A)$, or raw, with anchors at most $A\le A_0$ and with roots of side $d$ that pass the root tests with $\zeta_0=\zeta$, $E=d^{-9\sigma}T$, bad volume at most $d^{-9\sigma}T$, and sum of $\Sigma$ at most $R$. If $d_0\le d\le D$ and $T\ge\kappa^2d^{2+50\sigma}$, the kernel $Z$ of the region satisfies
+\[\log Z\ge pV-\hat C\bigl(NA^2(2^{-e}d)^3+R\bigr)-\eta T .\]
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}X.\allowbreak{}fill\_\allowbreak{}cost\_\allowbreak{}raw,\allowbreak{}FH.\allowbreak{}X\_\allowbreak{}small,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}op\_\allowbreak{}a1}
+Apply (P5), Lemma D.c and Proposition D.8 to the three kinds of boxes. The terms not listed are $d^{2+20\sigma}$, $d^{2+6\sigma}$, $d^2(1+\log d)^2$, $d^{6\sigma-9\sigma}T$, $d^{\sigma-1}T$ and $d^{\zeta+\sigma-1}T$, each with a constant that may depend on $e,N_c,C_m,C_{\rm s}$. All of them are at most a small multiple of $T$ for $d\ge d_0$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{D.17pp}\begin{lemma}[D.17$''$, exposed cells]\label{D.17pp}\lean{FH.\allowbreak{}DR.\allowbreak{}D\_\allowbreak{}17\textquotesingle{}\textquotesingle{}g,\allowbreak{}FH.\allowbreak{}X.\allowbreak{}D\_\allowbreak{}17\textquotesingle{}\textquotesingle{}\_\allowbreak{}direct}
+Assume \eqref{D:pal} and the conclusions of Theorem D.14 and Lemmas D.16, D.17$'$ and D.g for a class of runs. For $M_v,\eps_1>0$ there is $\eps'>0$ such that for every run in the class with limit densities $q_j,q$ and finitely many points $z_i$ at which $q$ is differentiable with gradients $v_i$, $|v_i|\le M_v$, there is $j_1$ such that for $j\ge j_1$ and all large $n$: for each $i$, each near box $Q$ of nominal side $d_j(D_n)$, each valid exterior and each regular record with $|u_f-a_D\,v_i\cdot\nu_f|\le\eps'a_D$ for all $f$,
+\[\log Z(Q,\lambda)\ge p|Q|-a_D^2|Q|\,(q^*(v_i)+\eps_1).\]
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}X.\allowbreak{}D\_\allowbreak{}17\textquotesingle{}\textquotesingle{}\_\allowbreak{}direct}
+Take $\hat C$ from Lemma D.h and $C_5$ from Lemma D.g. Choose $k$ with
+\[\hat C\bigl(12(C_5+1)^2+C_5\bigr)2^{-k}\le\eps_1/16,\]
+then $C_\xi$, then $\omega$ and $\eps'$ so small that $C_\xi(\sqrt\omega+\eps')\le1$, $\omega\le\eps_1/8$ and $\omega\le\eps_1/(16(\hat CC_5+1))$. Take $\eta=\eps_1/32$ in Lemma D.h. Lemma D.17$'$ gives a set of phases of measure at least $c_1$; Lemma D.g excludes less than $c_1$; so a common phase exists. The core contributes $p|Q_v^\circ|-a^2|Q_v^\circ|(q^*(v)+\omega)$. By Lemma D.h with $N\le12\cdot4^k$ and cells of side $2^{-k}d$ the region contributes $p|Q\setminus Q_v^\circ|$ minus at most
+\[\hat C\bigl(12(C_5+1)^22^{-k}+C_5(\omega+2^{-k})\bigr)T+\eta T .\]
+Since $T\le2a^2|Q|$ and $q^*\ge0$, the total loss is at most $a^2|Q|(q^*(v)+\eps_1)$.
+\end{leanproof}
+
+\subsection{The unpinned lower bound}
+
+Limit problems are those of Part E. For an additive function $\ell$ on dyadic boundary tiles of the unit cube, $\ell(1)$ is its total and
+\[\mathcal C(\ell)=\inf\Bigl\{\int q^*(J)\,dx:\ J\in L^2,\ \operatorname{div}J=0,\ J\cdot n=\ell\Bigr\},\]
+with value $\infty$ if there is no such $J$. The function $q$ satisfies (E1) if it is convex with $c|z|^2\le q(z)\le C|z|^2$, $c>0$. The function $\ell$ satisfies (E14) if it is additive and $\sum_{j<J}2^{\alpha j}\sum_{P\in\text{level }j}2^j\ell(P)^2\le A$ for some $0<\alpha<1$, $A$, and all $J$. \lean{FH.\allowbreak{}Cmin,\allowbreak{}FH.\allowbreak{}tot,\allowbreak{}FH.\allowbreak{}E1,\allowbreak{}FH.\allowbreak{}E14}
+
+\renewcommand{\thetheorem}{D.i}\begin{lemma}[discrete fields with exposed slopes]\label{D.i}\lean{FH.\allowbreak{}Field17,\allowbreak{}FH.\allowbreak{}CubeField,\allowbreak{}FH.\allowbreak{}ExpCubes,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}field17}
+Let $q$ satisfy (E1), $\ell$ satisfy (E14), $\ell(1)=0$, $C_1>\mathcal C(\ell)$ and $\Lambda\ge0$. There are $M_v,\eps_1>0$ such that for every $\eps'>0$ there are finitely many points $z_i$ at which $q$ is differentiable, with gradients $v_i$, $|v_i|\le M_v$, with the following property. For every $j_1$ there are $j\ge j_1$, numbers $g_{\kappa,f}$ for the cubes $\kappa$ of level $j$ and their faces $f$, numbers $b_\kappa$, and a set $\mathcal K$ of cubes with an index $i(\kappa)$ for $\kappa\in\mathcal K$, such that
+\begin{enumerate}[label=(\alph*)]
+\item $g$ is antisymmetric on common faces, $\sum_fg_{\kappa,f}=0$, $g=4^j\ell(P)$ on boundary tiles $P$ of level $j$, $|g_{\kappa,f}|\le b_\kappa$, and $4^{j+1}|\ell(P)|\le b_\kappa$ for boundary tiles $P$ of level $j+1$ on $\kappa$;
+\item cubes in $\mathcal K$ are not in the two outer layers and $|g_{\kappa,f}-v_{i(\kappa)}\cdot\nu_f|\le\eps'/4$ for all $f$;
+\item
+\[\sum_{\kappa\in\mathcal K}8^{-j}\bigl(q^*(v_{i(\kappa)})+\eps_1\bigr)+\Lambda\sum_{\kappa\notin\mathcal K}8^{-j}b_\kappa^2\le C_1 .\]
+\end{enumerate}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}field17,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}prepare,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}dense,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}contact,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}near\_\allowbreak{}slope,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}rooms,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}build\_\allowbreak{}stage,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}assemble,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}slope\_\allowbreak{}list,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}sm\_\allowbreak{}zero,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}interp,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}offered,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}absent,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}debt\_\allowbreak{}lim,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}select,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}resolve}
+\emph{Start.} Take $J$ with normal trace $\ell$ and $\int q^*(J)<C_1$. Approximate $J$ in $L^2$ by a bounded continuous field. Its bound fixes $M_v$, before $\eps'$ is given. Approximate $J$ again by a continuous field $G$, now with an accuracy that depends on $\eps'$. Take a dyadic division on whose cubes $G$ is nearly constant, and let $u_\kappa$ be a value of $G$ on the cube $\kappa$.
+
+\emph{Correction on the cubes.} If $|u_\kappa|$ is too large compared with the first bound, nothing is changed on $\kappa$. Otherwise take a subgradient $b$ of $q^*$ at $u_\kappa$. Then $u_\kappa$ is a convex combination of limits of gradients of $q$ at points of differentiability that tend to $b$. On these limits $q^*$ agrees with one affine function. As in Lemma D.15 there is a field $Z_\kappa$ with zero normal trace on $\kappa$ such that $u_\kappa+Z_\kappa$ is one of these limits, except on dyadic cubes of small total volume. The cubes at the surface of the unit cube are also exceptional. Put $U=J+\sum_\kappa Z_\kappa$. It has normal trace $\ell$. The affine part of the cost of $Z_\kappa$ integrates to zero. Each limit is replaced by a gradient $v_i$ of $q$ close to it. This gives a finite list of slopes, which is fixed before the final mesh.
+
+\emph{Transfer to a mesh.} An explicit series of dyadic boundary layers has normal trace $\ell$, and by (E14) it converges in $L^2$. The difference of $U$ and this series has zero normal trace. Extended by zero, mollified and slightly contracted, it is approximated in $L^2$ by a smooth divergence-free field that vanishes outside the open cube. The numbers $g$ are the sums of the fluxes of the boundary layers and the face means of the smooth field. They are balanced and have the exact boundary values at every level. The field with these fluxes, affine on each cube, tends to $U$ in $L^2$ as the level tends to infinity.
+
+\emph{Selection.} On a cube $\kappa$ of the final mesh there are two cases. If a slope $v_i$ is assigned to $\kappa$ and the affine field is close to $v_i$ in mean square, then (b) holds and $\kappa$ is put in $\mathcal K$. Otherwise $b_\kappa^2$ is bounded by a multiple, depending on $\Lambda$, $M_v$ and $\eps'$, of the mean square distance to $v_i$, or by the energy on an exceptional cube. These quantities were made small above. On the cubes where nothing was changed the energy is bounded by a multiple of the two approximation errors. The bounds $4^{j+1}|\ell(P)|\le b_\kappa$ add an amount that tends to $0$ by (E14).
+\end{leanproof}
+
+For a run, boxes $Q_n$ of side $D_n$ and records $\lambda_n$, the \emph{normalised fluxes converge to} $\ell$ with amplitude $a_n$ if $F_P(\lambda_n)/(a_nD_n^2)\to\ell(P)$ for every dyadic tile $P$. For $A_5,C_{\rm s}\in\R$ let $\mathcal A(A_5,C_{\rm s})$ be the class of well-formed records which pass the tests at $H=\infty$ with allowances of tests 2, 4, 6 and 7 multiplied by $2$, with $2h_0$, $2C_0$ in place of $h_0,C_0$ and $A_5$ in place of $1$ in test 5, and whose added actions are pin letters within depth $4$ of their face, with orthogonal foot, at distance at least $s^{-C_{\rm s}}$ from each other, from the clock and from the elementary time planes, with at most $\frac{h_0}4r_P^2+1$ of them on each tile $P$. \lean{FH.\allowbreak{}FluxConv,\allowbreak{}FH.\allowbreak{}ClassA,\allowbreak{}FH.\allowbreak{}tolD17,\allowbreak{}FH.\allowbreak{}AddedOk}
+
+\renewcommand{\thetheorem}{D.17}\begin{theorem}[unpinned lower bound]\label{D.17}\lean{FH.\allowbreak{}DR.\allowbreak{}D\_\allowbreak{}17g,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}D\_\allowbreak{}17\_\allowbreak{}direct}
+Assume \eqref{D:pal} and the conclusions of Theorem D.14 and Lemmas D.16 and D.17$''$ for a class of runs. Let a run in this class have limit densities $q_j,q$. Let $Q_n$ be boxes on the lattice of nominal side $D_n$ whose side lengths deviate by at most $k_0$, let the exteriors be valid, let $\lambda_n\in\mathcal A(A_5,C_{\rm s})$ with fixed $A_5,C_{\rm s}$ and with caps near their faces, and let the normalised fluxes converge to $\ell$ with amplitude $a_D=D^{-\gamma}$, where $\ell(1)=0$. Then for every $C>\mathcal C(\ell)$ and all large $n$,
+\[\log Z(Q_n,\lambda_n)\ge p|Q_n|-C\,D_n^{3-2\gamma}.\]
+\end{theorem}
+
+\begin{leanproof}{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}D\_\allowbreak{}17\_\allowbreak{}direct,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}D\_\allowbreak{}17\_\allowbreak{}raw,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}cell17,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}gridV,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}sum\_\allowbreak{}Fc,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}field17,\allowbreak{}FH.\allowbreak{}E14\_\allowbreak{}limitA,\allowbreak{}FH.\allowbreak{}terminals\_\allowbreak{}small,\allowbreak{}FH.\allowbreak{}DR.\allowbreak{}D17\_\allowbreak{}exposed\_\allowbreak{}v}
+\emph{Preparation.} $q$ satisfies (E1) by Lemma D.16. Test 5 passes to the limit: $\sum_P(D/r_P)^\sigma r_P^3h(F_P/r_P^2)\le A_5T$ gives (E14) for $\ell$ with $\alpha=\sigma$. Here $T=D^{3-2\gamma}$.
+
+\emph{Order of constants.} Let $L\ge1$ be the constant of Theorem D.14 and $K'$, $C_*=|C_1|+|C_\rho|$ those of Proposition D.8 with $r_s=2B$. Choose $C_2$ with $\mathcal C(\ell)<C_2<C$, put $\delta=C-C_2$ and $\Lambda=4L(1+C_*)$. Lemma D.i gives $M_v,\eps_1$; Lemma D.17$''$ gives $\eps'$; Lemma D.i gives the slopes; Lemma D.17$''$ gives $j_1$. Take a level $e\ge\max(j_1,3)$ from Lemma D.i, so large that $LC_*A_52^{-\sigma e}\le\delta/4$. Choose $\eta\le\eps'/4$ with $\eta C_2+\Lambda\eta^2\le\delta/4$. Only then let $n\to\infty$.
+
+\emph{The grid.} Divide $Q_n$ into its $8^e$ dyadic subboxes in $e$ halvings. At each halving choose integer data on the new faces with targets $a_Dg$ times the area, by Lemma D.6. The deviation of the actual fluxes of $\lambda_n$ from $a_D\ell D^2$ is $o(a_DD^2)$ on the finitely many tiles of level at most $e$; the errors grow at most by a factor of order $100$ in each halving. So for large $n$ all anchors are within $\eta a_D$ of $a_Dg_{\kappa,f}$. New slots avoid the prescribed times. The gluing costs $O_e(D^2(1+\log D)^2)$.
+
+\emph{The cells.} A cell $\kappa\in\mathcal K$ is not at the boundary. It is regular, its anchors are within $\eps'a_D$ of $a_Dv_{i(\kappa)}\cdot\nu_f$, and Lemma D.17$''$ gives a loss of at most $a_D^2|\kappa|(q^*(v_{i(\kappa)})+\eps_1)$. Every other cell costs at most
+\[2L(1+C_*)\,a_D^2(b_\kappa+\eta)^2(2^{-e}D)^3+L\,C_*\Sigma_\kappa+(\text{lower order}),\]
+by (P5) if it has no face on $\partial Q_n$, and otherwise by Proposition D.8 with root $(Q_n,\lambda_n)$, $\zeta_0=\zeta$, $E=2D^{-10\sigma}T$. The hypotheses hold because bad tiles have width less than $D^\zeta\le\frac132^{-e}D$ by test 6.
+
+\emph{Sum.} The quadratic terms add up to at most $(C_2+\frac\delta4)T$ by (c) and the choice of $\eta$. The visited fluxes are bounded by test 5: good tiles have $|F_P|\le r_P^2$, so
+\[\sum_\kappa\Sigma_\kappa\le\sum_{r_P\le2^{-e}D}r_P^3h(F_P/r_P^2)\le A_52^{-\sigma e}T .\]
+The lower order terms are $D^{2+20\sigma}$, $D^{2+6\sigma}$, $D^{6\sigma-10\sigma}T$, $D^{\zeta+\sigma-1}T$ and $D^2(1+\log D)^2$. All are $o(T)$, because $50\sigma<1-2\gamma$ and $50\sigma<1-\zeta$. The total is at most $CT$.
+\end{leanproof}
+
+\subsection{Pinned lower bounds}
+
+\renewcommand{\thetheorem}{D.18}\begin{lemma}[pins as prescribed actions]\label{D.18}\lean{FH.\allowbreak{}D\_\allowbreak{}18v,\allowbreak{}FH.\allowbreak{}PinSlots,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Sh.\allowbreak{}D\_\allowbreak{}18v\_\allowbreak{}proof}
+There is a constant $C$ such that for every measurable allowed state, $C_{\rm s}\in\R$, $H_{\rm act}<\infty$, every box $Q$ with $s\ge1$ and record $\lambda$ whose actions lie inside $Q$, and every valid exterior the following holds. Let $N$ one-site pin actions be given at sites within depth $4$ of their faces, with slots $[s_i,s_i+s^{-C_{\rm s}}]$ inside the time range, $|s_i-s_j|\ge2s^{-C_{\rm s}}$, each at distance at least $s^{-C_{\rm s}}$ from the clock of $\lambda$ and from the elementary time planes. Let $\lambda\cup t$ be $\lambda$ with these actions added at times $t_i$ in the slots. If $\log Z(Q,\lambda\cup t)\ge m$ for all such $t$, then
+\[\log Z_\circ(Q,\lambda)\ge N\log\bigl(\sqrt2\,e^{-H_{\rm act}}\tau s^{-C_{\rm s}}\bigr)-C\eps_0N+m .\]
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}HX.\allowbreak{}Sh.\allowbreak{}D\_\allowbreak{}18v\_\allowbreak{}proof}
+In $Z_\circ$ a pin is an event with activity $\sqrt2\,e^{-H_{\rm act}}\tau$. Restrict the integral to histories with exactly these $N$ pins, one in each slot. The slots are disjoint, so the integral over the pins is a product and the remaining integral is the unpinned kernel of $\lambda\cup t$. The potential in $Z_\circ$ omits the terms that read a pin. By (A1) the omitted terms are at most $\eps_0$ in sum for each pin.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{D.j}\begin{lemma}[placement of pins]\label{D.j}\lean{FH.\allowbreak{}Core\_\allowbreak{}placement,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}placement}
+For every level $j_0$ there is $D_0$ such that for allowed states, every cube $Q$ with $s\ge D_0$, every well-formed record that passes test 2, and all integers $n_A\ge0$ and signs $\varsigma_A$ for the tiles $A$ of level $j_0$, with $n_A$ at most the number of elementary tiles in $A$, there are $N=\sum_An_A$ pins with slots as in Lemma D.18 with $C_{\rm s}=C_{\rm sep}$, and with total change of count $\sum_A\varsigma_An_A$, such that for all times in the slots every dyadic tile $P$ carries its equal share of the pins and of the signed pins, up to an error of at most $1$.
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}K.\allowbreak{}placement,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}dX,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}dY,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}shares,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}slots}
+Number the pins of $A$ by $r=0,\dots,n_A-1$. The digits of $r$ in base $4$ determine the elementary tile of the $r$-th pin: the last digit chooses the quarter of $A$, the next digit the quarter of this quarter, and so on. So an elementary tile gets at most one pin, and each dyadic tile inside $A$ gets its equal share up to an error of at most $1$. The site is at the lower corner of the elementary tile. The slots are chosen in windows of length $4$. The number of forbidden times is at most a multiple of $s^3$ by test 2, and the slots have length $s^{-C_{\rm sep}}$ with $C_{\rm sep}\ge10$, so there is room for all slots.
+\end{leanproof}
+
+For $0<\lambda\le\infty$ let
+\[\mathcal C_\lambda(\ell)=\inf\Bigl\{\int q^*(J)\,dx+\lambda\bigl(\|\varrho\|-|\ell(1)|\bigr)\Bigr\}\]
+over $J\in L^2$ and finite signed measures $\varrho=\varrho_+-\varrho_-$ on the surface with $\operatorname{div}J=0$ and $J\cdot n=\ell-\varrho$ weakly. Here $\|\varrho\|$ is $\varrho_+(1)+\varrho_-(1)$ for the chosen decomposition. For $\lambda=\infty$ the second term is replaced by the condition that $\varrho$ has the sign of $\ell(1)$, or either sign if $\ell(1)=0$. The rate conditions (B9) for $H<\infty$ are $(1-D^{-\delta})H\le H_{\rm act}\le H$. Put $T_D(H)=a_D(H)^2D^3$ and $\lambda_D=H_{\rm act}/(a_D(H)D)$. \lean{FH.\allowbreak{}Clam,\allowbreak{}FH.\allowbreak{}RatesB9,\allowbreak{}FH.\allowbreak{}TT,\allowbreak{}FH.\allowbreak{}lamD}
+
+\renewcommand{\thetheorem}{D.19}\begin{theorem}[pinned lower bound, $\lambda>0$]\label{D.19}\lean{FH.\allowbreak{}DR.\allowbreak{}D\_\allowbreak{}19g,\allowbreak{}FH.\allowbreak{}D\_\allowbreak{}19g\_\allowbreak{}of\_\allowbreak{}citations}
+Assume the conclusions of Lemma D.16 and Theorem D.17 for a class of runs. Let a run in this class have limit densities $q_j,q$. Let $0<H_n<\infty$ and $H_{{\rm act},n}$ satisfy (B9), and let $\lambda_{D_n}\to\lambda\in(0,\infty]$. Let $Q_n$ be cubes of side $D_n$ that are not screened at $H_n$, with valid exteriors and records $\lambda_n$ admitted at $(D_n,H_n)$ with caps near their faces, and let the normalised fluxes converge to $\ell$ with amplitude $a_{D_n}(H_n)$. Then for every $C>\mathcal C_\lambda(\ell)$ and all large $n$,
+\[\log Z_\circ(Q_n,\lambda_n)\ge p|Q_n|-C\,T_{D_n}(H_n)-H_{{\rm act},n}|m_n| ,\]
+where $m_n$ is the net count of $\lambda_n$.
+\end{theorem}
+
+\begin{leanproof}{FH.\allowbreak{}D\_\allowbreak{}19g\_\allowbreak{}of\_\allowbreak{}citations,\allowbreak{}FH.\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}7,\allowbreak{}FH.\allowbreak{}E14\_\allowbreak{}limit,\allowbreak{}FH.\allowbreak{}exists\_\allowbreak{}counts,\allowbreak{}FH.\allowbreak{}goodPins\_\allowbreak{}eventually,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}placement,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Sh.\allowbreak{}D\_\allowbreak{}18v\_\allowbreak{}proof}
+Since $\lambda>0$, $a_D(H)=D^{-\gamma}$ for large $n$. By test 5, $\ell$ satisfies (E14). By the approximation result E.15(7) of Part E there are $J$, a level $j_0$ and masses $r_A$ on the tiles $A$ of level $j_0$ with $J\cdot n=\ell-\varrho$, where $\varrho$ has density constant on each $A$, $\sum_Ar_A=\ell(1)$, all $r_A$ of one sign if $\lambda=\infty$, and
+\[\int q^*(J)+\lambda\Bigl(\sum_A|r_A|-|\ell(1)|\Bigr)<C .\]
+
+Choose integers $n_A$ and signs $\varsigma_A$ with $\sum_A\varsigma_An_A=m_n$ and $\varsigma_An_A/(a_DD^2)\to r_A$. If all $r_A$ have one sign, choose them with $\sum n_A=|m_n|$. Place $N=\sum n_A=O(a_DD^2)$ pins by Lemma D.j. For all times in the slots the new record has net count $0$ and lies in a class $\mathcal A(A_5,C_{\rm sep})$: each tile of width $r$ receives at most $Ca_Dr^2+1$ pins and $a_D\to0$. Its normalised fluxes converge to $\ell-\varrho$, whose total is $0$.
+
+Suppose the bound of Theorem D.17 for $\ell-\varrho$ failed for some times in the slots, for infinitely many $n$. Choosing such times gives a sequence that contradicts the theorem. So it holds for all times in the slots. Lemma D.18 gives
+\[\log Z_\circ\ge p|Q_n|-C_1T-H_{\rm act}N-O(N\log D),\qquad C_1>\int q^*(J).\]
+Here $N\log D=O(a_DD^2\log D)=o(a_D^2D^3)$. Finally $H_{\rm act}(N-|m_n|)=\lambda_Da_DD\,(N-|m_n|)$, and this is at most $(\lambda(\sum|r_A|-|\ell(1)|)+o(1))T$ for $\lambda<\infty$ and is $0$ for $\lambda=\infty$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{D.20}\begin{theorem}[pinned lower bound, $\lambda=0$]\label{D.20}\lean{FH.\allowbreak{}DR.\allowbreak{}D\_\allowbreak{}20g,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}D\_\allowbreak{}20\_\allowbreak{}direct}
+Assume \eqref{D:pal} and the conclusion of Theorem D.14 for a class of runs. Let $0<H_n<\infty$ and $H_{{\rm act},n}$ satisfy (B9) along a run in this class, with $\lambda_{D_n}\to0$. Let $Q_n$ be cubes of side $D_n$ that are not screened at $H_n$, with valid exteriors and records admitted at $(D_n,H_n)$ with caps near their faces. Then for every $\eps>0$ and all large $n$,
+\[\log Z_\circ(Q_n,\lambda_n)\ge p|Q_n|-\eps\,T_{D_n}(H_n)-H_{{\rm act},n}|m_n| .\]
+Neither limit densities nor convergence of fluxes is assumed.
+\end{theorem}
+
+\begin{leanproof}{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}D\_\allowbreak{}20\_\allowbreak{}direct,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}D\_\allowbreak{}20\_\allowbreak{}raw,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}coarse\_\allowbreak{}flux,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}pins,\allowbreak{}FH.\allowbreak{}Fin.\allowbreak{}D\_\allowbreak{}20\_\allowbreak{}round,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}cell20,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}rs\_\allowbreak{}root,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}err\_\allowbreak{}small,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}placement,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Sh.\allowbreak{}D\_\allowbreak{}18v\_\allowbreak{}proof}
+Write $a=a_D(H)$, $T=T_D(H)$. Fix a level $e\ge1$ with $10\,LC_*2^{-\sigma e}\le\eps/8$, where $L$ and $C_*$ are as in the proof of Theorem D.17. The tiles $A$ of level $e$ are good for large $n$, and test 5 gives $|F_A|\le aD^2$. Round the numbers $F_A$ to integers $k_A$ with sum $m_n$ and $|F_A-k_A|\le1$. Add $|k_A|$ pins on each $A$, with the sign that cancels $F_A$, by Lemma D.j. There are at most $12\cdot4^eaD^2$ pins. After this each tile of level $e$ has flux at most $2$ in modulus, and the new record passes the root tests with $T$, with doubled allowances.
+
+Divide $Q_n$ into $8^e$ boxes. All targets on the new faces are now $0$, so all anchors are $O_e(D^{-2})$. Boxes without a face on $\partial Q_n$ cost $L\,W$ by (P5), which is $O_e(D^{2+20\sigma})$. The other boxes are bounded by Proposition D.8. The sum of their $\Sigma$ is at most $10\cdot2^{-\sigma e}T+192D^2$ by test 5, since the pins on a tile of level $i\ge e$ inside $A$ have signed count $k_A4^{-(i-e)}$ up to an error of at most $1$. All other terms are $o(T)$ at fixed $e$, since $T\ge D^{3-2\gamma}\ge D^{2+50\sigma}$.
+
+By Lemma D.18 the pins cost $H_{\rm act}N+O(N\log D)$. The first term is at most $C_e\lambda_DT=o(T)$, and the second is $o(T)$. So the total loss is at most $\eps T$. The term $-H_{\rm act}|m_n|$ on the right side is not needed in this case.
+\end{leanproof}
+
+\subsection{The joint statement}
+
+\renewcommand{\thetheorem}{D.k}\begin{theorem}[common thresholds]\label{D.k}\lean{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}X.\allowbreak{}JointD,\allowbreak{}FH.\allowbreak{}R8.\allowbreak{}joint,\allowbreak{}FH.\allowbreak{}OkAt,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}X.\allowbreak{}G14Exact}
+In the setting of Theorem~0.1, with the constants of Part J, there are a palette and constants $c$ with (D1) and \eqref{D:pal}, a class constant $k\ge4B+4c_P$ and $D_f^0$ such that the conclusions of Theorem D.14, Lemma D.17$''$ and Theorems D.17, D.19 and D.20 hold for all runs of class $k$ whose states are priced and satisfy $D_f\ge D_f^0$ and the torus data of Part G at the side $D_n$, where $p$ is the exact pressure of the model.
+\end{theorem}
+
+\begin{leanproof}{FH.\allowbreak{}R8.\allowbreak{}joint,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}partD\_\allowbreak{}direct,\allowbreak{}FH.\allowbreak{}R8.\allowbreak{}partK\_\allowbreak{}of8,\allowbreak{}FH.\allowbreak{}R8.\allowbreak{}partK8\_\allowbreak{}proved,\allowbreak{}FH.\allowbreak{}R8.\allowbreak{}d17\_\allowbreak{}proved,\allowbreak{}FH.\allowbreak{}KQ.\allowbreak{}rec13\_\allowbreak{}of}
+Lemma D.13 holds for the periodic potential of Part C. It gives Theorem D.14 and fixes $k$ and $D_f^0$. Theorem D.20 follows from Theorem D.14. Lemmas D.16, D.17$'$ and D.g are proved for this class of runs, so Lemma D.17$''$ and then Theorem D.17 follow; Theorem D.19 follows from Theorem D.17. The order in which the constants are chosen is: the model, the fixed constants of Part J, the palette and $c$, then $k$ and $D_f^0$.
+\end{leanproof}

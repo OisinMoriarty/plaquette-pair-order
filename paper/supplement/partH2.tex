@@ -1,0 +1,617 @@
+\renewcommand{\thesection}{H2}\section{The Duhamel covariance}\label{sec:H2}
+
+\nolean{This part proves Theorem H.13, the bound of a Duhamel two-point function by density fluctuations. The matrix quantities are second and fourth derivatives of a partition function. The prefix expansion of Part C writes the same derivatives as expectations under a positive path law. On that side they are a square of an imaginary quantity plus eleven correction terms, and each correction is either small or is bounded by a third derivative. The third derivative is bounded again on the matrix side.}
+
+\subsection{Setting and statement}
+
+\renewcommand{\thetheorem}{H2.a}\begin{definition}[notation]\label{H2.a}
+$L$ is even, $N=L^2$, and a link $e=(z,j)$ is a site $z$ of the torus with a direction $j$; $z'$ is its other end. $H_\mu$ is the one-layer torus Hamiltonian of Part A. Two layers have the Hamiltonian $H_\mu\otimes1+1\otimes H_\mu$, and $\langle\cdot\rangle_2$ is its Gibbs state at inverse time $\beta$. $n_x^{(2)}$ is the sum of the pair densities of the two layers at $x$. With $b_{1x},b_{2x}$ the pair operators of the layers,
+\[
+J_e=i\bigl(b_{1z}^\dagger b_{2z'}+b_{2z}^\dagger b_{1z'}-\mathrm{h.c.}\bigr).
+\]
+For a real kernel $f_{ex}$ and real offsets $d_e$ put
+\[
+W_e=\sum_x f_{ex}n^{(2)}_x-d_e,\qquad F(W)=\tfrac12\sum_e\bigl(W_eJ_e+J_eW_e\bigr).
+\]
+For a Hermitian $F$, $\chi_F=\int_0^\beta\langle e^{sY}Fe^{-sY}F\rangle_2\,ds$ with $Y$ the two-layer Hamiltonian. No mean value is subtracted. An inverse time is \emph{allowed} if $\beta=2Lk\,\tau$ with an integer $k\ge1$.
+\lean{FH.\allowbreak{}HI.\allowbreak{}Je,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}two,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Wfld,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}FW,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}chiF,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Allowed}
+\end{definition}
+
+\renewcommand{\thetheorem}{H2.b}\begin{definition}[the kernels]\label{H2.b}
+Let $\ell(v)=\ell_1(v_1)\ell_1(v_2)$ be the fixed cutoff profile, with $\ell_1=1$ on $|t|\le\frac12$ and $\ell_1=0$ on $|t|\ge1$. For $a\ge0$ and a momentum $q$ set $\lambda_0=1$; for $q\ne0$ set $\lambda_q=0$ if $a<2\pi/L$ and $\lambda_q=\ell(q/a)$ otherwise. Put $\kappa(q)^2=\sum_j|1-e^{iq_j}|^2$, $\chi_q(x)=e^{iq\cdot x}$ and, for $i=(z,j)$,
+\[
+f_i^>(x)=\frac1N\sum_{q\ne0}(1-\lambda_q)\,\chi_q(z-x)\,\frac{1-e^{iq_j}}{\kappa(q)^2},\qquad f_{ix}=f^>_i(x)\,\overline{\chi_p(x)},\qquad a=u^8 .
+\]
+The pair $(p,u)$ is \emph{admissible} if $u/2<|p|_\infty\le u\le\frac12$, or $p=0$ and $u=0$. A real kernel of this family is the real part or the imaginary part of $f_{ix}$ for an admissible pair.
+\lean{FH.\allowbreak{}HY.\allowbreak{}prof,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}lam,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}kap2,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}fgt,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}fker,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}PU,\allowbreak{}FH.\allowbreak{}Q84M.\allowbreak{}PartOf}
+\end{definition}
+
+\renewcommand{\thetheorem}{H.13}\begin{theorem}[the Duhamel covariance]\label{H.13}
+There is a function that bounds the first constants of the prefix, with the following property for all constant lists and all Good local data that satisfy the conditions of the set-up. Assume the results of the earlier parts about the prefix model and about its state. For all $0<c<C_\beta$ there is $C_{T2}\ge0$, and for every admissible list of exponents (with the given $\tau$) there is a threshold $t$, such that for all prefix parameters $D_f,\Lambda,r_0,\eps_0,R_0$ there is $L_1$ for which the following holds. Let $\eps$ be such that the parameters pass the threshold $t$. Let $L\ge L_1$ be even. Let $\mu$ satisfy $|\mu|\le1$ and the slope hypotheses below. Let $\beta$ be allowed and
+\[
+N\le\beta\le2N\qquad\text{or}\qquad cN^3\le\beta\le C_\beta N^3 .
+\]
+Then for every admissible pair $(p,u)$, for $f$ the real or the imaginary part of $f_{ix}$, and for all offsets with $|d_e|\le N^5$,
+\[
+\chi_{F(W)}\le C_{T2}\Bigl(N+\sum_e\langle W_e^2\rangle_2\Bigr).
+\]
+The slope hypotheses are: $\mu$ lies in the window of the prefix at size $L$, and there is one density $m$ which is a subgradient of the limiting pressure at $\mu$, for which the finite-size statement G.10 holds at $L$, and with which the prefix potential is admitted.
+\lean{FH.\allowbreak{}C86Q.\allowbreak{}Final.\allowbreak{}needH13\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}RZ.\allowbreak{}NeedH13,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Pe.\allowbreak{}H13x,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Pe.\allowbreak{}H13at,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}X.\allowbreak{}AtAl,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}SupH,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}BLow,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}BHigh}
+\end{theorem}
+
+\renewcommand{\thetheorem}{H2.c}\begin{remark}\label{H2.c}
+The constant $C_{T2}$ is chosen before the exponents and before all prefix parameters. The assumptions listed before ``for all $0<c<C_\beta$'' are discharged where the parts are put together.
+\lean{FH.\allowbreak{}Q84.\allowbreak{}h13x\_\allowbreak{}of\_\allowbreak{}inputsA,\allowbreak{}FH.\allowbreak{}R15.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1\_\allowbreak{}of\_\allowbreak{}h13,\allowbreak{}FH.\allowbreak{}R16.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1\_\allowbreak{}of\_\allowbreak{}three,\allowbreak{}FH.\allowbreak{}R17.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1\_\allowbreak{}of\_\allowbreak{}win\_\allowbreak{}field}
+\end{remark}
+
+\subsection{Histories, the retained set and the jets}
+
+\renewcommand{\thetheorem}{H2.d}\begin{definition}[call site]\label{H2.d}
+Time is measured in units of $\tau$. Let $J=2Ln$, so that $\beta=\tau J$, and divide time into $J$ unit cells. $R_j=R_0\varrho^j$ are the scales of the prefix and $\nu$ is its decay exponent. A \emph{call site} is a parameter point at which: $L\ge4$ is even, $n\ge1$, $|\mu|\le1$, the slope hypotheses of Theorem~H.13 hold, $\beta$ is in one of the two ranges, the number $n_*=n_*(L)$ of prefix stages is positive, $200R_i\le L$ for all $i<n_*$, the constants of the prefix are in order, and all stages $i<n_*$ satisfy the scalar estimates of Part C on the retained histories (Definition~H2.e). For parameters past a suitable threshold and $L$ large, the hypotheses of Theorem~H.13 give a call site.
+\lean{FH.\allowbreak{}C86Q.\allowbreak{}Wire.\allowbreak{}Call,\allowbreak{}FH.\allowbreak{}C86Q.\allowbreak{}Wire.\allowbreak{}call\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}C86Q.\allowbreak{}Wire.\allowbreak{}early\_\allowbreak{}call}
+\end{definition}
+
+\renewcommand{\thetheorem}{H2.e}\begin{definition}[retained histories]\label{H2.e}
+A history gives the initial site states and a finite time-ordered list of free events on the torus of $J$ unit cells of time. A free event is an ordinary exchange event of a link or a pin at a site. The letter events of the perturbation are not part of the history; they are summed in the weights of the prefix. The set $\mathcal T$ of \emph{retained histories} consists of the histories whose free clocks are pairwise distinct and which have no free pin. The earlier-stage hypothesis at stage number $n_*$ says: for every $i<n_*$ the potential and the labels of stage $i$, computed with $\mathcal T$ as the space of histories, satisfy the stage estimates of Part C with absolute constants, size factor $L+J$ and the constant $A$.
+\lean{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}General.\allowbreak{}chosen,\allowbreak{}FH.\allowbreak{}C86Q.\allowbreak{}Wire.\allowbreak{}T,\allowbreak{}FH.\allowbreak{}V84K.\allowbreak{}Tz,\allowbreak{}RQ.\allowbreak{}EarlierT}
+\end{definition}
+
+\renewcommand{\thetheorem}{H2.f}\begin{lemma}[why the restriction is harmless]\label{H2.f}
+$\mathcal T$ has full measure for the path measure at zero rates. The path law and the normalization of the prefix are the same with and without the restriction, for every number of stages. A property that holds for every function of the restricted recursion, at every retained history, holds for the unrestricted recursion at every retained history.
+\lean{RQ.\allowbreak{}Tq\_\allowbreak{}ae,\allowbreak{}RQ.\allowbreak{}law\_\allowbreak{}off,\allowbreak{}RQ.\allowbreak{}Zeff\_\allowbreak{}off,\allowbreak{}RQ.\allowbreak{}fibre\_\allowbreak{}carry}
+\end{lemma}
+\begin{leanproof}{RQ.\allowbreak{}Tq\_\allowbreak{}ae,\allowbreak{}RQ.\allowbreak{}law\_\allowbreak{}off,\allowbreak{}RQ.\allowbreak{}Zeff\_\allowbreak{}off,\allowbreak{}RQ.\allowbreak{}fibre\_\allowbreak{}carry,\allowbreak{}RQ.\allowbreak{}law\_\allowbreak{}ae}
+Two free clocks coincide on a null set, and a free pin carries no mass at zero rate. The integrals that define the next stage are taken with kernels which are absolutely continuous for the path measure. Hence the restricted and the unrestricted integrals agree. An induction over the stages gives the equality of the values at every history of $\mathcal T$.
+\end{leanproof}
+
+\nolean{The estimates of Part C are proved with the help of a bridge between the torus and a tested region, and that bridge is available only on the retained histories. This is why every pointwise statement below is made ``at every retained history'' and not at every history.}
+
+\renewcommand{\thetheorem}{H2.g}\begin{definition}[probes and jets]\label{H2.g}
+A \emph{probe coordinate} is either an event coordinate $e$ in a finite set $E$, or a density coordinate $(t,x)$, where $t$ is one of finitely many sample times and $x$ a site. An event coordinate has slopes $\rho_s(e)$ at the free events at time $s$ and $\tau_s(v,e)$ at the letter events $v$. A family of probes has size $B$ if $\sum_e|\rho_s(e)|\le B$ and $\sum_e|\tau_s(v,e)|\le B(1+\deg v)$ for all $s$ and $v$, if the slopes are measurable, and if the density readouts of a time interval inside one unit cell have total weight at most $B$; here $B\ge1$. A \emph{jet} is the list of the coefficients of a polynomial in at most four of the coordinates, each used at most once in its slot. For a jet $\Phi$ and four test vectors $p_0,\dots,p_3$ on the coordinates, $u_S$ is the coefficient of $\Phi$ in the slots $S\subseteq\{0,1,2,3\}$ contracted with $p_i$, $i\in S$. $\Phi_N$ is the potential of the prefix after $N$ stages, with jet values.
+
+Let finitely many readout families be given together with one family of slopes. A density coordinate then also names its readout family. The \emph{pattern} of a coefficient says which slots are empty, which slots hold a density, and which event coordinate each of the other slots holds. For each pattern choose one readout family and add the absolute values of the coefficients of this pattern whose densities all belong to the chosen family. Then add over the patterns. The \emph{localized norm} of a jet is the larger of two numbers: the maximum of these sums over all choices, and the sum of the absolute values of all coefficients in which every density slot has the weight $1/(\text{number of families})$.
+\lean{FH.\allowbreak{}W13.\allowbreak{}Jet,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}Jet.\allowbreak{}nm,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}Wt.\allowbreak{}loc,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}sel,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}Pat,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}Interface.\allowbreak{}Probes,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}Interface.\allowbreak{}potN,\allowbreak{}FH.\allowbreak{}V84Z.\allowbreak{}blk}
+\end{definition}
+
+\renewcommand{\thetheorem}{H2.h}\begin{definition}[path law and path]\label{H2.h}
+$Z_{\rm eff}$ is the integral of $e^{\Phi_{n_*}}$ over histories with all probes at zero; at zero probes $\Phi_{n_*}$ is used through its real part. $\mathbb P$ is the measure with density $e^{\Phi_{n_*}}/Z_{\rm eff}$. On the cell $k$ and for a link $i$ the path consists of
+\begin{itemize}[nosep]
+\item $K_i$, the number of ordinary events of the link up to the given time;
+\item $A_i$ and $C_i$, the sums over the events of the link of the mark of the current, respectively of the displacement of density, each plus the first derivative of $\Phi_{n_*}$ in the matching probe;
+\item $\Delta_i$, the total variation of these first derivatives and of the one for the rate of the link;
+\item $B_x$, the density at $x$ at the given time plus the first derivative of $\Phi_{n_*}$ in the density probe at this site and time, and its left limit $B_x^-$.
+\end{itemize}
+Put $R_i(t)=\sum_xf_{ix}B_x(t)-d_i$ and $R_i^{\rm mid}(t)=\sum_xf_{ix}\frac{B_x(t)+B^-_x(t)}2-d_i$. For $D=A,C,K$ or $\Delta$ and weights $w$ put $X_{D,w}(s,t)=\sum_iw_i(D_i(t)-D_i(s))$.
+\lean{FH.\allowbreak{}W13.\allowbreak{}Interface.\allowbreak{}Zeff,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}Interface.\allowbreak{}law,\allowbreak{}FH.\allowbreak{}C86Q.\allowbreak{}path,\allowbreak{}FH.\allowbreak{}C86.\allowbreak{}core,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}Rt,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}Rmid,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}Path.\allowbreak{}X}
+\end{definition}
+
+\renewcommand{\thetheorem}{H2.i}\begin{definition}[the tied family]\label{H2.i}
+Matrices $O_s(e)$ are \emph{tied} to the slopes $(\rho,\tau)$ if, in the site basis and for every $s$ and $e$, the matrix $\tau\,O_{\tau s}(e)$ is the generator of the path expansion in which each ordinary rate is multiplied by $\rho_s(\cdot,e)$ and each letter entry is multiplied by $\tau_s(\cdot,e)$. The family used below has three event coordinates for each link $e$:
+\begin{center}
+\begin{tabular}{lll}\toprule
+slot & matrix & slopes\\\midrule
+$a_e$ & $J_e$ & purely imaginary\\
+$z_e$ & the matrix of the density displacement across $e$ & purely imaginary\\
+$l_e$ & the exchange rate $O_e$ of the link & real\\\bottomrule
+\end{tabular}
+\end{center}
+The matrix $O_e=P_e\,\tfrac12\sum_{\rm layers}(b_{z'}^\dagger b_z+\mathrm{h.c.})\,P_e$ is Hermitian with norm at most $2$, where $P_e$ is the projection on success of the link in both layers.
+\lean{FH.\allowbreak{}W14.\allowbreak{}Tied,\allowbreak{}FH.\allowbreak{}W17.\allowbreak{}op3,\allowbreak{}FH.\allowbreak{}W17.\allowbreak{}ro3,\allowbreak{}FH.\allowbreak{}W17.\allowbreak{}ve3,\allowbreak{}FH.\allowbreak{}W17.\allowbreak{}herm3,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}D84G.\allowbreak{}rate,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}D84G.\allowbreak{}rate\_\allowbreak{}herm,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}D84G.\allowbreak{}rate\_\allowbreak{}le}
+\end{definition}
+
+\renewcommand{\thetheorem}{H2.j}\begin{lemma}\label{H2.j}
+The family of Definition~H2.i is tied to its matrices, has size $4$, and has measurable slopes. Restricting each coordinate to a finite family of disjoint time bins keeps the family tied.
+\lean{FH.\allowbreak{}W17.\allowbreak{}tied3,\allowbreak{}FH.\allowbreak{}W17.\allowbreak{}data3,\allowbreak{}FH.\allowbreak{}W14.\allowbreak{}tied\_\allowbreak{}cut,\allowbreak{}FH.\allowbreak{}W14.\allowbreak{}Reduce.\allowbreak{}data\_\allowbreak{}cut}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}W17.\allowbreak{}tied3,\allowbreak{}FH.\allowbreak{}W17.\allowbreak{}tied\_\allowbreak{}l,\allowbreak{}FH.\allowbreak{}W17.\allowbreak{}tied\_\allowbreak{}z,\allowbreak{}FH.\allowbreak{}W14.\allowbreak{}tied\_\allowbreak{}a,\allowbreak{}FH.\allowbreak{}W14.\allowbreak{}JeM\_\allowbreak{}split,\allowbreak{}FH.\allowbreak{}W14.\allowbreak{}succ\_\allowbreak{}entry,\allowbreak{}FH.\allowbreak{}W14.\allowbreak{}fail\_\allowbreak{}entry,\allowbreak{}FH.\allowbreak{}W14.\allowbreak{}exch\_\allowbreak{}mat,\allowbreak{}FH.\allowbreak{}W17.\allowbreak{}zOp,\allowbreak{}FH.\allowbreak{}W17.\allowbreak{}z\_\allowbreak{}herm}
+For $l_e$ the statement is the definition of the ordinary rates. For $a_e$ let $P_e$ be the projection on success of the link in both layers and $Q_e=1-P_e$. Then $J_e=P_eJ_eP_e+Q_eJ_eQ_e$. The first part has the entries of the ordinary events of the link, each multiplied by a mark of modulus at most two. The second part is carried by the exchange letters of the link. An exchange of the two layers at one end of the link, which is diagonal in the site basis, turns the symmetric exchange into the current. So the two matrices have the same nonzero entries with ratio $\pm2$ times $i$. For $z_e$ the matrix is defined by its slopes, and one checks that it is Hermitian. The densities are not in this list. They are diagonal and enter as readouts at the sample times.
+\end{leanproof}
+
+\subsection{The jets of the prefix}
+
+\renewcommand{\thetheorem}{H.6}\begin{lemma}[jets of the prefix]\label{H.6}
+Let the local data be Good, the constants of the prefix in order, and $A\ge0$, $B\ge1$. There is $R_1\ge1$ such that for $R_0\ge R_1$, $\eps>0$, $3\sigma\le1$ (with $\sigma$ the parameter of the prefix), even $L\ge4$ and every stage number $N$ with the earlier-stage hypothesis the following holds. To each function $\Phi_a$ of the potential, with support $X_a$ and generation $g_a$, there is a number $f_a\ge0$ such that:
+\begin{enumerate}[label=(\alph*),nosep]
+\item for every finite list of readout families, each of which has size $B$ together with the same slopes, the localized norm of the jet of $\Phi_a$ is at most $f_a$ at every retained history and for every list of marks;
+\item for all integers $k,i\ge0$, all cells $z$ and all finite sets $S$ of indices with $g_a\ge i$ and $z\in X_a$,
+\[
+\sum_{a\in S}(1+\operatorname{diam}X_a)^kf_a\le\delta_{i,k}:=\sum_{j\ge i}729\,C_v10^k\,R_j^{\,76+k}e^{-R_j^{\nu}},
+\]
+provided $R_0$ is so large that $729C_v10^k\,x^{77+k}e^{-x^\nu/2}\le1$ for $x\ge R_0$.
+\end{enumerate}
+The numbers $f_a$ do not depend on the probes.
+\lean{FH.\allowbreak{}K8.\allowbreak{}ldom,\allowbreak{}FH.\allowbreak{}V84K.\allowbreak{}LDom,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}dlt,\allowbreak{}FH.\allowbreak{}B86T.\allowbreak{}jetC,\allowbreak{}FH.\allowbreak{}B86T.\allowbreak{}Large}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}K8.\allowbreak{}ldom,\allowbreak{}FH.\allowbreak{}K8.\allowbreak{}start,\allowbreak{}FH.\allowbreak{}K8.\allowbreak{}weights,\allowbreak{}FH.\allowbreak{}K8.\allowbreak{}values,\allowbreak{}FH.\allowbreak{}K8.\allowbreak{}outputs,\allowbreak{}FH.\allowbreak{}K8.\allowbreak{}books,\allowbreak{}FH.\allowbreak{}K8.\allowbreak{}with\_\allowbreak{}book,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}L.\allowbreak{}inv\_\allowbreak{}all,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}loc\_\allowbreak{}exposure,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}loc\_\allowbreak{}event,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}extract,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}Jet.\allowbreak{}nbare\_\allowbreak{}bound,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}L.\allowbreak{}cube\_\allowbreak{}total,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}L.\allowbreak{}denom\_\allowbreak{}integral,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}C14,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}L.\allowbreak{}cap\_\allowbreak{}power,\allowbreak{}FH.\allowbreak{}B86T.\allowbreak{}localSum,\allowbreak{}FH.\allowbreak{}B86T.\allowbreak{}jet,\allowbreak{}FH.\allowbreak{}B86T.\allowbreak{}size\_\allowbreak{}sum}
+The jet of $\Phi_a$ is computed by the recursion of Part C with jet-valued weights, on the retained histories. The localized norm of a product is at most the product of the norms. So products, quotients, exponentials and integrals of jets are bounded by the same operations on norms, and the scalar proof of the size of new functions can be repeated.
+
+The inner weight of a block is a product of factors of the events and of an exponential of the densities. In the localized norm the densities cost their size in one readout family, and an event costs the sum of its slopes. A jet has at most four slots. The old potential enters through its exponential and has norm at most a constant times $R^3$. The norm of the inner weight is therefore at most the absolute value of the scalar weight times a polynomial of degree four in $R^3$, the number of free events and the number of marks in the block. Its integral is bounded by the crude integral of Part C. Only the size of one family at a time occurs, and different event bins may use different families. Therefore neither the number of readouts nor the number of bins appears.
+
+At stage $j$ the jet bound of a label is at most $R_j^{67}$ times its scalar bound. The labels decay with their length. The weighted sum of the label bounds near one cell gives the factor $C_v(9R_j)^3e^{-R_j^\nu}$. A support of stage $j$ has diameter at most $9R_j$, so $(1+\operatorname{diam}X_a)^k\le(10R_j)^k$. The resulting power $67+3+k$ is at most $76+k$, and $9^3=729$. Summation over the stages $j\ge i$ gives (b). The case $k=10$, $i=0$ is also rewritten on unit cells, for the summations below.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{H2.k}\begin{definition}[the small number]\label{H2.k}
+$\delta=\delta(D_f,\Lambda,r_0,\eps_0,R_0)$ is the maximum of the bound $e$ for the clock in Lemma~H.9, of $\delta_{0,0}$, and of a fixed multiple of $\delta_{0,10}$. For fixed $D_f,\Lambda,r_0,\eps_0$ it tends to $0$ as $R_0\to\infty$. The \emph{book} is the family of supports $X_a$, now in unit cells, with masses $f_a$; it satisfies $\sum_{a:\,z\in X_a}w_a^{10}f_a\le\delta$ for all cells $z$, where $w_a$ bounds $1$ plus the diameter of $X_a$.
+\lean{FH.\allowbreak{}C86Q.\allowbreak{}Final.\allowbreak{}dl\_\allowbreak{}lim,\allowbreak{}FH.\allowbreak{}C86Q.\allowbreak{}Final.\allowbreak{}dl\_\allowbreak{}nn,\allowbreak{}FH.\allowbreak{}C86Q.\allowbreak{}book,\allowbreak{}FH.\allowbreak{}J86.\allowbreak{}Book.\allowbreak{}H8}
+\end{definition}
+
+\subsection{The exact identity for the trace with probes}
+
+\renewcommand{\thetheorem}{H2.l}\begin{definition}\label{H2.l}
+For tied matrices $O$, sample times $\theta$ and the two-layer Hamiltonian $Y$, the \emph{exact jet} $\mathcal Z^{\rm ex}$ collects the integrals over ordered times of
+\[
+\Tr\,T\Bigl(e^{-\beta Y}\,\prod O_{s}(e)\prod n^{(2)}_x(\theta)\Bigr)
+\]
+with at most four insertions. $\mathcal Z_N$ is the jet of the prefix after $N$ stages: the sum over all lists of labels with pairwise disjoint supports of the integral of the primary factors times $e^{\Phi_N}$ times the values of the labels. The primary factors are the factors of the free events, which contain their slopes, and the factors of the density readouts. $\mathcal Z^{\rm eff}$ is the part with the empty list, that is, the integral of the primary factors times $e^{\Phi_N}$, with jet values.
+\lean{FH.\allowbreak{}V84Z.\allowbreak{}zex,\allowbreak{}FH.\allowbreak{}V84Z.\allowbreak{}model,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}Junction.\allowbreak{}JetExact,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}Junction.\allowbreak{}allJ,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}Junction.\allowbreak{}listJ,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}Interface.\allowbreak{}wholeJ,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}Interface.\allowbreak{}effJ}
+\end{definition}
+
+\renewcommand{\thetheorem}{H2.m}\begin{lemma}[path expansion with probes]\label{H2.m}
+Let the local data be Good. Let the matrices be tied to slopes of finite size $B$, with measurable slopes and bounded measurable matrices, and let the slopes vanish at pins. Let $\eps>0$, $L\ge4$ even, and let the prefix carry the $\tau$ and $\mu$ of the Hamiltonian. Then $\mathcal Z^{\rm ex}=\mathcal Z_0$ for all sample times. This holds for all $R_0$.
+\lean{FH.\allowbreak{}W16.\allowbreak{}stageP,\allowbreak{}FH.\allowbreak{}W14.\allowbreak{}Final.\allowbreak{}StageP,\allowbreak{}FH.\allowbreak{}W14.\allowbreak{}Reduce.\allowbreak{}Data,\allowbreak{}FH.\allowbreak{}W16.\allowbreak{}NoPin}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}W16.\allowbreak{}stageP,\allowbreak{}FH.\allowbreak{}W15.\allowbreak{}psi\_\allowbreak{}jet,\allowbreak{}FH.\allowbreak{}W15.\allowbreak{}dy\_\allowbreak{}same,\allowbreak{}FH.\allowbreak{}W15.\allowbreak{}psi\_\allowbreak{}word,\allowbreak{}FH.\allowbreak{}W15.\allowbreak{}zex\_\allowbreak{}word,\allowbreak{}FH.\allowbreak{}W15.\allowbreak{}zex\_\allowbreak{}pathW,\allowbreak{}FH.\allowbreak{}W16.\allowbreak{}letters,\allowbreak{}FH.\allowbreak{}W18.\allowbreak{}lists\_\allowbreak{}conf\_\allowbreak{}data,\allowbreak{}FH.\allowbreak{}W16.\allowbreak{}conf\_\allowbreak{}word,\allowbreak{}FH.\allowbreak{}W16.\allowbreak{}his\_\allowbreak{}lab,\allowbreak{}FH.\allowbreak{}W16.\allowbreak{}WT\_\allowbreak{}pt,\allowbreak{}FH.\allowbreak{}W16.\allowbreak{}unmerge,\allowbreak{}FH.\allowbreak{}W16.\allowbreak{}merge}
+Put complex strengths in front of the insertions. The jet $\mathcal Z^{\rm ex}$ is the Taylor jet at zero of the resulting time-ordered trace. In rescaled time and in the site basis, $-Y$ is minus a diagonal matrix of rates plus a sum of letters. The letters are the ordinary events and the marked letter events. By the tie the event insertions are sums over the same letters, with the slopes as coefficients. The Dyson series about $e^{-\beta Y}$ and the Dyson series about the diagonal evolution are bounded solutions of the same Volterra equation. Such a solution is unique, so the two series are equal. The second one is an absolutely convergent sum over words with ordered times and over closed paths of states. The coefficient of a word is the product of the diagonal weight, the matrix entries of its letters, the affine factors with the slopes, and the density factors at the sample times. Pins have weight zero at zero source, and their slopes vanish, so they do not contribute. This is the first expression.
+
+At stage $0$ the prefix has zero potential. The sum over lists is the integral over valid configurations of marked letter events, and for each configuration over the ordinary histories compatible with it. Written with the labels at time $0$, this is a double integral over words of ordinary events and words of marked letter events. The map that splits a word into its two ordered sublists preserves the measure. Its inverse is defined outside the null set of coinciding times. For almost every pair of sublists the integrand equals the term of the merged word. Hence the two expressions agree.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{H2.n}\begin{lemma}[the stages do not change the jet]\label{H2.n}
+For Good local data, constants in order and real $A$ there is $R_1$ such that for $R_0\ge R_1$ the following holds. Under the hypotheses of Lemma~H2.m on slopes and matrices, if $|\mu|\le1$, if the slopes of each coordinate are real multiples of one complex number, if the initial constant of the prefix is within its bound, and if the earlier-stage hypothesis holds for $N$, then $\mathcal Z_N=\mathcal Z_0$.
+\lean{FH.\allowbreak{}W18.\allowbreak{}asmP,\allowbreak{}FH.\allowbreak{}W14.\allowbreak{}Final.\allowbreak{}IndepP,\allowbreak{}FH.\allowbreak{}W14.\allowbreak{}Final.\allowbreak{}Phase,\allowbreak{}FH.\allowbreak{}R20.\allowbreak{}full}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}W18.\allowbreak{}asmP,\allowbreak{}FH.\allowbreak{}W18.\allowbreak{}Asm.\allowbreak{}main,\allowbreak{}FH.\allowbreak{}W18.\allowbreak{}Asm.\allowbreak{}phase\_\allowbreak{}re,\allowbreak{}FH.\allowbreak{}W18.\allowbreak{}Asm.\allowbreak{}all\_\allowbreak{}eq,\allowbreak{}FH.\allowbreak{}W14.\allowbreak{}Rel.\allowbreak{}stage\_\allowbreak{}rel,\allowbreak{}FH.\allowbreak{}W14.\allowbreak{}Rel.\allowbreak{}zrep\_\allowbreak{}rel,\allowbreak{}FH.\allowbreak{}W14.\allowbreak{}Rel.\allowbreak{}zJ\_\allowbreak{}indep,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Spin.\allowbreak{}Book.\allowbreak{}trace,\allowbreak{}FH.\allowbreak{}W19.\allowbreak{}startP,\allowbreak{}FH.\allowbreak{}W14.\allowbreak{}Mod.\allowbreak{}modP,\allowbreak{}FH.\allowbreak{}W18.\allowbreak{}Asm.\allowbreak{}vac0,\allowbreak{}FH.\allowbreak{}W18.\allowbreak{}Asm.\allowbreak{}vacs,\allowbreak{}FH.\allowbreak{}W19.\allowbreak{}bookP,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}Truth.\allowbreak{}indep\_\allowbreak{}zero}
+The recursion may be run on the retained histories, because this does not change the sum over lists. For given four coordinates replace the probes by complex strengths $z$ in a small polydisc. The common complex factor of the slopes of a coordinate is moved into its strength, so the slopes are real. The density weights, the event factors and the coefficients of the starting family are then holomorphic in $z$. Call a jet and a holomorphic function related if the jet is the Taylor jet of the function at zero. This relation is kept by sums, products, exponentials, quotients with a nonzero denominator, and integrals with a uniform bound. Going through the definition of a stage, one gets that the jet recursion is related at every stage to the scalar recursion with strengths $z$. The sum over lists is related to the represented partition function in the same way. For real slopes, multiplied by a small enough constant, the scalar recursion satisfies the hypotheses of the scalar theorem of Part C on a fixed disc. This theorem says that the represented partition function does not change from stage to stage. After rescaling, this covers all $z$ in the polydisc. Uniqueness of Taylor coefficients gives $\mathcal Z_N=\mathcal Z_0$ in every coefficient, also in the one without probes. If there is no coordinate at all, one sample time is added so that the argument applies. For $N=0$ there is nothing to prove.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{H.7}\begin{lemma}[exact and effective jets]\label{H.7}
+There is a threshold such that at every call site past it with $L$ large the following holds for the tied family of Definition~H2.i.
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\mathcal Z^{\rm ex}=\mathcal Z_{n_*}$ for all sample times, also after a cut into finitely many disjoint measurable time bins.
+\item Let the number of sample times be bounded in advance. For the family without a cut, the sum of the absolute values of all coefficients of $\mathcal Z^{\rm ex}-\mathcal Z^{\rm eff}$ is at most $N^{-40}Z_{\rm eff}$. For the family cut into disjoint bins, let each bin $k$ have its own sample times, and take the coefficients of the difference at these times with an event of bin $k$ in slot $0$, with slot $2$ empty and with no event in the slots $1,3$. The sum of their absolute values, also summed over $k$, is at most $N^{-40}Z_{\rm eff}$. The same holds if each pair of bins $k,l$ has its own sample times and one sums over all $k,l$ the coefficients with an event of bin $k$ in slot $0$, an event of bin $l$ in slot $2$ and no event in the slots $1,3$. The number of bins does not enter.
+\item $Z_{\rm eff}>0$ and $\bigl|\Tr e^{-\beta Y}/Z_{\rm eff}-1\bigr|\le N^{-40}$.
+\end{enumerate}
+\lean{FH.\allowbreak{}RQ.\allowbreak{}needTieU\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}V84KW.\allowbreak{}NeedTie,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}L.\allowbreak{}Phys.\allowbreak{}JTie,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}L.\allowbreak{}Phys.\allowbreak{}locals,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}L.\allowbreak{}Phys.\allowbreak{}core\_\allowbreak{}call,\allowbreak{}FH.\allowbreak{}V84KF.\allowbreak{}Core,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}Need.\allowbreak{}Local3,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}Need.\allowbreak{}Local4,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}ratio\_\allowbreak{}st,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}ratioU}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}RQ.\allowbreak{}needTieU\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}needTie\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}jetOpen\_\allowbreak{}all,\allowbreak{}FH.\allowbreak{}W14.\allowbreak{}Final.\allowbreak{}jtie,\allowbreak{}FH.\allowbreak{}R20.\allowbreak{}stageU,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}L.\allowbreak{}Phys.\allowbreak{}locals,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}L.\allowbreak{}Phys.\allowbreak{}joint,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}L.\allowbreak{}Phys.\allowbreak{}restT,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}L.\allowbreak{}Phys.\allowbreak{}small\_\allowbreak{}num,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}L.\allowbreak{}Phys.\allowbreak{}three\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}L.\allowbreak{}Phys.\allowbreak{}four\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}L.\allowbreak{}Phys.\allowbreak{}deep\_\allowbreak{}at,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}ratio\_\allowbreak{}st,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}ratio\_\allowbreak{}at}
+Part (a) is Lemma~H2.m followed by Lemma~H2.n. By Lemma~H2.j both apply to the cut family. For (b), $\mathcal Z_{n_*}-\mathcal Z^{\rm eff}$ is the sum over nonempty lists. Let $V$ be the space-time volume. The labels which remain after $n_*$ stages decay with their length, and the sum of their sizes is at most $x=Ve^{-y}$ with $y\ge R_{n_*}^\nu$. The localized norm of the sum over nonempty lists is therefore at most
+\[
+K\,V^{12}\,(e^{x}-1)\,Z_{\rm eff},
+\]
+where $K$ depends on the size of the probes and on $\tau$ only. For large $L$ one has $60\log V\le R_{n_*}^\nu$, and then this is at most $V^{-40}Z_{\rm eff}\le N^{-40}Z_{\rm eff}$. For the cut family the sample times of each bin, or of each pair of bins, are one readout family of the localized norm. This norm chooses a family for each pattern, so it bounds the sums over $k$ and over $k,l$ in (b). Part (c) is a comparison without probes. The same expansion at zero probes has the exact partition function on one side and $Z_{\rm eff}$ plus the nonempty lists on the other.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{H2.o}\begin{lemma}[responses on one cell]\label{H2.o}
+There is a constant $M\ge2$ which depends only on the local data, and is fixed before the exponents, such that at a call site with $L$ large each cell has matrix responses $E$ with these properties. For real weights $w$ and $0\le s\le t\le1$:
+\begin{enumerate}[label=(\alph*),nosep]
+\item the first response in $l_i$ is at most $M$;
+\item if $t-s\le\frac12$, the second response in the rates on $[s,t]^2$ with weights $w$ is at most $M(t-s)^2\bigl(\sum_i|w_i|\bigr)^2$;
+\item the second responses in $a$ and in $z$ on $[s,t]^2$, with the sign that makes the coupling Hermitian, are nonnegative.
+\end{enumerate}
+The first response in $l_i$ equals the expectation under $\mathbb P$ of the increment of $K_i$ plus a first derivative of $\Phi_{n_*}$, up to an error $MN^{-40}$. For a partition of the cell, the sum over its intervals of the second responses equals the expectation of the matching sum of second order polynomials in the increments of $K$, $A$ or $C$ and the first and second derivatives of $\Phi_{n_*}$, up to an error $MN^{-40}\bigl(\sum_i|w_i|\bigr)^2$; for $K$ this is for weights $w_i\ge0$ and partitions of mesh at most $\frac12$. In these expressions the first derivatives are bounded by the increments of $\Delta_i$, which are at most $M\delta$ on the cell, and the second derivatives, summed over the partition, have row and column sums at most $M\delta$.
+\lean{FH.\allowbreak{}RQ.\allowbreak{}needWinU\_\allowbreak{}of\_\allowbreak{}stage,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}needExactU\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}D84P.\allowbreak{}ExactBounds,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}D84P.\allowbreak{}Identities,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}D84P.\allowbreak{}Probes,\allowbreak{}FH.\allowbreak{}C86Q.\allowbreak{}Exact,\allowbreak{}FH.\allowbreak{}W17.\allowbreak{}XR\_\allowbreak{}bounds}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}W17.\allowbreak{}XR\_\allowbreak{}bounds,\allowbreak{}FH.\allowbreak{}W17.\allowbreak{}jwin,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}D84P.\allowbreak{}gw\_\allowbreak{}interp,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}D84P.\allowbreak{}exact\_\allowbreak{}heat,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}D84P.\allowbreak{}heat\_\allowbreak{}nonneg,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}D84P.\allowbreak{}rectangle\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}L.\allowbreak{}Phys.\allowbreak{}exact\_\allowbreak{}b,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}needWinU\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}needJetU\_\allowbreak{}of}
+The response in one $l_i$ is $\tau$ times the Gibbs mean of $O_i$, up to the ratio in Lemma~H.7(c). Since $\|O_i\|\le2$ it is bounded. A second response is, up to the same ratio and the factor $\tau^2$, the integral over $[s,t]^2$ of $\Tr(e^{-(\beta-r)Y}Oe^{-rY}O)/\Tr e^{-\beta Y}$ with a Hermitian $O$. In an eigenbasis of $Y$, with Gibbs weights $g_i$ and energies $E_i$, convexity gives
+\[
+g_i\,e^{-r(E_j-E_i)}\le\bigl(1-\tfrac r\beta\bigr)g_i+\tfrac r\beta g_j\qquad(0\le r\le\beta).
+\]
+Hence the trace is at most $\langle O^2\rangle_2\le\|O\|^2$, which gives (b). The trace is a sum of nonnegative terms $g_ie^{-r(E_j-E_i)}|O_{ij}|^2$, which gives (c). The equality with path expectations is Lemma~H.7 for the family restricted to the intervals of a partition of the cell.
+\end{leanproof}
+
+\subsection{Zero sums, conservation and locality}
+
+\renewcommand{\thetheorem}{H.8}\begin{lemma}[zero sums]\label{H.8}
+Let the local data be Good and the constants in order.
+\begin{enumerate}[label=(\alph*),nosep]
+\item For each $A\ge0$ and $B$ there is $R_1$ such that for $R_0\ge R_1$, $\eps>0$, $3\sigma\le1$, even $L\ge4$ and every stage number $N\ge1$ with the earlier-stage hypothesis, for every family of probes of size $B$, every function $\Phi_a$, every retained history and every list of marks: if one slot of the jet of $\Phi_a$ is a density at sample time $t$, then the sum of its coefficients over the site of that slot is zero.
+\item At a call site, almost surely, on each cell $k$ and for every $g$ and $0\le s\le t\le1$,
+\[
+\sum_xg(x)\bigl(B_x(t)-B_x(s)\bigr)=\sum_{e=(z,j)}\bigl(g(z')-g(z)\bigr)\bigl(C_e(t)-C_e(s)\bigr).
+\]
+\end{enumerate}
+\lean{FH.\allowbreak{}V84K.\allowbreak{}zeroT,\allowbreak{}FH.\allowbreak{}V84K.\allowbreak{}ZeroT,\allowbreak{}RQ.\allowbreak{}H8bT,\allowbreak{}RQ.\allowbreak{}time\_\allowbreak{}inputT,\allowbreak{}FH.\allowbreak{}Q84M.\allowbreak{}ConservationAt,\allowbreak{}FH.\allowbreak{}Q84M.\allowbreak{}TimeInput}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}V84K.\allowbreak{}zeroT,\allowbreak{}FH.\allowbreak{}C86Z.\allowbreak{}stage\_\allowbreak{}law,\allowbreak{}FH.\allowbreak{}C86Z.\allowbreak{}Boundary,\allowbreak{}FH.\allowbreak{}C86Z.\allowbreak{}InnerLaw,\allowbreak{}RQ.\allowbreak{}stages,\allowbreak{}RQ.\allowbreak{}fibre\_\allowbreak{}carry,\allowbreak{}RQ.\allowbreak{}part\_\allowbreak{}conservesT,\allowbreak{}RQ.\allowbreak{}partO\_\allowbreak{}conserves,\allowbreak{}FH.\allowbreak{}C86P.\allowbreak{}Physical.\allowbreak{}frame\_\allowbreak{}conserves,\allowbreak{}FH.\allowbreak{}C86P.\allowbreak{}Physical.\allowbreak{}proxy\_\allowbreak{}wall,\allowbreak{}RQ.\allowbreak{}H8bT,\allowbreak{}RQ.\allowbreak{}time\_\allowbreak{}inputT,\allowbreak{}FH.\allowbreak{}C86Q.\allowbreak{}TT.\allowbreak{}time\_\allowbreak{}law,\allowbreak{}FH.\allowbreak{}C86Q.\allowbreak{}TT.\allowbreak{}C\_\allowbreak{}left,\allowbreak{}FH.\allowbreak{}C86Q.\allowbreak{}TT.\allowbreak{}left}
+(a) Add one constant to the strengths of all sites at one sample time. The total density in a block at this time, from the history and the marks inside, equals a quantity that is fixed by the data outside the block. So in each quotient that defines a new function the numerator and the denominator get the same factor, and the new function does not depend on the constant. Its derivative, which is the sum over sites, is zero. This is an induction over the stages for the recursion on the retained histories. At these histories its stages agree with those of the full recursion.
+
+(b) At a history the density changes only at events, and an event on $e$ moves density between $z$ and $z'$. This is the identity for the bare parts. For the corrections consider the first derivatives of the potential in the densities and in the displacements, and the difference of the two sides of the identity. This difference is zero for the integrand of each block, because the density at the wall of the block and the marks inside satisfy the bare identity. The recursion for the first derivatives keeps the difference zero at every stage. This is proved on the retained histories and carried to the full recursion by Lemma~H2.f. The result holds outside one null set for all $g$ and all $0\le s\le t\le1$ at once.
+
+The identity with $g=\delta_x$ also gives left limits of $B_x$ outside one null set, since the $C_e$ have left limits there. For $C_e$ this follows from the finite number of events and from Lemma~H.9, because $\varpi(h)\to0$ as $h\to0$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{H2.p}\begin{lemma}[locality]\label{H2.p}
+With $A$, $R_1$, $R_0$ and $N\ge1$ as in Lemma~H.8(a): at every retained history, a density coordinate at site $x$ with sample time in the closed cell $k$ does not occur in the jet of $\Phi_a$ unless the cell $(x,k)$ belongs to $X_a$. The same holds for an event coordinate whose slopes are carried near $(x,k)$.
+\lean{FH.\allowbreak{}V84K.\allowbreak{}denLoc,\allowbreak{}FH.\allowbreak{}V84K.\allowbreak{}DenLoc,\allowbreak{}FH.\allowbreak{}K9.\allowbreak{}evLoc,\allowbreak{}FH.\allowbreak{}K9.\allowbreak{}EvLoc}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}V84K.\allowbreak{}denLoc,\allowbreak{}FH.\allowbreak{}V84K.\allowbreak{}denLoc\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}K9.\allowbreak{}evLoc,\allowbreak{}FH.\allowbreak{}K9.\allowbreak{}evLoc\_\allowbreak{}of,\allowbreak{}RQ.\allowbreak{}fibre\_\allowbreak{}carry}
+The value of a new function depends only on the events and readouts in its support. This is an induction over the stages, since each quotient involves only one trial region. The cell $k$ is closed in the statement, so a sample time at an integer is covered by the statement for each of the two cells that contain it.
+\end{leanproof}
+
+\subsection{The clock modulus}
+
+\renewcommand{\thetheorem}{H2.q}\begin{definition}\label{H2.q}
+For $C_*,c_*>0$, $\delta_0\ge0$ and $0<h\le\frac12$,
+\[
+\varpi(h)=\mathbf 1\bigl[R_0\le|\log h|^{1/4}\bigr]\,h\,e^{C_*|\log h|^{3/4}}+\min\Bigl(\delta_0,\;C_*e^{-c_*|\log h|^{\nu/4}}\Bigr).
+\]
+\lean{FH.\allowbreak{}HR.\allowbreak{}varpi}
+\end{definition}
+
+\renewcommand{\thetheorem}{H.9}\begin{lemma}[clock modulus]\label{H.9}
+For $0<c<C_\beta$, $A\ge0$ and an admissible list of exponents there are functions $C_*(D_f,\Lambda,r_0,\eps_0)>0$ and $e(D_f,\Lambda,r_0,\eps_0,R_0)$ with $e\to0$ as $R_0\to\infty$, and a threshold, such that at every call site with $L\ge L_1$ the following holds. For every retained history, list of marks, cell $z$ of the prefix, link $i$, unit cell $k<J$, times $0\le s<t\le1$ with $t-s\le\frac12$, and every monotone partition of $[s,t]$: the sum over the intervals of the partition and over the three channels $a_i,l_i,z_i$ of the absolute first derivatives of $\sum_{a:\,z\in X_a}\Phi_a$ is at most $\varpi(t-s)$, with $c_*=\frac12$ and $\delta_0=e$.
+\lean{FH.\allowbreak{}B86.\allowbreak{}needH9U,\allowbreak{}FH.\allowbreak{}C86Q.\allowbreak{}Wire.\allowbreak{}NeedH9,\allowbreak{}FH.\allowbreak{}C86Q.\allowbreak{}Wire.\allowbreak{}H9T,\allowbreak{}FH.\allowbreak{}W13.\allowbreak{}Interface.\allowbreak{}oneEvent}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}B86.\allowbreak{}needH9U,\allowbreak{}FH.\allowbreak{}B86.\allowbreak{}needH9A,\allowbreak{}FH.\allowbreak{}B86S.\allowbreak{}needH9,\allowbreak{}FH.\allowbreak{}B86S.\allowbreak{}vary\_\allowbreak{}carried,\allowbreak{}FH.\allowbreak{}B86T.\allowbreak{}h12T,\allowbreak{}FH.\allowbreak{}B86T.\allowbreak{}h12,\allowbreak{}FH.\allowbreak{}B86D.\allowbreak{}mark\_\allowbreak{}total,\allowbreak{}FH.\allowbreak{}B86D.\allowbreak{}mark\_\allowbreak{}exp,\allowbreak{}FH.\allowbreak{}B86D.\allowbreak{}mark\_\allowbreak{}cell,\allowbreak{}FH.\allowbreak{}B86S.\allowbreak{}simp\_\allowbreak{}clock,\allowbreak{}FH.\allowbreak{}B86S.\allowbreak{}ker\_\allowbreak{}clock,\allowbreak{}FH.\allowbreak{}B86S.\allowbreak{}start\_\allowbreak{}lab,\allowbreak{}FH.\allowbreak{}B86T.\allowbreak{}trial\_\allowbreak{}leg,\allowbreak{}FH.\allowbreak{}B86T.\allowbreak{}clk\_\allowbreak{}step,\allowbreak{}FH.\allowbreak{}B86T.\allowbreak{}clk\_\allowbreak{}all,\allowbreak{}FH.\allowbreak{}B86T.\allowbreak{}clock,\allowbreak{}FH.\allowbreak{}B86T.\allowbreak{}h9e\_\allowbreak{}lim}
+All these derivatives are carried by the time set $I=(k+s,k+t]$. It is enough to bound, for one family of probes carried by a set $I$ inside a unit cell with $|I|=h$, the first derivatives summed over the functions that contain $z$.
+
+\emph{One marked free event.} In the crude kernel of a block of side $R$ the number of free events with time in $I$ has integral at most $e^{CR^3}h$. This is a bound for ordered times in a slab with one of them in $I$.
+
+\emph{One marked letter event.} The labels at stage $0$ are integrals over letter histories with a given footprint $Z$. With one marked letter event at a time in $I$ such an integral is at most $4|Z|e^{-\Lambda|Z|}h$, where the threshold of $\eps$ depends on $\Lambda$. For $I$ at distance at least $1$ from the origin of the periodic clock this is the backward recursion of Part A with one prescribed time. The density of that time is bounded uniformly in the decay rate, since $qe^{-q/2}\le1$. An integer rotation of the clock moves every other unit cell into this position and changes neither the measure nor the weights.
+
+\emph{One trial.} A new function is a quotient, and its denominator has the lower bound of Part C. The derivative of the quotient is bounded by $e^{CR_j^3}$ times the sum of $h$ (marked event in the block integral), the clock of the potential of the earlier stages, and the clock of the labels.
+
+\emph{All stages.} The new labels are of five kinds, and for each of them the derivative is again bounded in this way. If $\Lambda_jh$ bounds the clock at stage $j$, then the clock at the next stage is bounded by $\Lambda_{j+1}h$ with
+\[
+\Lambda_{j+1}=\Lambda_je^{CR_j^3},
+\]
+where $C$ does not depend on $R_0$. Since $R_j$ grows geometrically, $\Lambda_j\le e^{C'R_j^3}$.
+
+\emph{Choice of the bound.} The functions born at stage $j$ contribute at most $h$ times a power of $R_j$ times $e^{C'R_j^3}$. By Lemma~H.6 they also contribute at most the $j$th term of the series $\delta_{0,0}$. For the stages with $R_j\le|\log h|^{1/4}$ use the first bound. Their sum is at most $he^{C_*|\log h|^{3/4}}$, and there is no such stage if $R_0>|\log h|^{1/4}$. For the other stages use the second bound. Their sum is at most $\delta_{0,0}=e$. Since $R_j^\nu\ge|\log h|^{\nu/4}$ for these stages, it is also at most $C_*e^{-\frac12|\log h|^{\nu/4}}$.
+\end{leanproof}
+
+\subsection{Estimates for the clocks}
+
+\nolean{From here until the discretization only the path law, the responses of Lemma H2.o and the modulus of Lemma H.9 are used. The total variation of the correction on a full cell is at most $M\delta$ for each link.}
+
+\renewcommand{\thetheorem}{H.10}\begin{lemma}[first and second moments]\label{H.10}
+On a cell of a well formed path let the responses of Lemma~H2.o be given with constant $M\ge0$, error $\eta\le1$ and $\delta\le1$. Then
+\begin{enumerate}[label=(\alph*),nosep]
+\item $K_i$ is integrable and $\mathbb E[K_i(1)-K_i(0)]\le3M$ for every link $i$;
+\item for every partition of the cell, weights $w$ and $D=A$ or $C$,
+\[
+\sum_m\mathbb E\,X_{D,w}(t_m,t_{m+1})^2\le13M\sum_iw_i^2+M\eta\Bigl(\sum_i|w_i|\Bigr)^2 .
+\]
+\end{enumerate}
+\lean{FH.\allowbreak{}HR.\allowbreak{}D84P.\allowbreak{}first\_\allowbreak{}mean,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}D84P.\allowbreak{}signed\_\allowbreak{}test}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}HR.\allowbreak{}D84P.\allowbreak{}first\_\allowbreak{}mean,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}D84P.\allowbreak{}first\_\allowbreak{}mean\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}D84P.\allowbreak{}Identities.\allowbreak{}signed,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}D84P.\allowbreak{}ExactBounds.\allowbreak{}signed,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}D84P.\allowbreak{}signed\_\allowbreak{}test}
+(a) The first response in $l_i$ is $\mathbb E[K_i+d]$ plus an error, with $|d|\le\Delta_i(1)-\Delta_i(0)\le M\delta$. The response is at most $M$, and the two errors are at most $M$ each.
+
+(b) The slopes of $a$ and $z$ are imaginary. Therefore the second response on $[t_m,t_{m+1}]^2$ is
+\[
+-\mathbb E X_{D,w}^2+\mathbb E\sum_iw_i^2j_i+(\text{second derivative of the potential})+(\text{error}),
+\]
+where $j_i$ is the sum of the squares of the marks at the events of $i$, at most $4$ per event. The left side is nonnegative by Lemma~H2.o(c). Sum over $m$ and solve for the square. The event term is at most $4\cdot3M\sum w_i^2$ by (a). The second derivatives of the potential, summed over the partition, have row and column sums at most $M\delta$, so they give at most $M\sum w_i^2$ by the Schwarz inequality.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{H2.r}\begin{lemma}[supremum over intervals]\label{H2.r}
+Take a cell of a well formed path. Let $D=A$ or $C$, $\delta\le1$, $S\ge0$, $\rho\ge1$, $\eta\le N^{-40}$, and let $w$ have at most $S\rho^2$ nonzero entries. Assume the responses of Lemma~H2.o and the bound $\Delta_i(t)-\Delta_i(s)\le\varpi(t-s)$ almost surely on the dyadic intervals of the depth used below. Then there is a square-integrable $g\ge\sup_{0\le s\le t\le1}|X_{D,w}(s,t)|$ with
+\[
+\bigl(\mathbb E g^2\bigr)^{1/2}\le P\,\bigl(\log(2+\rho)\bigr)^{1+4/\nu}\Bigl(\sum_iw_i^2\Bigr)^{1/2},
+\]
+where $P$ depends only on $M,S,C_*,c_*,\nu$. In the application $S=50$.
+\lean{FH.\allowbreak{}HR.\allowbreak{}D84G.\allowbreak{}H16\_\allowbreak{}a,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}LawA.\allowbreak{}maxOn}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}HR.\allowbreak{}D84G.\allowbreak{}H16\_\allowbreak{}row,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}D84G.\allowbreak{}row\_\allowbreak{}of\_\allowbreak{}probes,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}D84G.\allowbreak{}RowTests.\allowbreak{}bound,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}D84G.\allowbreak{}clock\_\allowbreak{}mesh,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}D84G.\allowbreak{}grid\_\allowbreak{}prefix,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}D84G.\allowbreak{}dyadic\_\allowbreak{}prefix,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}D84G.\allowbreak{}fine\_\allowbreak{}variation,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}D84G.\allowbreak{}weighted\_\allowbreak{}of\_\allowbreak{}varpi}
+Let $d$ be the depth of a dyadic partition. An interval from $0$ to a point of the finest grid is a union of dyadic intervals with at most one of each length. By the Schwarz inequality the square of the increment over it is at most $(d+1)$ times the sum over the levels $j\le d$ of the squares of all increments at level $j$. By Lemma~H.10(b) one level has mean at most a constant times $\sum w_i^2$; the error $N^{-40}(\sum|w_i|)^2$ is negligible because there are $2N$ links. This gives the factor $d+1$ for the $L^2$ norm. An interval between two grid points is a difference of two such intervals.
+
+Inside a finest interval the increment of $X_{D,w}$ is at most $X_{2K+\Delta,|w|}$ of that interval. The second response in the rates and Lemma~H2.o(b) bound the sum over the $2^d$ intervals of the second moments of $X_{K,|w|}$ by a constant times
+\[
+\sum_iw_i^2+2^{-d}\Bigl(\sum_i|w_i|\Bigr)^2\le(1+S\rho^22^{-d})\sum_iw_i^2 .
+\]
+The second derivatives of the potential in this response are bounded as in Lemma~H.10(b), and the first derivatives by the part from $\Delta$. The part from $\Delta$ is at most $\varpi(2^{-d})\sum_i|w_i|$, with square at most $S\rho^2\varpi(2^{-d})^2\sum w_i^2$. Choose $d$ comparable to $(\log(2+\rho))^{4/\min(\nu,4)}$. Then $2^{-d}\rho^2$ and $\rho\,\varpi(2^{-d})$ are bounded, and $d$ is at most a constant times $(\log(2+\rho))^{1+4/\nu}$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{H.11}\begin{lemma}[the kernels]\label{H.11}
+Write $r=1+|z-x|_\infty$ for a link $i=(z,j)$ and a site $x$. For every integer $K\ge0$ there is $C$ such that for all even $L$, all admissible $(p,u)$, all links, all sites, the two positive coordinate unit vectors $e$, and all $\varrho\ge1$:
+\begin{enumerate}[label=(\alph*),nosep]
+\item $|f_i^>(x)|\le C r^{-1}(1+u^8r)^{-K}$ and $|f_i^>(x+e)-f_i^>(x)|\le Cr^{-2}(1+u^8r)^{-K}$;
+\item $\displaystyle\sum_{i:\ \varrho\le r<2\varrho}|f_{ix}-f_{i,x+e}|^2\le\bigl(C(\varrho^{-1}+u)(1+u^8\varrho)^{-K}\bigr)^2$;
+\item the same bound for the sum over links $e=(y,j)$ with $\varrho\le1+|z-y|_\infty<2\varrho$ of $|f_{iy'}-f_{iy}|^2$.
+\end{enumerate}
+For every real $q$ there are $K$ and $C$ such that for $0\le u\le\frac12$ and every $M$
+\[
+\sum_{k<M}(2^{-k}+u)(1+u^82^k)^{-K}\bigl(\log(2+2^k)\bigr)^q\le C .
+\]
+There is $C$ such that $\sum_i|f_{ix}-f_{iy}|^2\le C|x-y|_\infty^2$ for all admissible kernels and all sites $x,y$.
+\lean{FH.\allowbreak{}Q84.\allowbreak{}H\_\allowbreak{}11\_\allowbreak{}prof,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}H\_\allowbreak{}11}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}Q84.\allowbreak{}H\_\allowbreak{}11\_\allowbreak{}prof,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}grid\_\allowbreak{}endpoint,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}four\_\allowbreak{}telescope,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}countBands,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}smoothBands,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}S.\allowbreak{}smoothBands\_\allowbreak{}of\_\allowbreak{}cut,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}cut\_\allowbreak{}bound,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}largest\_\allowbreak{}phase,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}weighted\_\allowbreak{}size,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}combine\_\allowbreak{}sizes,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}decayBands,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}dyadic\_\allowbreak{}decay\_\allowbreak{}step,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}decayFull,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}pointwise\_\allowbreak{}of\_\allowbreak{}full,\allowbreak{}FH.\allowbreak{}HY.\allowbreak{}H\_\allowbreak{}11\_\allowbreak{}pt,\allowbreak{}FH.\allowbreak{}HY.\allowbreak{}step\_\allowbreak{}f,\allowbreak{}FH.\allowbreak{}HY.\allowbreak{}ann,\allowbreak{}FH.\allowbreak{}HY.\allowbreak{}h11\_\allowbreak{}dyadic,\allowbreak{}FH.\allowbreak{}HY.\allowbreak{}u\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}HY.\allowbreak{}tele\_\allowbreak{}path,\allowbreak{}FH.\allowbreak{}HY.\allowbreak{}h11\_\allowbreak{}last}
+(a) On the nonzero momenta of the torus the cutoff $\lambda$ is the fixed profile at a positive radius between $u^8$ and $1$. Start from radius $1$ and halve the radius until this one is reached; the last step is between comparable radii. This writes $1-\lambda$ as a finite sum of bands. In the top band the outer cutoff is the constant $1$. The band of radius $s$ contains at most $32s^2N$ momenta. In this band the $n$th difference of the summand in one momentum direction is at most a constant times $s^{-1}(2\pi/(Ls))^n$. For the difference of $f_i^>$ in $x$ the factor $s^{-1}$ is replaced by $1$. Summation by parts multiplies the Fourier sum by the $n$th power of a phase minus one, and for one of the two directions this phase differs from one by at least $4|z-x|_\infty/L$. So the band contributes at most a constant times $s(1+sr)^{-n}$ to $f_i^>$ and $s^2(1+sr)^{-n}$ to its difference. Take $n=K+3$. In $K$ of the factors use $s\ge u^8$. This gives $(1+u^8r)^{-K}$. With the other three factors the sum over the dyadic radii telescopes, and it is at most a constant times $r^{-1}$, respectively $r^{-2}$.
+
+(b), (c) The phase $\overline{\chi_p}$ changes by at most $u$ from a site to its neighbour in one direction, and an annulus contains at most $50\varrho^2$ links. The difference of $f_i^>$ gives the term $\varrho^{-1}$ and the phase gives the term $u$.
+
+For the dyadic sum take $K=1$. One has
+\[
+\frac{u}{1+u^82^k}\le2^{-k/8}.
+\]
+So for an integer $n\ge|q|$ the $k$th term is at most $2(k+2)^n2^{-k/8}$, and these numbers have a finite sum.
+
+For the last statement let first $y$ be a neighbour of $x$. Sum (b) over $\varrho=2^k$ and use the dyadic sum with $q=0$. For general $y$ go from $x$ to $y$ first in one coordinate direction and then in the other, and use the triangle inequality for the at most $2|x-y|_\infty$ steps.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{H.12}\begin{lemma}[oscillation]\label{H.12}
+There is $o>0$ depending only on $M,\nu,C_*,c_*$ such that for every admissible real kernel, all offsets and every cell of a path with the bound of Lemma~H2.r for $S=50$ and with Lemma~H.8(b):
+\begin{enumerate}[label=(\alph*),nosep]
+\item for all sites $x,y$ the supremum over $0\le s\le t\le1$ of $|X_{A,w}(s,t)|$ with $w_i=f_{ix}-f_{iy}$ has $L^2$ norm at most $o\,|x-y|_\infty$;
+\item for every link $i$ the supremum over $0\le s\le t\le1$ of $|R_i(t)-R_i(s)|$ has $L^2$ norm at most $\sqrt o$.
+\end{enumerate}
+\lean{FH.\allowbreak{}Q84.\allowbreak{}osc\_\allowbreak{}exists,\allowbreak{}FH.\allowbreak{}Q84M.\allowbreak{}H18Cell}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}Q84.\allowbreak{}osc\_\allowbreak{}exists,\allowbreak{}FH.\allowbreak{}Q84M.\allowbreak{}h18\_\allowbreak{}of\_\allowbreak{}H11,\allowbreak{}FH.\allowbreak{}Q84M.\allowbreak{}annular\_\allowbreak{}of\_\allowbreak{}H11,\allowbreak{}FH.\allowbreak{}Q84M.\allowbreak{}h18\_\allowbreak{}of\_\allowbreak{}annular,\allowbreak{}FH.\allowbreak{}Q84M.\allowbreak{}max\_\allowbreak{}of\_\allowbreak{}annular,\allowbreak{}FH.\allowbreak{}Q84M.\allowbreak{}walk\_\allowbreak{}X,\allowbreak{}FH.\allowbreak{}Q84M.\allowbreak{}Rt\_\allowbreak{}eq\_\allowbreak{}X,\allowbreak{}FH.\allowbreak{}Q84M.\allowbreak{}rational\_\allowbreak{}osc}
+(a) First let $y$ be a neighbour of $x$. Cut $w$ into the dyadic annuli $2^k\le r<2^{k+1}$ around $x$. An annulus contains at most $50\cdot4^k$ links. Lemma~H2.r and Lemma~H.11(b) bound its supremum by $(\log(2+2^k))^{1+4/\nu}(2^{-k}+u)(1+u^82^k)^{-K}$ times a constant, and the sum over $k$ is bounded by Lemma~H.11. For general $y$ add the bounds along a path from $x$ to $y$. (b) By Lemma~H.8(b), $R_i(t)-R_i(s)=X_{C,w}(s,t)$ with $w_e=f_{iy'}-f_{iy}$ for $e=(y,j)$. Use the annuli around $i$ and Lemma~H.11(c). If the conservation law is known at rational times only, right continuity of $B$ gives all times.
+\end{leanproof}
+
+\subsection{Discrete third and fourth derivatives}
+
+\renewcommand{\thetheorem}{H2.s}\begin{definition}[bins]\label{H2.s}
+Let $m\ge1$ and divide the time circle into $m^2$ equal bins. An event coordinate restricted to bin $k$ is an event slot. The density that belongs to it is sampled at the left end of the bin moved by $+J/m$ or by $-J/m$. In the third derivative the two densities of the event are moved with independent signs, the second one by $\pm J/(2m)$ so that the two times differ; in the fourth derivative each of the two events has its own density and sign. $\operatorname{Av}$ is the average over the four choices of signs. Then
+\[
+\begin{aligned}
+\mathcal D_3(m)&=\frac1{Z_{\rm eff}}\operatorname{Av}\sum_e\sum_k\partial_{l_{e,k}}(\partial_{v}-d_e)(\partial_{v'}-d_e)\,\mathcal Z^{\rm eff},\\
+\mathcal D_4(m)&=\frac1{Z_{\rm eff}}\operatorname{Av}\sum_{e,e'}\sum_{k,l}\partial_{a_{e,k}}(\partial_v-d_e)\,\partial_{a_{e',l}}(\partial_{v'}-d_{e'})\,\mathcal Z^{\rm eff},
+\end{aligned}
+\]
+where $\partial_v$ is the derivative in the direction $x\mapsto f_{ex}$ of the densities at the sample time, and the last $\partial_{v'}$ uses the row $f_{e'x}$.
+\lean{FH.\allowbreak{}V84S.\allowbreak{}disc3,\allowbreak{}FH.\allowbreak{}V84S.\allowbreak{}disc4,\allowbreak{}FH.\allowbreak{}V84S.\allowbreak{}avB,\allowbreak{}FH.\allowbreak{}V84S.\allowbreak{}u3,\allowbreak{}FH.\allowbreak{}V84S.\allowbreak{}u4}
+\end{definition}
+
+\renewcommand{\thetheorem}{H2.t}\begin{lemma}[comparison with matrices]\label{H2.t}
+Let $\varrho_Z=\Tr e^{-\beta Y}/Z_{\rm eff}$ and
+\[
+\mathcal E_3=\beta\sum_e\Bigl\langle\tfrac14\bigl(W_e^2O_e+2W_eO_eW_e+O_eW_e^2\bigr)\Bigr\rangle_2 .
+\]
+Assume the bounds of Lemma~H.7 with $\eta$ in place of $N^{-40}$, and $|f_{ex}|,|d_e|\le K$ with $K\ge1$. For every $\gamma>0$ and all large $m$
+\[
+|\operatorname{Re}\mathcal D_3(m)-\varrho_Z\mathcal E_3|\le2NK^2\eta+\gamma,\qquad
+|\operatorname{Re}\mathcal D_4(m)-\varrho_Z\,\beta\chi_{F(W)}|\le(2N)^2K^2\eta+\gamma .
+\]
+With $K=N^5$ and $\eta=N^{-40}$ the terms with $\eta$ are at most $2N^{-29}$ and $4N^{-28}$.
+\lean{FH.\allowbreak{}V84KF.\allowbreak{}close3,\allowbreak{}FH.\allowbreak{}V84KF.\allowbreak{}close4,\allowbreak{}FH.\allowbreak{}V84.\allowbreak{}third,\allowbreak{}FH.\allowbreak{}V84.\allowbreak{}tri}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}V84KF.\allowbreak{}close3,\allowbreak{}FH.\allowbreak{}V84KF.\allowbreak{}close4,\allowbreak{}FH.\allowbreak{}V84S.\allowbreak{}exact3,\allowbreak{}FH.\allowbreak{}V84S.\allowbreak{}exact4,\allowbreak{}FH.\allowbreak{}V84S.\allowbreak{}three\_\allowbreak{}lim,\allowbreak{}FH.\allowbreak{}V84S.\allowbreak{}four\_\allowbreak{}lim,\allowbreak{}FH.\allowbreak{}V84KF.\allowbreak{}res3,\allowbreak{}FH.\allowbreak{}V84KF.\allowbreak{}res4}
+Replace $\mathcal Z^{\rm eff}$ by $\mathcal Z^{\rm ex}$. By Lemma~H.7(b), summed over the bins, the error for one link, or one pair of links, is at most $K^2\eta$. The number of links is $2N$. The exact expression is a Riemann sum of time-ordered traces. As $m\to\infty$ the shift $J/m$ tends to zero, but it is larger than the bin length $J/m^2$. So the sign decides whether the density stands before or after the event. In the third derivative the four choices give $W^2O$, $WOW$, $WOW$ and $OW^2$. In the fourth derivative the average over the sign of an event gives $\frac12(W_eJ_e+J_eW_e)$. The two events then give $\beta\chi_{F(W)}$ because the trace depends only on the time difference.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{H2.u}\begin{lemma}[the exact third derivative]\label{H2.u}
+If $|f_{ex}|\le F$ for all $e,x$, then $|\mathcal E_3|\le C_3(F)\,\mathcal M$ with $C_3(F)=2(2+12F)$ and
+\[
+\mathcal M=N\beta+\beta\sum_e\langle W_e^2\rangle_2 .
+\]
+\lean{FH.\allowbreak{}V84.\allowbreak{}third\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}V84.\allowbreak{}triC,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}MM}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}V84.\allowbreak{}third\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}HY.\allowbreak{}dbl,\allowbreak{}FH.\allowbreak{}V84.\allowbreak{}tri\_\allowbreak{}eq,\allowbreak{}FH.\allowbreak{}V84.\allowbreak{}field\_\allowbreak{}brk,\allowbreak{}FH.\allowbreak{}V84.\allowbreak{}brk\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}V84.\allowbreak{}tri\_\allowbreak{}bound}
+For Hermitian $W$ and $O$,
+\[
+W^2O+2WOW+OW^2=4WOW+[W,[W,O]] .
+\]
+The first term gives $|\langle WOW\rangle_2|\le\|O\|\langle W^2\rangle_2\le2\langle W^2\rangle_2$. The matrix $O_e$ acts on the two ends of the link only and $W_e$ is diagonal, so $[W_e,O_e]$ contains only the two values of $f_e$ at the ends and its norm is at most a multiple of $F$. The double commutator is $W_e[W_e,O_e]-[W_e,O_e]W_e$, and by the Schwarz inequality its mean is at most a multiple of $F\langle W_e^2\rangle_2^{1/2}\le F(1+\langle W_e^2\rangle_2)$. Sum over the $2N$ links.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{H2.v}\begin{lemma}[expansion into items]\label{H2.v}
+Fix signs, links $e,e'$, bins $k,l$ and a history. Assume the bounds of Lemma~H.7 at the parameter point, and that all items are integrable. In the slots $0,1,2,3$ put $a_{e,k}$, the density with row $f_e$, $a_{e',l}$ and the density with row $f_{e'}$. Let $u_S$ be the coefficients of $\Phi_{n_*}$ in these slots, and let $\mathsf A,\mathsf A'$ be the sums of the slopes of the events in the bins plus $u_0$, respectively $u_2$. Let $\mathsf R,\mathsf R'$ be the density readouts plus $u_1-d_e$, respectively $u_3-d_{e'}$. Let $\mathsf{AA}=-\sum(\text{slope of }a_{e,k})(\text{slope of }a_{e',l})+u_{02}$, where the sum is over single events, each taken with its two slopes. Then the integrand of the fourth derivative is
+\[
+(\mathsf R\mathsf A+u_{01})(\mathsf R'\mathsf A'+u_{23})+\sum_{n=0}^{10}I_n,
+\]
+where
+\begin{center}
+\begin{tabular}{rlrlrl}\toprule
+$n$&$I_n$&$n$&$I_n$&$n$&$I_n$\\\midrule
+0&$\mathsf{AA}\,\mathsf R\mathsf R'$&4&$\mathsf{AA}\,u_{13}$&8&$u_{013}\mathsf A'$\\
+1&$u_{13}\mathsf A\mathsf A'$&5&$u_{03}u_{12}$&9&$u_{123}\mathsf A$\\
+2&$u_{03}\mathsf R\mathsf A'$&6&$u_{012}\mathsf R'$&10&$u_{0123}$\\
+3&$u_{12}\mathsf A\mathsf R'$&7&$u_{023}\mathsf R$&&\\\bottomrule
+\end{tabular}
+\end{center}
+Let $T_n(m)$ be the real part of the average over the signs of the sum over $e,e',k,l$ of $\mathbb E I_n$. There is a function $S_m$ of the history with $\operatorname{Re}S_m=0$ and
+\[
+\operatorname{Re}\mathcal D_4(m)=\mathbb E\operatorname{Re}S_m^2+\sum_{n=0}^{10}T_n(m).
+\]
+\lean{FH.\allowbreak{}V84Z.\allowbreak{}item,\allowbreak{}FH.\allowbreak{}V84Z.\allowbreak{}fourth\_\allowbreak{}terms,\allowbreak{}FH.\allowbreak{}V84S.\allowbreak{}T4,\allowbreak{}FH.\allowbreak{}V84KF.\allowbreak{}split4,\allowbreak{}FH.\allowbreak{}V84S.\allowbreak{}X4\_\allowbreak{}im}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}V84Z.\allowbreak{}fourth\_\allowbreak{}terms,\allowbreak{}FH.\allowbreak{}V84Z.\allowbreak{}table,\allowbreak{}FH.\allowbreak{}V84KF.\allowbreak{}split4,\allowbreak{}FH.\allowbreak{}V84S.\allowbreak{}X4\_\allowbreak{}im}
+The fourth derivative of $e^\Phi$ times the primary factors is a sum over the fifteen partitions of four slots. Four of them do not join $\{0,1\}$ to $\{2,3\}$, and they give the product. The others are collected in the eleven items. Each factor of the product depends on one event and one sign. So the sum over links, bins and signs factorizes into the square of one function $S_m$. Under complex conjugation the slopes of $a$ change sign and the densities do not. Hence every coefficient with one $a$ slot is imaginary, and $S_m$ is imaginary.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{H2.w}\begin{definition}[joining terms on the path]\label{H2.w}
+Number the unit cells of a link by $\zeta=(i,k)$. Let the \emph{costs} be a list of nonnegative numbers; the ones called density, current, product, primitive and linked are used here. On the path $\omega\mapsto(K,A,C,\Delta,B)$, with the book of Definition~H2.k, call
+\[
+\mathcal A=\sum_i\mathbb E\sum_{\text{events of }i\text{ at }t}R_i^{\rm mid}(t)^2
+\]
+the \emph{bare square}, and call the same sum with the factor $(\text{mark})^2$ in front of $R_i^{\rm mid}(t)^2$ the \emph{bare term}. All marks have modulus at most two. A list of real numbers $x_0,\dots,x_{10}$ has the \emph{required form} if the squares are integrable and each $x_n$ is the expectation of a sum over functions of the potential of terms of the following kind. In $x_n$ with $n\ne4,5$, apart from the bare term in $x_0$, all slots of one term lie in the support $X_a$ of one function $\Phi_a$.
+\begin{itemize}[nosep]
+\item[$x_0$:] bare term plus two $a$ slots with coefficient at most $(\text{linked})f_a$ and a factor $R$ for each;
+\item[$x_1$:] two density slots, both centred at one site $c_a$ of $X_a$, each paired with an increment of $A$; total coefficient at most $(\text{primitive})f_a$;
+\item[$x_2,x_3$:] one $R$ and one centred density slot paired with an increment of $A$; coefficient as before;
+\item[$x_4$:] two density slots in one function, each with zero sum over the sites, with cost density; and either the events of one link, with factor at most $4(K_i(1)-K_i(0))$, or two $a$ slots in the support of a second function, with cost current;
+\item[$x_5$:] a product over two functions $\Phi_a,\Phi_b$, each with one $a$ slot and one density slot with zero sum over the sites, the density slot of each being at the time of the other's event; cost product;
+\item[$x_6,x_7$:] two $a$ slots, one factor $R$ and one density slot with its row; cost linked;
+\item[$x_8,x_9$:] one centred density slot paired with an increment of $A$, one $a$ slot with its density slot; cost primitive;
+\item[$x_{10}$:] all four slots in one function; cost linked.
+\end{itemize}
+In $x_4$ and $x_5$ a density slot may sit in the cell of its event or in one of the two neighbouring cells.
+\lean{FH.\allowbreak{}J86D.\allowbreak{}Join.\allowbreak{}Costs,\allowbreak{}FH.\allowbreak{}J86D.\allowbreak{}Join.\allowbreak{}Parts,\allowbreak{}FH.\allowbreak{}J86S.\allowbreak{}Events.\allowbreak{}A,\allowbreak{}FH.\allowbreak{}J86S.\allowbreak{}Events.\allowbreak{}bare,\allowbreak{}FH.\allowbreak{}J86M.\allowbreak{}Identified,\allowbreak{}FH.\allowbreak{}J86D.\allowbreak{}Join.\allowbreak{}Fifth,\allowbreak{}FH.\allowbreak{}J86D.\allowbreak{}Join.\allowbreak{}Sixth,\allowbreak{}FH.\allowbreak{}J86.\allowbreak{}E.\allowbreak{}AACorr,\allowbreak{}FH.\allowbreak{}J86S.\allowbreak{}Connected.\allowbreak{}Valid,\allowbreak{}FH.\allowbreak{}J86.\allowbreak{}E.\allowbreak{}nearby}
+\end{definition}
+
+\renewcommand{\thetheorem}{H2.x}\begin{definition}[clauses and items]\label{H2.x}
+The \emph{third clause} says: for every $\gamma>0$ there are arbitrarily large $m$, and correction terms as in (i)--(iv), with
+\[
+\mathcal A+\text{(i)}+\text{(ii)}+\text{(iii)}+\text{(iv)}\le\operatorname{Re}\mathcal D_3(m)+\gamma .
+\]
+In (i), (ii) and (iv) all slots of one term lie in the support of one function $\Phi_a$, with coefficient at most the cost linked times $f_a$. The costs in (iii) are density and current. The terms are: (i) is an $l$ slot with two factors $R$; (ii) is an $l$ slot and a density slot with one factor $R$; (iii) is the sum of two parts, in which two density slots with zero sums over the sites are joined to an event of the link, respectively to an $l$ slot of a second function, and a density slot may sit in the cell of the event or in one of the two neighbouring cells; (iv) is an $l$ slot and two density slots of the same function. The \emph{fourth clause} says: for every $\gamma>0$ there are arbitrarily large $m$ and numbers $x_n$ of the required form with $\sum_nT_n(m)\le\sum_nx_n+\gamma$. \emph{Item $n$} says: for every $\gamma>0$ and all large $m$ divisible by $J$ there is an $x_n$ of the required form with $T_n(m)\le x_n+\gamma$. A statement of this kind \emph{holds at the call sites} if there are a number $k_0(D_f,\Lambda,r_0,\eps_0)$ and a threshold, chosen before $R_0$, such that it holds at every call site with $L\ge L_1$ for every book from Lemma~H.6 with $B=8$, every admissible real kernel, all $|d_e|\le N^5$ and all costs for which the five numbers named in Definition~H2.w are at least $k_0$, whenever the conclusions of Lemmas~H.9 and H2.o hold.
+\lean{FH.\allowbreak{}V84K.\allowbreak{}Clause3,\allowbreak{}FH.\allowbreak{}V84K.\allowbreak{}Clause4,\allowbreak{}FH.\allowbreak{}V84K.\allowbreak{}Reach,\allowbreak{}FH.\allowbreak{}V84K.\allowbreak{}Item1,\allowbreak{}FH.\allowbreak{}V84KW.\allowbreak{}NeedAt,\allowbreak{}FH.\allowbreak{}V84KW.\allowbreak{}Big,\allowbreak{}FH.\allowbreak{}J86S.\allowbreak{}Rates.\allowbreak{}Valid,\allowbreak{}FH.\allowbreak{}J86S.\allowbreak{}Third.\allowbreak{}Valid}
+\end{definition}
+
+\nolean{The clauses separate the two sides of the argument. On one side stands a finite discrete derivative of the path expansion. On the other side stands a list of terms to which the summation estimates of the next subsection apply. Only upper bounds are needed, and an error may be absorbed in the number gamma, which is chosen after everything else.}
+
+\subsection{The third clause}
+
+\renewcommand{\thetheorem}{H2.y}\begin{proposition}\label{H2.y}
+For Good local data the third clause holds at the call sites.
+\lean{FH.\allowbreak{}K9.\allowbreak{}c3,\allowbreak{}FH.\allowbreak{}V84KW.\allowbreak{}C3}
+\end{proposition}
+\begin{leanproof}{FH.\allowbreak{}K9.\allowbreak{}c3,\allowbreak{}FH.\allowbreak{}K9.\allowbreak{}reg3,\allowbreak{}FH.\allowbreak{}V84KC.\allowbreak{}c3\_\allowbreak{}lift,\allowbreak{}FH.\allowbreak{}K9.\allowbreak{}clause3,\allowbreak{}FH.\allowbreak{}V84Z.\allowbreak{}third\_\allowbreak{}terms,\allowbreak{}FH.\allowbreak{}K9.\allowbreak{}T3\_\allowbreak{}eq,\allowbreak{}FH.\allowbreak{}K9.\allowbreak{}split,\allowbreak{}FH.\allowbreak{}V84KC.\allowbreak{}c3int\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}V84KB.\allowbreak{}bz\_\allowbreak{}int,\allowbreak{}FH.\allowbreak{}K8.\allowbreak{}hR,\allowbreak{}FH.\allowbreak{}K8.\allowbreak{}hX,\allowbreak{}FH.\allowbreak{}K8.\allowbreak{}hZ,\allowbreak{}FH.\allowbreak{}K9.\allowbreak{}osc,\allowbreak{}FH.\allowbreak{}K9.\allowbreak{}ends,\allowbreak{}FH.\allowbreak{}K8.\allowbreak{}er\_\allowbreak{}mean}
+With slot $0$ for $l$ and slots $1,3$ for the densities, the integrand of $\mathcal D_3(m)$ is
+\[
+(\mathsf A+u_0)\mathsf R\mathsf R'+u_{01}\mathsf R'+u_{03}\mathsf R+(\mathsf A+u_0)u_{13}+u_{013},
+\]
+where $\mathsf A$ is now the number of events of the link in the bin. Take $m$ divisible by $J$, so that each bin lies in one unit cell.
+
+The term $\mathsf A\mathsf R\mathsf R'$ is a sum over events. At an event at time $t$ the densities are sampled at distance about $J/m$ before or after $t$. The four signs give the products of the left and right limits of $R_i$, and their average is $R_i^{\rm mid}(t)^2$. The readouts are bounded on the retained histories by a number that does not depend on $m$. So the integrand is at most a constant times one plus the number of free events, which is integrable under $\mathbb P$. By dominated convergence the bare term tends to $\mathcal A$.
+
+The terms $u_0\mathsf R\mathsf R'$, $u_{01}\mathsf R'+u_{03}\mathsf R$ and $u_{013}$ are sums over $\Phi_a$. By Lemma~H2.p each slot lies in $X_a$, except when a shifted sample time has left the cell of the event. Move such a time back to the end of the cell. At almost every history $B_x$ is right continuous and has left limits at the ends of the cells, so this changes the readouts by an amount which tends to zero as $m\to\infty$, uniformly in the bins. The error is also bounded by a constant. By dominated convergence its expectation tends to zero. The main parts are (i), (ii) and (iv). The coefficients are bounded by $f_a$ from Lemma~H.6. The term $(\mathsf A+u_0)u_{13}$ is (iii). In it the two density slots have zero sums over the sites by Lemma~H.8(a), and no sample time has to be moved: each density slot lies in the cell of the event or in a neighbouring cell.
+\end{leanproof}
+
+\subsection{The eleven items of the fourth clause}
+
+\renewcommand{\thetheorem}{H2.z}\begin{proposition}\label{H2.z}
+For Good local data the fourth clause holds at the call sites.
+\lean{FH.\allowbreak{}V84KB.\allowbreak{}c4\_\allowbreak{}left,\allowbreak{}FH.\allowbreak{}V84KW.\allowbreak{}C4,\allowbreak{}FH.\allowbreak{}V84KW.\allowbreak{}c4\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}V84K.\allowbreak{}clause4\_\allowbreak{}of}
+\end{proposition}
+\begin{leanproof}{FH.\allowbreak{}V84KW.\allowbreak{}c4\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}V84K.\allowbreak{}clause4\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}V84K.\allowbreak{}sum11,\allowbreak{}FH.\allowbreak{}V84KB.\allowbreak{}c4\_\allowbreak{}left,\allowbreak{}FH.\allowbreak{}R20.\allowbreak{}full,\allowbreak{}FH.\allowbreak{}R22.\allowbreak{}full,\allowbreak{}FH.\allowbreak{}R23.\allowbreak{}full,\allowbreak{}FH.\allowbreak{}W19.\allowbreak{}full4}
+It is enough to prove the eleven items and the integrability of the bare squares. Apply each item with $\gamma/11$ and add. All items hold for large $m$ divisible by $J$, so they hold for one common $m$. The first of the cited implications takes the items $1,2,3,8,9$ as hypotheses. All items are proved in the lemmas that follow.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{H2.aa}\begin{lemma}[items 0, 6, 7]\label{H2.aa}
+The bare squares are integrable and the bare sums are measurable. Items $0$, $6$ and $7$ hold at the call sites.
+\lean{FH.\allowbreak{}V84KB.\allowbreak{}sb,\allowbreak{}FH.\allowbreak{}V84KB.\allowbreak{}s0,\allowbreak{}FH.\allowbreak{}I7.\allowbreak{}s6,\allowbreak{}FH.\allowbreak{}I7.\allowbreak{}s7}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}V84KB.\allowbreak{}sb,\allowbreak{}FH.\allowbreak{}V84KB.\allowbreak{}itemB\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}V84KB.\allowbreak{}s0,\allowbreak{}FH.\allowbreak{}V84KB.\allowbreak{}item0\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}V84KB.\allowbreak{}i4\_\allowbreak{}zero,\allowbreak{}FH.\allowbreak{}V84KB.\allowbreak{}bz\_\allowbreak{}int,\allowbreak{}FH.\allowbreak{}I7.\allowbreak{}s6,\allowbreak{}FH.\allowbreak{}I7.\allowbreak{}item6\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}I7.\allowbreak{}i4\_\allowbreak{}six,\allowbreak{}FH.\allowbreak{}I7.\allowbreak{}s7,\allowbreak{}FH.\allowbreak{}I6.\allowbreak{}item\_\allowbreak{}76}
+For item $0$ write $\mathsf{AA}=\sum(\text{mark})^2+u_{02}$; the sign is positive since the slopes are imaginary. A free event lies on one link and in one bin, so the first part is present only for $e=e'$ and $k=l$. It tends to the bare term as in Proposition~H2.y. The second part has two $a$ slots of one $\Phi_a$ and two readouts; move the readouts into the cells of their events. For item $6$ the function $\Phi_a$ carries the slots $0,1,2$, and only the readout $\mathsf R'$ has to be moved. The errors tend to zero by dominated convergence, as in Proposition~H2.y. Item $7$ follows from item $6$ by exchanging the two pairs of slots $(0,1)$ and $(2,3)$, which leaves the average over the signs unchanged.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{H2.ab}\begin{lemma}[item 1]\label{H2.ab}
+Item $1$ holds at the call sites. For given data the only condition on the costs is that the cost primitive is at least $1$.
+\lean{FH.\allowbreak{}RQ.\allowbreak{}VV.\allowbreak{}s1,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}VV.\allowbreak{}item1,\allowbreak{}FH.\allowbreak{}V84KW.\allowbreak{}S1}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}RQ.\allowbreak{}VV.\allowbreak{}s1,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}VV.\allowbreak{}item1,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}VV.\allowbreak{}item1\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}VV.\allowbreak{}i4\_\allowbreak{}one,\allowbreak{}FH.\allowbreak{}I1.\allowbreak{}relates,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}VV.\allowbreak{}regroup,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}VV.\allowbreak{}cell\_\allowbreak{}sum,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}VV.\allowbreak{}S\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}I1.\allowbreak{}den\_\allowbreak{}den,\allowbreak{}FH.\allowbreak{}I6.\allowbreak{}rep\_\allowbreak{}of\_\allowbreak{}controls,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}VV.\allowbreak{}V\_\allowbreak{}rep,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}VV.\allowbreak{}cent,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}VV.\allowbreak{}rest\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}I1.\allowbreak{}part\_\allowbreak{}all,\allowbreak{}FH.\allowbreak{}I1.\allowbreak{}part\_\allowbreak{}edge,\allowbreak{}FH.\allowbreak{}I1.\allowbreak{}Se\_\allowbreak{}zero,\allowbreak{}FH.\allowbreak{}I1.\allowbreak{}Se\_\allowbreak{}dom,\allowbreak{}FH.\allowbreak{}I1.\allowbreak{}dct,\allowbreak{}FH.\allowbreak{}K8.\allowbreak{}law\_\allowbreak{}four,\allowbreak{}FH.\allowbreak{}V84KW.\allowbreak{}needAt\_\allowbreak{}ofH,\allowbreak{}FH.\allowbreak{}V84KW.\allowbreak{}NeedAt.\allowbreak{}mono}
+In $u_{13}\mathsf A\mathsf A'$ each factor $\mathsf A$ is $i$ times the increment of $A_e$ over the bin, bare marks and first derivative together. Write $u_{13}$ as a sum over the functions $\Phi_a$. By Lemma~H.8(a) the coefficients have zero sums over both sites, so both rows may be centred at a site $c$ of $X_a$. With $\theta_k$ the sample time of the bin $k$, the sum over the links and bins is
+\[
+-\sum_a\sum_{x,y}\sum_{k,l}\bigl(\partial_{x,\theta_k}\partial_{y,\theta_l}\Phi_a\bigr)\Bigl(\sum_e(f_{ex}-f_{ec})\,\delta_kA_e\Bigr)\Bigl(\sum_{e'}(f_{e'y}-f_{e'c})\,\delta_lA_{e'}\Bigr).
+\]
+Split the bins by their unit cell, and according to whether the sample time lies in this cell, below it or above it. In each part the sample times are ordered as the bins. So the sum of the increments over the bins whose sample time lies in an interval is again an increment over an interval. Let $b$ and $b'$ be bounds of these sums for the two centred currents.
+
+The coefficients of $\Phi_a$ depend linearly on the readouts. Hence a sum over sample times with real weights is one coefficient for a combined readout, and the size of this readout is the largest sum of the weights over an interval. By Lemma~H.6 the double sum over $k,l$ is at most $bb'f_a$. The number of bins does not enter. In the inner part, where both sample times lie in the cells of their bins, this holds for all bounds $b,b'$ of the increments of the two centred currents over intervals of the cell. A number with this property is a combination of products of two such increments with total coefficient at most $f_a$. This is the representation asked for in $x_1$.
+
+In the other parts at least one sum runs over bins within $J/m$ of an end of the cell. For it one can take as $b$ a constant times the number of events close to the ends plus a term from the modulus of Lemma~H.9. Outside a null set this tends to zero as $m\to\infty$. The other factor is at most a constant times one plus the number of events. The product is dominated by a constant times the fourth power of one plus the number of events, which is integrable. By dominated convergence the expectation of these parts tends to zero. This is where the modulus is needed for each history.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{H2.ac}\begin{lemma}[items 2 and 3]\label{H2.ac}
+Item $2$ holds at the call sites, and $T_3(m)=T_2(m)$ for every $m\ge1$. Hence item $3$ holds.
+\lean{FH.\allowbreak{}I1.\allowbreak{}sav2,\allowbreak{}FH.\allowbreak{}I1.\allowbreak{}itemAV2,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}Swap.\allowbreak{}T4\_\allowbreak{}32,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}sav3\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}V84KW.\allowbreak{}SAV}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}I1.\allowbreak{}sav2,\allowbreak{}FH.\allowbreak{}I1.\allowbreak{}itemAV2,\allowbreak{}FH.\allowbreak{}I1.\allowbreak{}itemAV2\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}I1.\allowbreak{}i4\_\allowbreak{}two,\allowbreak{}FH.\allowbreak{}I1.\allowbreak{}ZA\_\allowbreak{}rep,\allowbreak{}FH.\allowbreak{}I1.\allowbreak{}EA\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}I1.\allowbreak{}ev\_\allowbreak{}den,\allowbreak{}FH.\allowbreak{}I1.\allowbreak{}den\_\allowbreak{}den,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}Swap.\allowbreak{}T4\_\allowbreak{}32,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}Swap.\allowbreak{}av\_\allowbreak{}32,\allowbreak{}FH.\allowbreak{}RQ.\allowbreak{}sav3\_\allowbreak{}of}
+In $u_{03}\mathsf R\mathsf A'$ the function $\Phi_a$ has the slots $a_e$ and the density of the other event. The current $\mathsf A'$ is paired with that density slot and is treated as in Lemma~H2.ab. The factor $\mathsf R$ sits at the event $e$ and is moved into its cell. Take real weights on the sample times whose sum over every interval is at most $b$ in modulus. Contract the density slot with them. The sum over the event bins of the absolute values of the results is at most $b\,f_a$. So again the number of bins does not enter. The error is the sum of the edge parts and of the change of $\mathsf R$, and tends to zero. For item $3$ exchange the slots $(0,1)$ with $(2,3)$, together with the links, the bins and the signs. This maps $I_3$ to $I_2$. The coefficients of the jet are symmetric under the exchange, and so are the averages.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{H2.ad}\begin{lemma}[items 4, 5, 10]\label{H2.ad}
+Items $4$, $5$ and $10$ hold at the call sites. For $m\ge J$ divisible by $J$ the numbers $T_4(m)$ and $T_5(m)$ are themselves of the required form, and so is $T_{10}(m)$ for every $m\ge1$ divisible by $J$.
+\lean{FH.\allowbreak{}I4.\allowbreak{}s4,\allowbreak{}FH.\allowbreak{}I4.\allowbreak{}s5,\allowbreak{}FH.\allowbreak{}V84KW.\allowbreak{}s10,\allowbreak{}FH.\allowbreak{}K8.\allowbreak{}item10}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}I4.\allowbreak{}s4,\allowbreak{}FH.\allowbreak{}I4.\allowbreak{}item4\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}I4.\allowbreak{}four\_\allowbreak{}eq,\allowbreak{}FH.\allowbreak{}I4.\allowbreak{}i4\_\allowbreak{}four,\allowbreak{}FH.\allowbreak{}I4.\allowbreak{}s5,\allowbreak{}FH.\allowbreak{}I4.\allowbreak{}item5\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}I4.\allowbreak{}five\_\allowbreak{}eq,\allowbreak{}FH.\allowbreak{}I4.\allowbreak{}i4\_\allowbreak{}five,\allowbreak{}FH.\allowbreak{}I4.\allowbreak{}gg\_\allowbreak{}valid,\allowbreak{}FH.\allowbreak{}V84KW.\allowbreak{}s10,\allowbreak{}FH.\allowbreak{}K8.\allowbreak{}item10\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}K8.\allowbreak{}ten\_\allowbreak{}eq}
+No $\mathsf R$ and no single $\mathsf A$ occurs in these items, so no limit is needed. Group the bins by unit cells. If $m\ge J$, the shift $J/m$ is at most one, and a sample time lies in the cell of its bin or in a neighbouring cell. This is the reason for the three shifts in Definition~H2.w. In item $4$ the event part of $\mathsf{AA}$ gives at most $4K_i$ and the part $u_{02}$ gives two $a$ slots; $u_{13}$ has both density slots in one function, each with zero sum over the sites by Lemma~H.8(a). In item $5$ each function has one $a$ slot and one density slot, and the density slot of each is sampled at the shifted time of the bin of the other's event. In item $10$ all slots are in one function. The bounds of the coefficients are those of Lemma~H.6, and the locality is Lemma~H2.p.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{H2.ae}\begin{lemma}[items 8 and 9]\label{H2.ae}
+Item $8$ holds at the call sites, and $T_9(m)=T_8(m)$ for every $m\ge1$. Hence item $9$ holds.
+\lean{FH.\allowbreak{}I6.\allowbreak{}s8,\allowbreak{}FH.\allowbreak{}I6.\allowbreak{}reg8,\allowbreak{}FH.\allowbreak{}I6.\allowbreak{}T4\_\allowbreak{}98,\allowbreak{}FH.\allowbreak{}W19.\allowbreak{}savv\_\allowbreak{}98,\allowbreak{}FH.\allowbreak{}V84KW.\allowbreak{}SAVV}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}I6.\allowbreak{}s8,\allowbreak{}FH.\allowbreak{}I6.\allowbreak{}reg8,\allowbreak{}FH.\allowbreak{}I6.\allowbreak{}item8\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}I6.\allowbreak{}i4\_\allowbreak{}eight,\allowbreak{}FH.\allowbreak{}I6.\allowbreak{}eight\_\allowbreak{}eq,\allowbreak{}FH.\allowbreak{}I6.\allowbreak{}tri\_\allowbreak{}bound,\allowbreak{}FH.\allowbreak{}I6.\allowbreak{}V8\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}I6.\allowbreak{}rep\_\allowbreak{}one,\allowbreak{}FH.\allowbreak{}I6.\allowbreak{}V8\_\allowbreak{}rep,\allowbreak{}FH.\allowbreak{}I6.\allowbreak{}V8\_\allowbreak{}entry,\allowbreak{}FH.\allowbreak{}I6.\allowbreak{}Er\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}W19.\allowbreak{}s8\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}I6.\allowbreak{}T4\_\allowbreak{}98,\allowbreak{}FH.\allowbreak{}I6.\allowbreak{}avv\_\allowbreak{}98,\allowbreak{}FH.\allowbreak{}W19.\allowbreak{}savv\_\allowbreak{}98}
+In $u_{013}\mathsf A'$ the function $\Phi_a$ carries the $a$ slot of $e$ with its density and the density of $e'$; the current of $e'$ is outside. The row of $e'$ is centred by Lemma~H.8(a), and the bins of $e'$ are split as in Lemma~H2.ab. Fix the link $e$, the two sites and the two cells. Let $b$ bound the increments of the centred current over the intervals of its cell. Contract the density slot of $e'$ with the increments over the bins. The sum over the bins of $e$ of the absolute values is at most $b\,f_a$. Here each bin of $e$ has its own sample times. The localized norm allows this, since it chooses a readout family for each pattern. This bound gives the representation with total coefficient at most $f_a$. The parts at the cell ends tend to zero in expectation, by Lemma~H.9 and dominated convergence as in Lemma~H2.ab. The equality $T_9=T_8$ is the exchange of the two pairs as in Lemma~H2.ac.
+\end{leanproof}
+
+\subsection{Summation over the supports}
+
+\nolean{It remains to bound the terms of the required form. Every estimate is a Schwarz inequality with the weights of the book. A centred row costs a distance, and a distance is absorbed in the weight of the support.}
+
+\renewcommand{\thetheorem}{H2.af}\begin{lemma}[the summation]\label{H2.af}
+Let the path, the book and the kernel satisfy: the book bound with exponent $10$ and $0\le\delta\le1$, $\mathbb E K_i\le3M$ on each cell, both parts of Lemma~H.12, existence of the left limits, $\beta=\tau J$, $|f_{ix}|\le G$ and $\sum_i|f_{ix}-f_{iy}|^2\le C^2|x-y|_\infty^2$. Let $g_\zeta\ge\sup_{t}|R_i(t)|$, $\zeta=(i,k)$, almost surely, and $\mathcal B=\sum_\zeta\mathbb E g_\zeta^2$. There is a number $\Gamma\ge1$, given by the costs, $o$, $M$, $\tau$, $C$ and $G$ only, such that for $x_0,\dots,x_{10}$ of the required form
+\[
+x_0\le4\mathcal A+\Gamma\delta\mathcal B,\qquad x_n\le\Gamma\delta(N\beta+\mathcal B)\quad(1\le n\le10).
+\]
+\lean{FH.\allowbreak{}J86D.\allowbreak{}Join.\allowbreak{}Parts.\allowbreak{}bounds,\allowbreak{}FH.\allowbreak{}J86D.\allowbreak{}Join.\allowbreak{}Core,\allowbreak{}FH.\allowbreak{}J86D.\allowbreak{}Join.\allowbreak{}Kernel,\allowbreak{}FH.\allowbreak{}J86D.\allowbreak{}Join.\allowbreak{}Costs.\allowbreak{}total}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}J86D.\allowbreak{}Join.\allowbreak{}Parts.\allowbreak{}bounds,\allowbreak{}FH.\allowbreak{}J86M.\allowbreak{}items\_\allowbreak{}fixed,\allowbreak{}FH.\allowbreak{}J86D.\allowbreak{}Join.\allowbreak{}Fifth.\allowbreak{}bound,\allowbreak{}FH.\allowbreak{}J86D.\allowbreak{}Join.\allowbreak{}Sixth.\allowbreak{}bound,\allowbreak{}FH.\allowbreak{}J86.\allowbreak{}E.\allowbreak{}item5\_\allowbreak{}cov\_\allowbreak{}v,\allowbreak{}FH.\allowbreak{}J86D.\allowbreak{}Shifted.\allowbreak{}cov,\allowbreak{}FH.\allowbreak{}J86M.\allowbreak{}vv\_\allowbreak{}series,\allowbreak{}FH.\allowbreak{}J86M.\allowbreak{}av\_\allowbreak{}series,\allowbreak{}FH.\allowbreak{}J86M.\allowbreak{}avv\_\allowbreak{}series}
+The marks have modulus at most two, so the bare term of $x_0$ is at most $4\mathcal A$.
+
+\emph{Slots with $R$.} Replace $|R|$ by $g_\zeta$. In $x_0$ two slots in $X_a$ have the coefficient $f_a$, and $2g_\zeta g_{\zeta'}\le g_\zeta^2+g_{\zeta'}^2$. The sum over the other slots gives a power of $w_a$, and the sum over $a$ with $\zeta$ in $X_a$ gives $\delta$. In $x_6,x_7$ use $|f|\le G$ and $2g\le1+g^2$. In $x_{10}$ use $|f|\le G$ twice. The number of cells $(i,k)$ is $2NJ=2N\beta/\tau$.
+
+\emph{Slots with currents.} In $x_1$ a centred slot at $x$ gives $\sum_i(f_{ix}-f_{ic})\,\delta A_i$ over an interval. By Lemma~H.12(a) its supremum over the intervals has $L^2$ norm at most $o\,w_a$. The Schwarz inequality for the two slots gives $64K_{\rm pr}o^2\delta J N$ after summation over $a$, where $K_{\rm pr}$ is the cost primitive. In $x_2,x_3$ one factor is $g_\zeta$, and in $x_8,x_9$ one factor is $|f|\le G$. Together the five items are at most
+\[
+\bigl(128K_{\rm pr}o^2\tau^{-1}+8K_{\rm pr}+1024K_{\rm pr}Go\tau^{-1}\bigr)\,\delta\,(N\beta+\mathcal B).
+\]
+
+\emph{Item 4.} For fixed sites $x,y$ of the density slots the sum over the link of $|f_{ix}-f_{ic}||f_{iy}-f_{ic}|$ is at most $C^2w_a^2$. With one event the count costs $4\cdot3M$, and with two $a$ slots the second function costs another factor of the book.
+
+\emph{Item 5.} For fixed $i,j$ in the supports the two rows are $f_{jx}$ and $f_{iy}$, with $x$ in the first and $y$ in the second function. Both are centred. The product is bounded by the Schwarz inequality in the form of a rectangle: $|f_{jx}-f_{jc}|^2$ is summed over $j$ for fixed $x$, and $|f_{iy}-f_{ic'}|^2$ over $i$ for fixed $y$. This gives $128\,K_{\rm prod}C^2\cdot3^2\tau^{-1}\delta N\beta$, where $3$ is the number of shifts. $\Gamma$ is the maximum of these constants, of those in Lemma~H2.ag, of $o$ and of $1$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{H2.ag}\begin{lemma}[budget of the density field]\label{H2.ag}
+In addition to the hypotheses of Lemma~H2.af assume:
+\begin{enumerate}[label=(\alph*),nosep]
+\item for each $\zeta=(i,k)$ there is one time $t_\zeta$ in the cell with
+\[
+\mathbb E\bigl[R_i(t_\zeta)^2+(\text{second density derivative of }\Phi_{n_*})\bigr]\le\langle W_i^2\rangle_2+e_\zeta,\qquad\sum_\zeta e_\zeta\le NJ ,
+\]
+where the derivative is a sum over $a$ with coefficients at most the cost density times $f_a$ and with zero sums over the sites in both slots;
+\item the terms (i)--(iv) of Definition~H2.x satisfy $\mathcal A+\text{(i)}+\cdots+\text{(iv)}\le M'\mathcal M+U N\beta$, with $\mathcal M$ from Lemma~H2.u and $U\ge0$.
+\end{enumerate}
+Then there are $g_\zeta$ as in Lemma~H2.af with $\mathcal B\le\Gamma\mathcal M$, and $\mathcal A\le(M'+U+\Gamma\delta)\mathcal M$.
+\lean{FH.\allowbreak{}J86D.\allowbreak{}Join.\allowbreak{}Moments.\allowbreak{}budget,\allowbreak{}FH.\allowbreak{}J86S.\allowbreak{}DensityMoment.\allowbreak{}both,\allowbreak{}FH.\allowbreak{}J86S.\allowbreak{}DensityMoment,\allowbreak{}FH.\allowbreak{}J86S.\allowbreak{}Control}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}J86S.\allowbreak{}DensityMoment.\allowbreak{}both,\allowbreak{}FH.\allowbreak{}J86D.\allowbreak{}Join.\allowbreak{}Moments.\allowbreak{}budget,\allowbreak{}FH.\allowbreak{}J86.\allowbreak{}E.\allowbreak{}Estimate.\allowbreak{}third\_\allowbreak{}scale\_\allowbreak{}v,\allowbreak{}FH.\allowbreak{}J86S.\allowbreak{}Rates.\allowbreak{}Valid.\allowbreak{}bounds}
+By (a), with the density derivative centred and summed as in item 4, $\sum_\zeta\mathbb E R_i(t_\zeta)^2$ is at most a constant times $\sum_\zeta(\langle W_i^2\rangle_2+1)$. The sum of $\langle W_i^2\rangle_2$ over the $J$ cells is $\tau^{-1}\beta\sum_i\langle W_i^2\rangle_2$. By Lemma~H.12(b) the supremum of $|R_i|$ on the cell differs from $|R_i(t_\zeta)|$ by a function with second moment at most $o$. This gives $g_\zeta$ and the bound of $\mathcal B$. The corrections (i), (ii) and (iv) are at most a constant times $\delta(N\beta+\mathcal B)$, as in Lemma~H2.af. The correction (iii) is at most a constant times $\delta N\beta$ by centring. Subtract them in (b).
+\end{leanproof}
+
+\subsection{The field identities and the end of the proof}\label{sec:H2end}
+
+\renewcommand{\thetheorem}{H2.ah}\begin{proposition}[the field]\label{H2.ah}
+At a call site with $L$ large, for every admissible real kernel, all offsets $|d_e|\le N^5$, and for the costs in which the five numbers named in Definition~H2.w are $\max(1,k_0)$, the cost of the sample is $1$ and the number of shifts is $3$, the following hold with $\varrho_Z=\Tr e^{-\beta Y}/Z_{\rm eff}$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item Hypothesis (a) of Lemma~H2.ag.
+\item There are corrections (i)--(iv) with $\mathcal A+\text{(i)}+\cdots+\text{(iv)}-\varrho_Z\mathcal E_3\le N\beta$.
+\item There are a function $S$ of the path with $\operatorname{Re}S=0$ almost surely, and $x_0,\dots,x_{10}$ of the required form, with
+\[
+\varrho_Z\,\beta\,\chi_{F(W)}-\Bigl(\mathbb E\operatorname{Re}S^2+\sum_{n=0}^{10}x_n\Bigr)\le N\beta .
+\]
+\end{enumerate}
+\lean{FH.\allowbreak{}V84KW.\allowbreak{}needFieldU\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}V84KW.\allowbreak{}needField\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}Field,\allowbreak{}FH.\allowbreak{}V84KF.\allowbreak{}field\_\allowbreak{}use}
+\end{proposition}
+\begin{leanproof}{FH.\allowbreak{}V84KW.\allowbreak{}needFieldU\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}V84KW.\allowbreak{}needField\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}V84KF.\allowbreak{}field\_\allowbreak{}use,\allowbreak{}FH.\allowbreak{}V84KF.\allowbreak{}field\_\allowbreak{}region,\allowbreak{}FH.\allowbreak{}V84KF.\allowbreak{}field\_\allowbreak{}close,\allowbreak{}FH.\allowbreak{}V84KF.\allowbreak{}density\_\allowbreak{}gibbs,\allowbreak{}FH.\allowbreak{}V84KF.\allowbreak{}close3,\allowbreak{}FH.\allowbreak{}V84KF.\allowbreak{}close4,\allowbreak{}FH.\allowbreak{}V84KF.\allowbreak{}split4}
+For large $L$ also $|f_{ix}|\le N^5$ by Lemma~H.11. Take the start of each cell as its density sample time. Let $\partial$ be the derivative in the density direction $f_i$ at this time. Then $(\partial-d_i)^2\mathcal Z^{\rm ex}$, with the two derivatives in different slots, is $\Tr(e^{-\beta Y}W_i^2)$. By Lemma~H.7(b) and (c), with $K=N^5$, the difference between $\langle W_i^2\rangle_2$ and the path expectation is at most $\bigl(K^2+(K(6N+1))^2\bigr)N^{-40}$, which is a constant times $N^{-28}$. The coefficients are bounded by Lemma~H.6 and have zero sums by Lemma~H.8(a). This is (a).
+
+Lemma~H2.t gives $\operatorname{Re}\mathcal D_3(m)\le\varrho_Z\mathcal E_3+2N^{-29}+\gamma$ for all large $m$. The third clause gives arbitrarily large $m$ with a lower bound for $\operatorname{Re}\mathcal D_3(m)$. For small $\gamma$ the sum of the errors is less than $N\beta$, which is (b). For (c) use Lemma~H2.t for $\mathcal D_4(m)$, Lemma~H2.v and the fourth clause in the same way.
+\end{leanproof}
+
+\begin{leanproof}{FH.\allowbreak{}C86Q.\allowbreak{}Final.\allowbreak{}needH13\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}C86Q.\allowbreak{}Final.\allowbreak{}inputs\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}h13\_\allowbreak{}of\_\allowbreak{}inputsA,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}h13x\_\allowbreak{}of\_\allowbreak{}inputsA,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}InputsA,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}LawA,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}LawA.\allowbreak{}core,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}LawA.\allowbreak{}counts,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}h21\_\allowbreak{}atA,\allowbreak{}FH.\allowbreak{}Q84.\allowbreak{}cutoff,\allowbreak{}FH.\allowbreak{}J86D.\allowbreak{}Join.\allowbreak{}Costs.\allowbreak{}small,\allowbreak{}FH.\allowbreak{}J86D.\allowbreak{}Join.\allowbreak{}of\_\allowbreak{}H11}
+\emph{Proof of Theorem H.13.} \emph{Order of the constants.} Let $c,C_\beta$ be given. Lemma~H2.o fixes $M$, and Lemma~H.11 fixes $G$ and $C$. These do not depend on the exponents. Put $C_{T2}=16C_3(G)+60$. Then let the exponents be given. The numbers $C_*$, $k_0$, the costs and hence $o$ and $\Gamma$ are functions of $D_f,\Lambda,r_0,\eps_0$. Since $\delta\to0$ as $R_0\to\infty$ for fixed values of these, the threshold for $R_0$ can be chosen so that
+\[
+\Gamma^2\delta\le1 .
+\]
+In particular $\delta\le1$ and $\Gamma\delta\le1$. Now let $\eps$, $L$, $\mu$ and $\beta$ be as in the theorem. The hypotheses give a call site, with a path law, a book and the statements of Lemmas~H.6 to H.12. They are the same for all $p,u,f,d$. By Lemma~H.7(c), $\frac12\le\varrho_Z\le2$.
+
+\emph{The bare square.} Fix $(p,u)$, $f$ and $d$. By Proposition~H2.ah(b) and Lemma~H2.u hypothesis (b) of Lemma~H2.ag holds with $M'=2C_3(G)$ and $U=1$. Hence
+\[
+\mathcal B\le\Gamma\mathcal M,\qquad\mathcal A\le(2C_3(G)+2)\mathcal M .
+\]
+
+\emph{The joining terms.} Since $N\beta\le\mathcal M$ and $\Gamma\ge1$, Lemma~H2.af gives
+\[
+x_0\le4\mathcal A+\Gamma^2\delta\mathcal M\le(8C_3(G)+9)\mathcal M,\qquad x_n\le\Gamma\delta(1+\Gamma)\mathcal M\le2\mathcal M\quad(n\ge1).
+\]
+
+\emph{Conclusion.} Because $\operatorname{Re}S=0$, $\mathbb E\operatorname{Re}S^2\le0$. This term is dropped. Proposition~H2.ah(c) gives
+\[
+\varrho_Z\,\beta\,\chi_{F(W)}\le N\beta+(8C_3(G)+9)\mathcal M+20\mathcal M\le(8C_3(G)+30)\mathcal M .
+\]
+Divide by $\varrho_Z\beta\ge\beta/2$ and use $\mathcal M=\beta\bigl(N+\sum_e\langle W_e^2\rangle_2\bigr)$. The result is
+\[
+\chi_{F(W)}\le(16C_3(G)+60)\Bigl(N+\sum_e\langle W_e^2\rangle_2\Bigr).
+\]
+\end{leanproof}
+
+\renewcommand{\thetheorem}{H2.ai}\begin{remark}\label{H2.ai}
+The sign of the square is the essential point. The part of the fourth derivative in which the two currents are not joined can be large, but it is the expectation of the square of an imaginary quantity. No estimate of its size is made. Only an upper bound of $\chi_{F(W)}$ is proved, and only for the two ranges of $\beta$ in the theorem.
+\lean{FH.\allowbreak{}Q84.\allowbreak{}h21\_\allowbreak{}atA,\allowbreak{}FH.\allowbreak{}V84S.\allowbreak{}X4\_\allowbreak{}im}
+\end{remark}

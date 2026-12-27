@@ -1,0 +1,507 @@
+\renewcommand{\thesection}{C}\section{Cancelling the signed terms}\label{sec:C}
+
+\nolean{The exact trace of Part A is an integral over histories of a sum over signed local labels. In this Part the shortest labels are averaged, stage by stage, over a large cube around them, with the history outside the cube held fixed. The averages are exponentiated and become a real local potential. An exact identity shows what is left: products of overlapping labels, labels that carry a failure flag, and small remainders. The size of what is left is controlled at every stage.}
+
+\nolean{The Part is written for an abstract path model, because the same estimates are used for several concrete ones. The concrete model is the space-time torus of Part A. Histories, marks and the exact trace are defined in Part A. Cubes, records, walls, tests, flags and the kernels with weights are defined in Part B. The positive comparison used as input, called (LC) below, is a hypothesis in this Part. It is proved in Theorem~B.h at rate zero and in Theorem~G.8 at positive rates, from the assertions at smaller sides that the induction of Part J supplies.}
+
+\nolean{Some letters have another meaning here than in other Parts. The exponent $\nu$ of this Part is the exponent $\nu_t$ of Definition~J.a, and not the density $\nu$ of Part~B. The number of moves $K(\omega)$ is not the scale ratio $K$. The constant $C_P$ in the stages is not the period constant $C_p$. The size $m_A$ of a label is not related to the subgradient $m$. The slope range at $S$ is the set $I_S$ of Definition~G.0c, which is also the interval of Definition~J.o. The subgradient $m$ is fixed there.}
+
+\subsection{The path model}
+
+\renewcommand{\thetheorem}{C.a}\begin{definition}[path model]\label{C.a}
+A \emph{path model} $M$ consists of the following data. There is a finite set of cells with a distance, balls $B(a,\rho)$ about points $a$, and a barycentre for each set of cells. There is a measurable space of histories $\omega$ and a set of marks, each with a cell. A finite set $G$ of marks has an edge number $k(G)$. For each rate $g$ and each $G$ there is a measure $\mu_{G}=\mu_{g,G}$ on histories, and for each field $y$ a density $w_y(\omega)$. A field is a vector $y=(b_1,b_2,b_3,s)\in\C^4$ with the sup norm $|y|$. For a real field $|y|_2$ is the Euclidean norm, so that $|y|\le|y|_2$. There are cubes $Q$, each with a set of cells, a side $s(Q)$ and a depth function. For a cube $Q$ there are the record $e=\mathrm{ext}_Q(\omega,G)$ of what is outside, an inner and an outer density $w^{\rm in}_{Q,y}$, $w^{\rm out}_{Q,y}$, a kernel $\mu^Q_{G}(d\omega\mid e)$, a net pin number $n(Q,e)$, and two properties of records, \emph{admitted} and \emph{plain}. For a radius $R$ there are a number $n_R$ of trials and a law of trial cubes about a point.
+\lean{FH.\allowbreak{}C.\allowbreak{}PM,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}Fld,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}Cut,\allowbreak{}FHG.\allowbreak{}Fld.\allowbreak{}nm,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}R3.\allowbreak{}cx\_\allowbreak{}le}
+\end{definition}
+
+The inner density, the kernel and the record satisfy the cutting identity. For every cube $Q$, one has $w_y=w^{\rm in}_{Q,y}w^{\rm out}_{Q,y}$. If the marks of $G_{\rm i}$ have positive depth in $Q$ and those of $G_{\rm o}$ lie outside $Q$, then for a measure $\varrho$ on records that does not depend on $G_{\rm i}$, and for every $\mu_{G_{\rm i}\cup G_{\rm o}}$-integrable $F$,
+\[
+\int F\,d\mu_{G_{\rm i}\cup G_{\rm o}}=\int \varrho(de)\int F(\omega)\,\mu^Q_{G_{\rm i}}(d\omega\mid e). \tag{C1}
+\]
+In addition the outer density depends on $\omega$ only through the record. \lean{FH.\allowbreak{}C.\allowbreak{}Cut,\allowbreak{}FH.\allowbreak{}BR.\allowbreak{}CutR,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}cutC}
+
+We write $K(\omega)$ for the number of moves inside $Q$. The model class used below contains, besides measurability and the geometry of balls (volume $|B(a,\rho)|\le C_v\rho^3$ for $\rho\ge1$, diameter at most $2\rho+1$), three analytic clauses. First $0\le g\le 1$. Second, the crude bound $g^{-|n(Q,e)|}\int |w^{\rm in}_{Q,y}|e^{K}\,d\mu^Q_G\le e^{C_ns^3}$ for $|y|\le y_*$ and cubes of side $s\ge1$; it is assumed only for mark lists that are empty or pass a legality test, that have depth at least $s/6$, and, if $g=0$, for records with $n(Q,e)=0$. Third, for $|y|\le 1/8$ one has $w^{\rm in}_{Q,y}=e^{\zeta}$ with
+\[
+|\zeta|\le C_5\,|y|\,(K+s^3), \tag{C2}
+\]
+and $w^{\rm in}_{Q,y}$ is holomorphic in $y$. The legality test satisfies three rules. The empty list is legal in the empty set of cells. A list that is legal in a set is legal in every larger set. The union of two lists that are legal in disjoint sets is legal in the union of the sets. For Theorem~C.5 it is also used that a function that reads only cells outside the closed cells of $Q$ depends only on the record of $Q$. \lean{FH.\allowbreak{}R6.\allowbreak{}Mod6,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}Crude6,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}Den6,\allowbreak{}FH.\allowbreak{}PB.\allowbreak{}OkC,\allowbreak{}FH.\allowbreak{}PF.\allowbreak{}Md5}
+
+The torus $d\times d\times J$ with even periods $d,J\ge200R_i$ gives such a model, with $C_5$ an explicit function of $\tau$. The primitive labels of Part A belong to it as the family of stage $0$, with no flags and with $|S|+\operatorname{diam}S\le14\,m$. \lean{FH.\allowbreak{}R6.\allowbreak{}pmC,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}inpC,\allowbreak{}FH.\allowbreak{}SY.\allowbreak{}inpC\_\allowbreak{}SY,\allowbreak{}FH.\allowbreak{}SY.\allowbreak{}kerJ,\allowbreak{}FH.\allowbreak{}SY.\allowbreak{}admJ,\allowbreak{}FH.\allowbreak{}PF.\allowbreak{}md5C}
+
+\renewcommand{\thetheorem}{C.3}\begin{definition}[label]\label{C.3}
+A \emph{label} $A$ consists of a connected set $S_A$ of cells (the footprint), an integer $m_A\ge1$, a probability space $(\Theta_0,\pi_0)$ with a measurable family of mark lists $G_A(\theta)$ inside $S_A$, finitely many flags $(x_i,r_i)$ with pairwise disjoint reserved balls $B(x_i,16r_i)\subset S_A$, a coefficient $f_A$ and a number $\mathsf A_A\ge0$. The flag $(x_i,r_i)$ carries its own list of $n_{r_i}$ trial cubes; $F_i$ is the event that none of them is admitted. For almost every value of the auxiliary variables $(\theta,\text{trial lists})$,
+\[
+|f_A(\omega,G,\theta;y)|\le \mathsf A_A\,e^{-\kappa k(G_A(\theta))}\prod_i 1_{F_i}(\omega,G)\qquad(|y|\le\delta), \tag{C3}
+\]
+$f_A$ reads $(\omega,G)$ only in $S_A$, is holomorphic in $|y|<\delta$, and is real for real $y$. The \emph{book value} is
+\[
+\mathsf b_A=\mathsf A_A\exp\Bigl(-c_0\sum_i r_i^{3/2}\Bigr). \tag{C4}
+\]
+\lean{FH.\allowbreak{}C.\allowbreak{}Label,\allowbreak{}FH.\allowbreak{}R5.\allowbreak{}Ok5,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}Label.\allowbreak{}book}
+\end{definition}
+
+A \emph{potential} $U$ is a countable family of functions $U_X(\omega,G;y)$, each with a support $X$ and a generation. Its total is the sum of all its functions, and $U[Q]$ is the sum over the supports that meet the closed cells of $Q$. For a potential $U$ and a family $\mathcal F$ of labels put
+\[
+\begin{aligned}
+Z(U,\mathcal F;y)=\sum_{n\ge0}\frac1{n!}&\sum_{\substack{A_1,\dots,A_n\in\mathcal F\\ S_{A_i}\ \text{disjoint}}}
+\int\prod_i\pi_{A_i}(d\theta_i)\\
+&\times\int w_y\,e^{U(\omega,G)}\prod_i f_{A_i}(\omega,G,\theta_i;y)\,\mu_{G}(d\omega),
+\end{aligned}\tag{C5}
+\]
+where $G=\bigcup_iG_{A_i}(\theta_i)$.
+\lean{FH.\allowbreak{}C.\allowbreak{}Pot,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}Fam,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}Zrep}
+
+\subsection{One stage}
+
+Fix a radius $R$, an integer $W$ and a pair $(U,\mathcal F)$. A label is \emph{eligible} if $m_A<2W$. Let $a_A$ be the barycentre of its footprint. For a list $Q_1,\dots,Q_n$ of trial cubes let $I_i$ be the indicator that the record of $Q_i$ is admitted, and define
+\[
+\begin{aligned}
+D_i(e)&=\int w^{\rm in}_{Q_i,y}e^{U[Q_i](\omega,\emptyset)}\,\mu^{Q_i}_{\emptyset}(d\omega\mid e),\\
+N_i(e)&=\int\pi_A(d\theta)\int w^{\rm in}_{Q_i,y}e^{U[Q_i](\omega,G_A)}f_A\prod_{l<i}(1-I_l)\,\mu^{Q_i}_{G_A}(d\omega\mid e).
+\end{aligned}\tag{C8}
+\]
+Here $I_l$ is evaluated on the history that carries the marks of $A$. \lean{FH.\allowbreak{}C.\allowbreak{}Elig,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}Dint,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}Nint}
+
+Put $G_{A,i}(\omega,G)=N_i(e)/D_i(e)$ with $e=\mathrm{ext}_{Q_i}(\omega,G)$ if $I_i=1$, and $G_{A,i}=0$ if $I_i=0$. Let $G_A$ be the mean of $\sum_iG_{A,i}$ over the trial law about $a_A$. By the \emph{exclusion rule} $G_A$ is set to $0$ if $G$ has a mark in $B(a_A,4R)$. The new potential is
+\[
+V=\sum_{A\ \text{eligible}}G_A,\qquad \text{support of }G_A:\ B(a_A,4R). \tag{C9}
+\]
+\lean{FH.\allowbreak{}C.\allowbreak{}GAi,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}excl,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}GA,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}Vpot}
+
+\renewcommand{\thetheorem}{C.b}\begin{definition}[new labels]\label{C.b}
+Let $\varepsilon'>0$, let $\mathsf d_A=6R^6\,\mathsf b_A$ be the allowance of a dummy, and let the enlarged footprint be $\widetilde S_A=B(a_A,32R)$ for eligible $A$ and $\widetilde S_A=S_A$ otherwise. A \emph{particle} is a label of $\mathcal F$, or a \emph{dummy} of an eligible label $A$, whose coefficient is $-G_A$. The new family $\mathcal F'$ consists of the following labels.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Clusters}: ordered lists of $n\ge2$ particles that are connected through intersections of the sets $\widetilde S$, in which the true labels have disjoint footprints. The coefficient is the product, times $1/n!$; the size is the sum of the sizes; the footprint is the union of the $\widetilde S$.
+\item \emph{Ineligible labels}, unchanged.
+\item \emph{Failed labels}: $A$ eligible, coefficient $f_A1_F$ with the flag $F$ of radius $R$ at $a_A$, size $m_A+W$, one active flag, $\mathsf A=\mathsf A_A$. The old trial lists become ordinary auxiliary variables.
+\item \emph{True residuals}: coefficient $f_A\sum_iI_i\prod_{l<i}(1-I_l)\,(1-e^{-V[Q_i]})$, size $m_A+W$, $\mathsf A=\mathsf A_A\varepsilon'$.
+\item \emph{Dummy residuals}: coefficient $-\sum_iG_{A,i}(1-e^{-V[Q_i]})$ with the exclusion rule, no marks, no flags, size $m_A+W$, $\mathsf A=\mathsf d_A\varepsilon'$.
+\end{enumerate}
+The footprints in (iii), (iv), (v) are $B(a_A,32R)$.
+\lean{FH.\allowbreak{}C.\allowbreak{}tS,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}dA,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}Particle,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}CIx,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}cluster,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}failed,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}trueRes,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}dumRes,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}resF,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}newFam}
+\end{definition}
+
+The stages are defined by recursion. Constants are fixed before $R_0$: $R_j=R_0\varrho^j$, $W_j=2^j$,
+\[
+\delta_0=y_*,\quad \delta_{j+1}=c_sR_j^{-10},\qquad
+\lambda_j=1+R_0^{\nu}+\sum_{k\ge0}\frac{C_P\log(2R_{j+k})}{2^{j+k}},\qquad
+\varepsilon_j=C_4R_j^{12}e^{-\lambda_j2^j}.
+\]
+Stage $0$ is $(U^{[0]},\mathcal F_0)=(0,\text{primitive labels})$, and stage $j+1$ is $(U^{[j]}+V_j,\mathcal F'_j)$, formed with $R=R_j$, $W=W_j$, $\varepsilon'=\varepsilon_j$. \lean{FH.\allowbreak{}C.\allowbreak{}Cst,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}Cst.\allowbreak{}Rj,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}Cst.\allowbreak{}del,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}Cst.\allowbreak{}lam,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}Cst.\allowbreak{}eps,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}stage}
+
+The constants satisfy $0<c_0\le c_{\rm cl}/2$, $\kappa\ge\max(C_{\rm cl},0)+1$, $\varrho\ge26800$, $\varrho\ge K$, $\varrho^3\ge4C_v33^3$, $\nu>0$, $\varrho^{\nu}<\sqrt2$, $C_P\ge200$, $0<c_s\le y_*\le1/8$, $C_4\ge1$, $r_0\ge1$, $C_v\ge1$, $K\ge1$, $C_n\ge0$, $C_{\rm low}\ge0$, $\eps_0>0$, and $M\nu>4$, where $M$ is the exponent of the logarithm that bounds the radii of the stages used at side $D$. \lean{FH.\allowbreak{}C.\allowbreak{}Cst.\allowbreak{}Ok}
+
+\subsection{The finite identity and its path-space form}
+
+\renewcommand{\thetheorem}{C.4}\begin{lemma}[one trial]\label{C.4}
+\begin{enumerate}[label=(\alph*)]
+\item In a commutative ring, for all $I_0,\dots,I_{n-1}$,
+\[
+\sum_{i<n}I_i\prod_{l<i}(1-I_l)+\prod_{l<n}(1-I_l)=1. \tag{C6}
+\]
+\item Let $Q=Q_i$ be one cube of a trial list. Let the model satisfy (C1), with measurable finite kernels. Let the marks $G_{\rm o}$ lie outside $Q$ and let the marks of $A$ have positive depth in $Q$. Let $o$ be a function of the record. Put
+\[
+X_\theta=o(e)\,I_i\,\Bigl[w^{\rm in}_{Q,y}e^{U[Q](\omega,G_A)}f_A\prod_{l<i}(1-I_l)\Bigr],\qquad
+Y=o(e)\,G_{A,i}\;w^{\rm in}_{Q,y}e^{U[Q](\omega,\emptyset)},
+\]
+with $e$ the record of $(\omega,G_A(\theta)\cup G_{\rm o})$ in $X_\theta$ and of $(\omega,G_{\rm o})$ in $Y$. If $D_i(e)\ne0$ for every admitted $e$ that is the record of some $(\omega,G_{\rm o})$, if $\int|X_\theta|d\mu_{G_A(\theta)\cup G_{\rm o}}$ is bounded uniformly for almost all $\theta$, and if $Y$ is integrable, then
+\[
+\int\pi_A(d\theta)\int X_\theta\,d\mu_{G_A(\theta)\cup G_{\rm o}}=\int Y\,d\mu_{G_{\rm o}}. \tag{C7}
+\]
+\end{enumerate}
+\lean{FH.\allowbreak{}C.\allowbreak{}partition\_\allowbreak{}one,\allowbreak{}FH.\allowbreak{}PF.\allowbreak{}raw6}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}C.\allowbreak{}partition\_\allowbreak{}one,\allowbreak{}FH.\allowbreak{}PF.\allowbreak{}raw6}
+(a) Induct on $n$. The last term $I_{n-1}\prod_{l<n-1}(1-I_l)$ and $\prod_{l<n}(1-I_l)$ add up to $\prod_{l<n-1}(1-I_l)$.
+
+(b) Apply (C1) to both sides. The marks of $A$ lie well inside $Q$, so the same measure $\varrho$ on records occurs on both sides. Inside the integral over $\varrho$ the factor $o(e)I_i(e)$ is constant. By Fubini's theorem, which the uniform bound permits, the left side is $\int\varrho(de)\,o(e)I_i(e)N_i(e)$. On the right the record is held fixed, so $G_{A,i}=I_iN_i(e)/D_i(e)$ is constant as well, and the inner integral of the remaining factor is $D_i(e)$. The right side is $\int\varrho(de)\,o(e)I_i(e)\bigl(N_i(e)/D_i(e)\bigr)D_i(e)$. The two agree because $D_i(e)\neq0$ on the records that carry mass.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{C.5}\begin{theorem}[one stage is exact]\label{C.5}
+Let $M$ be a path model in the class above and let the stage hypotheses stated in Definition~C.c below hold for $(U,\mathcal F)$ at $j$. Assume $69984\,C_v^2\le C_4$, the lower bounds $R_0\ge1$, $R_0\ge2C_4$, $R_0\ge2|C_5|$, $R_0\ge3\bigl(8|C_5|(C_\sharp+1)+16C_v\bigr)$ with $C_\sharp=C_n+C_{\rm low}+8C_v$, that all supports of $U$ are nonempty, and that the total mass of $|w_y|$ is bounded uniformly in $G$ for each $|y|\le y_*$. Then for $|y|\le\delta_{j+1}$
+\[
+Z(U+V_j,\mathcal F'_j;y)=Z(U,\mathcal F;y).
+\]
+Consequently, if (LC) in the form (C12), (C13) holds for the stages $k\le i$, if $200R_i$ is at most the period, and if the stages $k\le i$ satisfy the bounds of Definition~C.c, then for all $k\le i+1$ and $|y|\le\delta_k$
+\[
+Z(U^{[k]},\mathcal F_k;y)=Z(0,\mathcal F_0;y).
+\]
+\lean{FH.\allowbreak{}PF.\allowbreak{}CN.\allowbreak{}C\_\allowbreak{}5,\allowbreak{}FH.\allowbreak{}PF.\allowbreak{}CN.\allowbreak{}C\_\allowbreak{}5\_\allowbreak{}all,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}Th,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}Csh,\allowbreak{}FH.\allowbreak{}PF.\allowbreak{}Md5}
+\end{theorem}
+\begin{leanproof}{FH.\allowbreak{}PF.\allowbreak{}CN.\allowbreak{}C\_\allowbreak{}5,\allowbreak{}FH.\allowbreak{}PF.\allowbreak{}CN.\allowbreak{}C\_\allowbreak{}5\_\allowbreak{}all}
+\emph{Absolute convergence.} By (C3), by the bound on the total mass and by the bound on sums of book values through a cell, the series (C5) converges absolutely, for $|y|\le\delta_{j}$. With the dummies included and with all products expanded it converges absolutely for $|y|\le\delta_{j+1}$, by Lemma~C.8(c). All rearrangements below use this. \lean{FH.\allowbreak{}PF.\allowbreak{}CN.\allowbreak{}abs\_\allowbreak{}pre,\allowbreak{}FH.\allowbreak{}PF.\allowbreak{}CN.\allowbreak{}sF,\allowbreak{}FH.\allowbreak{}PF.\allowbreak{}CN.\allowbreak{}fsum\_\allowbreak{}le}
+
+\emph{Step 1.} Write $e^{U}=e^{U+V}e^{-V}$ and expand $e^{-V}=\sum_q\frac1{q!}\prod(-G_{B_1})\cdots(-G_{B_q})$. The functions $-G_B$ are the coefficients of the dummies. Merging the list of true labels with the list of dummies, with the factors $1/p!$ and $1/q!$, gives a sum over ordered lists of particles with $1/n!$. \lean{FH.\allowbreak{}PF.\allowbreak{}CN.\allowbreak{}step1}
+
+\emph{Step 2.} Group each list into its connected components for the relation $\widetilde S\cap\widetilde S'\ne\emptyset$. Components with at least two particles are the clusters of $\mathcal F'$. The exponential formula for ordered lists turns the sum into a sum over disjoint clusters and single particles. \lean{FH.\allowbreak{}PF.\allowbreak{}CN.\allowbreak{}step2}
+
+\emph{Step 3.} A single eligible label $A$ appears once as a true label and once as a dummy, with all other particles outside $B(a_A,32R)$. We claim that, summed over these two choices and integrated, it gives the failed label, the true residual and the dummy residual. Draw trial cubes about $a_A$. By (C6) the coefficient $f_A$ is $f_A1_F$ plus $\sum_if_AI_i\prod_{l<i}(1-I_l)$. The first part is the failed label. In the $i$-th term of the second part write $1=e^{-V[Q_i]}+(1-e^{-V[Q_i]})$; the bracket gives the true residual. Treat $-G_A=-\sum_iG_{A,i}$ in the same way; the bracket gives the dummy residual. It remains to see that the main terms cancel, trial by trial. In them the weight is $e^{U+V-V[Q_i]}$. Every function of $V$ that is left has its support off $Q_i$, so it reads only the record; so do the functions of $U$ off $Q_i$, the outer density and the coefficients of the other particles. They form the factor $o(e)$ of Lemma~C.4(b), and (C7) is the cancellation. The denominators do not vanish by Lemma~C.8. The marks of $A$ lie in $B(a_A,R/20)$, which has positive depth in every trial cube, and the marks of the other particles lie outside $B(a_A,32R)$. For the last reason the exclusion rule sees no foreign mark. \lean{FH.\allowbreak{}PF.\allowbreak{}CN.\allowbreak{}trial\_\allowbreak{}eq,\allowbreak{}FH.\allowbreak{}PF.\allowbreak{}CN.\allowbreak{}single}
+
+Carrying out the replacement for one label after another gives the sum over $\mathcal F'$. The second statement follows by induction on $k$, since $\delta_{k}$ decreases. \lean{FH.\allowbreak{}PF.\allowbreak{}CN.\allowbreak{}step3a,\allowbreak{}FH.\allowbreak{}PF.\allowbreak{}CN.\allowbreak{}step3,\allowbreak{}FH.\allowbreak{}PF.\allowbreak{}CN.\allowbreak{}C\_\allowbreak{}5\_\allowbreak{}all}
+\end{leanproof}
+
+\renewcommand{\thetheorem}{C.c}\begin{definition}[stage hypotheses at $j$]\label{C.c}
+The pair $(U,\mathcal F)$ satisfies the \emph{stage bounds} at $j$ if
+\begin{enumerate}[label=(\roman*)]
+\item every label of $\mathcal F$ satisfies Definition~C.3 with $\delta=\delta_j$, and its geometry obeys (C10) below;
+\item where its coefficient is not zero, the marks of a label pass the legality test, and every mark in a reserved ball $B(x_i,16r_i)$ lies in $B(x_i,r_i/20)$;
+\item every function of $U$ has a generation $i<j$ and a support of diameter at most $9R_i$; it is holomorphic for $|y|<\delta_{i+1}$, real at real $y$, measurable in the history, reads only its support, and vanishes if its support contains a mark;
+\item for every $i<j$ and every cell $z$, $\displaystyle\sum_{X\ni z,\ \text{generation }i}\ \sup_{|y|\le\delta_{i+1}}|U_X|\le C_4R_i^9e^{-\lambda_i2^i}$;\hfill(C17)
+\item $\displaystyle\sum_{A:\,z\in S_A}\mathsf b_A\,e^{\lambda_jm_A}\le1$ for every cell $z$.
+\end{enumerate}
+It satisfies the \emph{stage hypotheses} at $j$ if moreover $200R_j$ is at most the period and (C12), (C13) hold at $R=R_j$.
+\lean{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}Pre5,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}StartS,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}MSep,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}LokS,\allowbreak{}FH.\allowbreak{}PB.\allowbreak{}OkC,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}PotOkC,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}C17,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}BLe}
+\end{definition}
+
+\subsection{Geometry of the labels}
+
+\renewcommand{\thetheorem}{C.6}\begin{lemma}[geometry]\label{C.6}
+For given constants there is $R_1$ such that the following holds for $R_0\ge R_1$. Let the distance be symmetric and satisfy the triangle inequality. Let balls satisfy $\operatorname{diam}B(a,\rho)\le2\rho+1$ for $\rho\geq 0$ and $|B(a,\rho)|\le C_v\rho^3$ for $\rho\ge1$. If all labels of $\mathcal F$ satisfy
+\[
+2^j\le m,\quad \operatorname{diam}S\le\frac{R_j}{200}\frac m{2^j},\quad |S|\le R_j^3\frac m{2^j},\quad \sum_ir_i^{3/2}\le\frac{R_j^{3/2}}8\frac m{2^j},\quad r_0\le r_i\le\frac{R_j}{\varrho}, \tag{C10}
+\]
+then all labels of $\mathcal F'_j$ satisfy (C10) with $j+1$ in place of $j$.
+\lean{FH.\allowbreak{}PB.\allowbreak{}C\_\allowbreak{}6g,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}C10}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}PB.\allowbreak{}C\_\allowbreak{}6g,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}C\_\allowbreak{}6\_\allowbreak{}step,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}C\_\allowbreak{}6\_\allowbreak{}integers,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}C\_\allowbreak{}6\_\allowbreak{}failed}
+An eligible label has $m<2^{j+1}$, so its footprint has diameter less than $R_j/100$. An ineligible label has $m\ge2^{j+1}$ and keeps its footprint. The quantities on the right of (C10) grow by the factors $\varrho/2$ and $\varrho^3/2$ from $j$ to $j+1$, which is more than enough for it.
+
+A new label (iii), (iv), (v) has size $m+2^j\ge2^{j+1}$ and footprint $B(a_A,32R_j)$, of diameter at most $64R_j+1\le67R_j$ and volume at most $C_v(33R_j)^3$. The required bounds follow from $\varrho\ge134\cdot200$ and $\varrho^3\ge4C_v33^3$. A cluster has $n\ge2$ members of size at least $2^j$, so its size is at least $2^{j+1}$. It is connected through the sets $\widetilde S$, so its diameter and its volume are at most the sums of those of the $\widetilde S$, and each member pays for its own part.
+
+Flags are inherited, except that a failed label has the single flag of radius $R_j$. For this one $R_j\le R_{j+1}/\varrho$ and $R_j^{3/2}\le\frac18R_{j+1}^{3/2}$. The upper bound on the sum of the other $r_i^{3/2}$ is additive over the members.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{C.d}\begin{lemma}[separation of marks and flags]\label{C.d}
+Suppose that marks and reserved balls of every label of $\mathcal F$ lie in its footprint and that eligible footprints lie in $B(a_A,R/20)$. If every label of $\mathcal F$ has the separation property (ii) of Definition~C.c where its coefficient is not zero, then so has every label of $\mathcal F'$.
+\lean{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}sep\_\allowbreak{}new}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}sep\_\allowbreak{}new}
+In a cluster the true members have disjoint footprints. A mark of one member therefore lies in no reserved ball of another, and dummies have neither marks nor flags. In a failed label the only flag has centre $a_A$ and radius $R$, and all marks lie in $B(a_A,R/20)$. The other cases are inherited or have no marks.
+\end{leanproof}
+
+\subsection{The local comparison and the size of the averages}
+
+The input is the following pair of inequalities for a potential $U$ at zero field and at the scale $R$. Let $R\le s(Q)\le2R$, and let $e$ be an admitted plain record of $Q$. Write $\langle F\rangle_{G}=\int F\,e^{\operatorname{Re}U[Q](\omega,G)}\,\mu^Q_G(d\omega\mid e)$ at $y=0$. \lean{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}LCrS}
+
+(C12) Let $G$ be a legal mark list in $Q$ at depth at least $s/6$. Let $(x_i,r_i)$ be flags with $r_0\le r_i\le s/K$, whose balls $B(x_i,16r_i)$ are pairwise disjoint and lie in $Q$ at depth at least $s/6$, with every mark in $B(x_i,16r_i)$ already in $B(x_i,r_i/20)$. Then, with $P(F_i)$ the probability over trial lists,
+\[
+\Bigl\langle\prod_iP(F_i)\Bigr\rangle_{G}\le\langle1\rangle_{\emptyset}\exp\Bigl(C_{\rm cl}k(G)-c_{\rm cl}\sum_ir_i^{3/2}\Bigr). \tag{C12}
+\]
+\lean{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}LCrS}
+
+(C13) If $g=0$ then $n(Q,e)=0$. If $e$ is the record of some history with some mark list, then
+\[
+e^{-C_{\rm low}s^3}\le g^{-|n(Q,e)|}\,\langle1\rangle_\emptyset. \tag{C13}
+\]
+\lean{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}LCrS,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}Realized}
+
+\renewcommand{\thetheorem}{C.7}\begin{lemma}[count moment]\label{C.7}
+Let $\nu$ be a measure, $K\ge0$ measurable, $\nu(1)\le Ze^{x}$ and $\nu(e^{K})\le Ze^{y'}$. Then $\nu(e^{tK})\le Z\exp((1-t)x+ty')$ for $0\le t\le1$. Consequently, under the stage hypotheses at $j$ and the lower bounds on $R_0$ in Lemma~C.8, for a trial cube $Q$ at the scale $R_j$, a realized admitted plain record, and $G$, $(x_i,r_i)$ as in (C12),
+\[
+\Bigl\langle e^{tK}\prod_iP(F_i)\Bigr\rangle_{G}\le\langle1\rangle_\emptyset\exp\Bigl((1-t)\bigl(C_{\rm cl}k(G)-c_{\rm cl}\sum_ir_i^{3/2}\bigr)+8t\,C_\sharp R_j^3\Bigr),\qquad 0\le t\le1, \tag{C14}
+\]
+where $C_\sharp=C_n+C_{\rm low}+8C_v$.
+\lean{FH.\allowbreak{}C.\allowbreak{}C\_\allowbreak{}7,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}C14}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}C.\allowbreak{}C\_\allowbreak{}7,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}C14}
+The first statement is H\"older's inequality with exponents $1/(1-t)$ and $1/t$. For the second let $\nu$ be the measure in (C12) with the flag probabilities as density. The bound with $x$ is (C12). For the bound with $y'$ drop the flag probabilities and use the crude bound with $e^K$. The potential $U[Q]$ is at most a constant times the number of cells of $Q$, by (C17), since $\sum_iC_4R_i^9e^{-\lambda_i2^i}\le1$. Dividing by the lower bound (C13) the powers of $g$ cancel, and the exponent is at most $C_\sharp s^3\le8C_\sharp R_j^3$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{C.8}\begin{lemma}[conditional ratio]\label{C.8}
+Assume the stage hypotheses at $j$ and $R_0\ge1$, $R_0\ge2C_4$, $R_0\geq 2|C_5|$, $R_0\ge3(8|C_5|(C_\sharp+1)c_s+16C_v)$. Let $A$ be an eligible label of $\mathcal F$, $Q_i$ a trial cube about $a_A$ at scale $R_j$, and $e$ a realized admitted plain record. For $|y|\le\delta_{j+1}$:
+\begin{enumerate}[label=(\alph*)]
+\item $\bigl|D_i(e;y)/D_i^0(e)-1\bigr|\le\frac12$, where $D_i^0(e)=\langle1\rangle_\emptyset>0$;
+\item $D_i(e;y)\ne0$ and $|N_i(e;y)/D_i(e;y)|\le3\,\mathsf b_A$;\hfill(C16)
+\item $|G_A(\omega,G;y)|\le\mathsf d_A=6R_j^6\,\mathsf b_A$ for all $\omega$ and $G$;
+\item $G_A$ is holomorphic in $|y|<\delta_{j+1}$, real for real $y$, and reads $(\omega,G)$ only in $B(a_A,4R_j)$.
+\end{enumerate}
+\lean{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}D\_\allowbreak{}ratio,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}NDle,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}GA\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}GA\_\allowbreak{}hol,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}GA\_\allowbreak{}real,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}GA\_\allowbreak{}reads,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}ThU}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}D\_\allowbreak{}ratio,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}N\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}NDle,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}GA\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}GA\_\allowbreak{}hol,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}GA\_\allowbreak{}real,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}GA\_\allowbreak{}reads}
+By (C2) and by (C17), with Schwarz's lemma for the functions of $U$, the integrand at $y$ is the integrand at $0$ times $e^{\zeta}$ with $|\zeta|\le tK+\eta$, where $t$ is of order $|y|$. Since $|y|\le c_sR_j^{-10}$ and $s\le2R_j$, both $\eta$ and $8tC_\sharp R_j^3$ are small under the stated condition on $R_0$.
+
+(a) With $|e^\zeta-1|\le e^{|\zeta|}-1$ and (C14) for $G=\emptyset$ and no flags, the difference $|D-D^0|$ is at most $D^0(e^{\eta+8tC_\sharp R_j^3}-1)\le\frac12D^0$. Positivity of $D^0$ is (C13).
+
+(b) By (C3) the integrand of $N_i$ is at most $\mathsf A_Ae^{-\kappa k}\prod1_{F_i}$ times the weight. Integrate over the trial lists of the flags; this gives the probabilities $P(F_i)$. The marks and reserved balls of $A$ lie in $B(a_A,R_j/20)$, hence at depth at least $s/6$ in $Q_i$. By (C14) and $\kappa\ge\max(C_{\rm cl},0)+1$, $c_0\le c_{\rm cl}/2$, $1-t\geq\frac12$,
+\[
+|N_i|\le D^0\mathsf A_A\exp\Bigl(-c_0\sum_ir_i^{3/2}\Bigr)e^{1/3}\le\tfrac32\,\mathsf b_A\,D^0 .
+\]
+With (a), $|N_i/D_i|\le3\mathsf b_A$.
+
+(c) There are $n_{R_j}$ trials, and $n_{R_j}\le2R_j^6$. If a record is not admitted the term is $0$ by definition.
+
+(d) Numerator and denominator are integrals of holomorphic functions with a common integrable majorant, and the denominator does not vanish. They are real at real $y$. The trial cubes lie in $B(a_A,2R_j)$, and a record of such a cube together with admission reads only cells near it.
+\end{leanproof}
+
+\subsection{The stage estimate}
+
+\renewcommand{\thetheorem}{C.10}\begin{proposition}[stage estimate]\label{C.10}
+For every $C_v\ge1$ there is a constant $C_{4,0}$, and for all constants as above with this $C_v$ and $C_4\ge C_{4,0}$, and all $C_5$, there is $R_1$, such that for $R_0\ge R_1$ the following holds for every path model of the class, every $j$ and every $(U,\mathcal F)$ satisfying the stage hypotheses at $j$.
+\begin{enumerate}[label=(\alph*)]
+\item (C17) holds for $U+V_j$ at $j+1$, and the functions of $U+V_j$ have property (iii) of Definition~C.c with $\delta_{j+1}$.
+\item All labels of $\mathcal F'_j$ satisfy Definition~C.3 with $\delta=\delta_{j+1}$.
+\item For every cell $z$, $\displaystyle\sum_{A\in\mathcal F'_j:\,z\in S_A}\mathsf b_Ae^{\lambda_{j+1}m_A}\le5R_j^{-50}\le1$.
+\end{enumerate}
+\lean{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}C\_\allowbreak{}10\_\allowbreak{}6}
+\end{proposition}
+\begin{leanproof}{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}C\_\allowbreak{}10\_\allowbreak{}6,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}new\_\allowbreak{}lab,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}new\_\allowbreak{}B}
+\emph{New potential.} By (C10) every label has $m\ge2^j$. If $B(a_A,4R_j)$ contains $z$, then $S_A$ meets the ball of radius $9R_j$ about $z$. Summing property (v) of Definition~C.c over the cells of this ball gives $\sum\mathsf b_A\le C_v(9R_j)^3e^{-\lambda_j2^j}$, and with Lemma~C.8(c) the sum over $A$ of $\sup|G_A|$ is at most $4374\,C_vR_j^9e^{-\lambda_j2^j}$. This is (C17) for generation $j$. \lean{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}V17,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}GA\_\allowbreak{}le}
+
+A cube of side at most $2R_j$ meets at most a constant times $C_vR_j^3$ cells, so $|V[Q]|\le C\,C_v^2R_j^{12}e^{-\lambda_j2^j}$ and $|1-e^{-V[Q]}|\le\varepsilon_j$, with
+\[
+\varepsilon_j=C_4R_j^{12}e^{-\lambda_j2^j},\qquad C_4\ge69984\,C_v^2. \tag{C18}
+\]
+This, with Lemma~C.8, gives (C3) for the residual labels. For clusters (C3) is multiplicative, and for failed labels it holds by definition. \lean{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}Von,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}res\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}C40,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}new\_\allowbreak{}ok}
+
+\emph{Change of weight.} By the definition of $\lambda_j$,
+\[
+\lambda_j-\lambda_{j+1}=\frac{C_P\log(2R_j)}{2^j},\qquad C_P\ge200 .
+\]
+Every label at stage $j$ has $m\ge2^j$. Hence $e^{\lambda_{j+1}m}\le(2R_j)^{-200\,m/2^j}e^{\lambda_jm}$, and half of the decay may be spent on geometry. \lean{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}lamW,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}lam\_\allowbreak{}up}
+
+\emph{Clusters.} Give a true label the weight $\zeta=\mathsf b_Ae^{\lambda_{j+1}m_A}$ and a dummy the weight $\mathsf d_Ae^{\lambda_{j+1}m_A}$. Two particles are adjacent if their sets $\widetilde S$ meet. Put $\alpha=\frac12(\lambda_j-\lambda_{j+1})m$. By the change of weight and by property (v), the sum of $\zeta e^{\alpha}$ over the particles with $z\in\widetilde S$ is at most
+\[
+\bigl(1+(1+6R_j^6)C_v(65R_j)^3\bigr)(2R_j)^{-100} \tag{C19}
+\]
+for every cell $z$. Summing over the cells of $\widetilde S_p$ bounds the sum over the particles adjacent to $p$ by $\alpha(p)$.
+The combinatorial input is this. Let $\mathrm{adj}$ be a reflexive relation on a finite set $P$, and $\zeta,\alpha\ge0$ with
+\[
+\sum_{q\,\sim\,p}\bigl(e^{\zeta(q)}-1\bigr)e^{\alpha(q)}\le\alpha(p)\qquad\text{for all }p. 
+\]
+Then the sum over connected lists $(q_1,\dots,q_n)$ with some $q_i\in Z$ of $\frac1{n!}\prod\zeta(q_i)$ is at most $\sum_{p\in Z}(e^{\zeta(p)}-1)e^{\alpha(p)}$. To prove it, group the lists by their set of values. Lists with a given set $\{p_1,\dots,p_k\}$ of values contribute at most $\prod(e^{\zeta(p_i)}-1)$. The sum over connected sets is bounded by removing a point of $Z$ and splitting the rest into parts attached to it, by induction on the number of points. \lean{FH.\allowbreak{}R5.\allowbreak{}lists\_\allowbreak{}fin,\allowbreak{}FH.\allowbreak{}R5.\allowbreak{}lists\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}R5.\allowbreak{}sets\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}R5.\allowbreak{}range\_\allowbreak{}exp,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}c19,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}E19\_\allowbreak{}le}
+
+Apply this with $Z$ the set of particles with $z\in\widetilde S$. Since $e^\zeta-1\le2\zeta$, the clusters through $z$ contribute at most twice (C19), which is at most $R_j^{-50}$ for $R_0$ large. \lean{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}c20,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}clus\_\allowbreak{}val,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}B1,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}E19\_\allowbreak{}le}
+
+\emph{The other new labels.} Ineligible labels are single particles, and (C19) bounds their sum. For a failed label the size increases by $2^j$, so the factor $e^{\lambda_{j+1}2^j}$ has to be paid. Its old flags are given up, which costs $e^{c_0\sum r_i^{3/2}}\le e^{c_0R_j^{3/2}/4}$ by (C10) and $m<2^{j+1}$. The new flag gives $e^{-c_0R_j^{3/2}}$. Since $\varrho^\nu<\sqrt2$ and $\varrho\ge26800$, the exponent $\nu$ is small, $\lambda_{j+1}2^j\le\frac12c_0R_j^{3/2}$ for $R_0$ large, and the new flag pays for both. For a residual label the factor $\varepsilon_j$ contains $e^{-\lambda_j2^j}$, and
+$e^{\lambda_{j+1}2^j}\varepsilon_j=C_4R_j^{12}(2R_j)^{-C_P}$. The remaining sum over the old labels is again bounded by (C19), which is at most $R_j^{-50}$ for $R_0$ large. With the clusters there are five classes, and the total is at most $5R_j^{-50}$. \lean{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}single\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}new\_\allowbreak{}B}
+\end{leanproof}
+
+\renewcommand{\thetheorem}{C.11(a)}\begin{theorem}[all stages]\label{C.11a}
+For every $C_v\ge1$ there is $C_{4,0}$ such that for constants as in Proposition~C.10, all $C_5$ and all $C_r$ there is $R_1\geq 1$ with the following property. Let $R_0\ge R_1$. Let $M$ be a path model of the class with period at least $200R_i$. Let $\mathcal F_0$ be a family of labels without flags that satisfies Definition~C.3 with $\delta=y_*$, with $|S|+\operatorname{diam}S\le C_rm$, with $\sum_{A:z\in S_A}\mathsf b_Ae^{\lambda_0m_A}\le1$ for all $z$, and with legal marks. If (C12), (C13) hold for $U^{[k]}$ at $R_k$ for all $k\le i$, then the stage bounds of Definition~C.c hold for $(U^{[k]},\mathcal F_k)$ for all $k\le i+1$.
+\lean{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}pre6,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}In5}
+\end{theorem}
+\begin{leanproof}{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}pre6}
+Induct on $k$. At $k=0$ the potential is zero, and (C10) follows from $|S|+\operatorname{diam}S\le C_rm$ for $R_0$ large. The step is Lemma~C.6 for the geometry, Lemma~C.d for the separation, and Proposition~C.10 for the rest. The constant $1$ in property (v) is restored because $5R_k^{-50}\le1$.
+\end{leanproof}
+
+\subsection{From the planar comparison to the torus}
+
+\nolean{Theorems~B.h and~G.8 give the comparison for cubes in the plane, with the prefix potential defined below, when the induction of Part J supplies the assertions at smaller sides. The construction of the stages runs on a torus, with the potential of the torus. The passage between the two is the subject of this subsection. It is needed only for histories in general position, and it is proved only for them.}
+
+\renewcommand{\thetheorem}{C.e}\begin{definition}[retained histories]\label{C.e}
+A history on the torus is \emph{retained} at rate $g$ if no two of its free events occur at the same time and, when $g=0$, it has no free pin.
+\lean{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}General.\allowbreak{}Fine}
+\end{definition}
+
+For every mark list, $\mu_{g,G}$-almost every history is retained. The path model restricted to retained histories is again in the class, and the functions of all stages computed in it agree with those computed on all histories. \lean{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}General.\allowbreak{}fine\_\allowbreak{}law,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}General.\allowbreak{}cover,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Inset.\allowbreak{}lower}
+
+The planar local comparison, denoted (LC$_k$) at rate $g$ with constants $(C,c,C_{\rm low})$, is the following pair of statements. Let $Q$ be a cube with $R_k\le s\le2R_k$, with an admitted wall of half-actions. The first is the bound of the partition function with a graph $G$ of $E$ full edges and flags of radii $r_f\ge r_0$, both at depth at least $s/6$, by $\exp(C\,E-c\sum_fr_f^{3/2})$ times the one without them. The second is $e^{-C_{\rm low}s^3}g^{|n|}\le Z_{\emptyset}$ with $n$ the net pin number of the wall. The potential in both is the prefix $\Phi^{[k],0,g}$ of Definition~C.f. \lean{FHGR.\allowbreak{}U.\allowbreak{}LC2,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}LC}
+
+\renewcommand{\thetheorem}{C.g}\begin{lemma}[planar comparison implies torus comparison]\label{C.g}
+Let the constants of the stages be those of Part J. Let $C_{\rm low}>0$. Fix admissible data and parameters $q=(D_f,\Lambda,r_0,\varepsilon_0,R_0,\varepsilon)$ above a threshold that depends on the fixed data only (Part J), with $\Lambda+2\le C_{\rm cl}$, $c_{\rm cl}\le\frac12$ and $K\ge K_0$, where $K$ is the constant of the stages and $K_0$ is the integer called $K$ in the list of Definition~J.a. Let $0\le g\le1$, let $\mu$ be in the slope range at some $S\ge1$ and $m$ a subgradient as in Part J. Let $d,J\ge200R_i$ be even. If (LC$_k$) holds at rate $g$ with constants $(\Lambda+1,1,C_{\rm low})$ for all $k\le i$, then for all $k\le i$ the torus potential $U^{[k]}$ satisfies (C12) with $C_{\rm cl},c_{\rm cl}$ at all retained records, and on the model restricted to retained histories it satisfies (C12) and (C13) with $C_{\rm low}+1$.
+\lean{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}SimplePath.\allowbreak{}TestBridge,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}lcb\_\allowbreak{}half,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}SimplePath.\allowbreak{}Paired,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}SimplePath.\allowbreak{}of\_\allowbreak{}test}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}lcb\_\allowbreak{}half,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}needCompareU,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Rim.\allowbreak{}stages,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}SimplePath.\allowbreak{}of\_\allowbreak{}test}
+Induct over the stages. At stage $k$ the statement for smaller stages is available, hence so are the bounds of Theorem~C.11(a) up to stage $k$, on both sides.
+
+\emph{Small radii.} Let $R_k\le R_0^{58}$; this includes all $k\le684$. On a cube of side at most $2R_k$ the torus energy and the planar energy are each at most $\mathrm{err}_k=(2R_k)^3/(2R_0^{178})$ in modulus. Replacing one energy by the other in the numerator and in the denominator costs $e^{4\,\mathrm{err}_k}$ in all, and $4\,\mathrm{err}_k\le1/R_0$. The room between $(\Lambda+1,1)$ and $(C_{\rm cl},c_{\rm cl})$, after a loss of $E/10$ for the markers, is at least $\frac9{10}E+(1-c_{\rm cl})\sum_fr_f^{3/2}$. This is at least $1/R_0$ as soon as there is one edge or one flag, because $c_{\rm cl}\le\frac12$ and every $r_f\ge1$. With no edge and no flag (C12) is trivial. So the planar comparison gives (C12). At $k=0$ there is no potential. \lean{FH.\allowbreak{}RiskH.\allowbreak{}Window.\allowbreak{}stages,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}Window.\allowbreak{}first,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}Window.\allowbreak{}err,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}Window.\allowbreak{}small,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}Window.\allowbreak{}marked,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}Window.\allowbreak{}flags,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}Window.\allowbreak{}fixed,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Rim.\allowbreak{}stages}
+
+\emph{Reduction for large radii.} Let $R_k>R_0^{58}$. The reduction to regular records has two steps. The first has a cost, the second is a limit.
+
+First, free events at the times of the two time faces of $Q$ are replaced by prescribed units. A retained history has at most one free event at each time, so at most four cells are touched. The energies change by at most $\frac1{80}$ per touched cell on each side. The total loss is at most $\frac1{10}(E+\sum_fr_f^{3/2})$. So it is enough to prove (C12) for records without free events at the faces, with $(C_{\rm cl}-\frac1{10},\,c_{\rm cl}+\frac1{10})$ in place of $(C_{\rm cl},c_{\rm cl})$. \lean{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Rim.\allowbreak{}sufficient,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Rim.\allowbreak{}return\_\allowbreak{}cost,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Rim.\allowbreak{}reserve,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Rim.\allowbreak{}fill\_\allowbreak{}le}
+
+Second, call a history \emph{regular} if at most one action occurs at each time, if all prescribed units act at a single site and carry no charge, and if no action occurs at the times of the two faces. Let a retained history have no free event at the faces. Keep its free events and their times, and move the prescribed changes at the single sites to separate times near the old ones. This gives a sequence of regular retained histories with the same letters at the two faces, and the unnormalized integrals on both sides of (C12) converge along it. Hence the inequality with the reserve $\frac1{10}$ passes to the limit, and only regular retained records remain. \lean{FH.\allowbreak{}RiskH.\allowbreak{}Sync.\allowbreak{}Regular,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Pure.\allowbreak{}Ready,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Pure.\allowbreak{}reach,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Port.\allowbreak{}converge,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Port.\allowbreak{}closed,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Port.\allowbreak{}dense,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Pure.\allowbreak{}reduce,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}sliced\_\allowbreak{}of}
+
+\emph{Geometry of the two pictures.} Lift the exterior of such a regular history to the plane and place an interior run in the cube. For every support $X$ of small diameter that meets $Q$ and contains no cell of a mark, the planar history shows on $X$ what the torus history shows. By Lemma~C.i below, the planar prefix on $X$ and the sum of torus functions whose supports project onto $X$ then agree. \lean{FH.\allowbreak{}RiskH.\allowbreak{}Clip.\allowbreak{}merged\_\allowbreak{}view,\allowbreak{}FH.\allowbreak{}TT.\allowbreak{}need\_\allowbreak{}data}
+
+\emph{Comparison of energies.} Let $\Delta(\omega)$ be the torus energy $U^{[k]}[Q]$ of a history minus the planar sum $\sum_{X\cap Q\ne\emptyset}\Phi^{[k]}_X$ of its lift. Supports have diameter at most $9R_k$, so they do not wrap round the torus. Consider two histories with the same exterior: $\omega_1$ is a filling with the marks, and $\omega_0$ is the regular history that was fixed for the record, with its own interior. Supports that miss the cells of the marks contribute equally on both sides. A torus function can have the hull of such a support $X$ although its own refined support misses the cells of $Q$. These functions depend only on the exterior and cancel in the difference. The rest is charged to the cells of the marks. By (C17) the sum of the torus functions through a cell is at most $7/80$ and that of the planar functions at most $1/40$, so that
+\[
+|\Delta(\omega_1)-\Delta(\omega_0)|\le\tfrac9{80}\,\#\{\text{cells that carry marks}\}\le\tfrac9{40}E\le\tfrac12E ,
+\]
+since a graph with $E$ edges has at most $2E$ such cells.
+\lean{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Hull.\allowbreak{}energy\_\allowbreak{}split,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Hull.\allowbreak{}planar\_\allowbreak{}sum,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Hull.\allowbreak{}compare\_\allowbreak{}at,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Hull.\allowbreak{}compare,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}gap,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}cells\_\allowbreak{}price}
+
+\emph{Conclusion.} Let $C=\Delta(\omega_0)$; it is fixed with the record. The markers of the graph change the energies by at most $E/4$ more, so the numerator on the torus is at most $e^{C+3E/4}$ times the planar numerator. The torus denominator is at least $e^{C}$ times the planar one. The markers in the planar functions cost another $E/10$. Then the planar comparison applies, and the factor $e^C$ cancels. The exponent is at most $(\Lambda+1+\frac34+\frac1{10})E-\sum_fr_f^{3/2}$. This is at most $(C_{\rm cl}-\frac1{10})E-(c_{\rm cl}+\frac1{10})\sum_fr_f^{3/2}$, since $C_{\rm cl}\ge\Lambda+2$ and $c_{\rm cl}\le\frac12$. \lean{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}numerator,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}erase,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}zplain\_\allowbreak{}cost,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}denominator,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}compare\_\allowbreak{}all,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}Rim.\allowbreak{}settle,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}rate\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}test\_\allowbreak{}of\_\allowbreak{}need}
+
+\emph{Lower bound.} For (C13) only sizes are needed. On both sides the energy over a cube is at most $s^3/2$ in modulus, so the planar lower bound passes to the torus with $C_{\rm low}+1$. \lean{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Inset.\allowbreak{}lower,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Inset.\allowbreak{}complete,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}SimplePath.\allowbreak{}of\_\allowbreak{}test}
+\end{leanproof}
+
+\subsection{The canonical prefix}
+
+\renewcommand{\thetheorem}{C.f}\begin{definition}[prefix]\label{C.f}
+For $k\ge0$ let $\mathsf s_k=2(\lceil100R_k\rceil+4)$, an even integer with $\mathsf s_k\ge200R_k$. Let $U^{[k]}$ be the potential of stage $k$ on the torus $\mathsf s_k\times\mathsf s_k\times\mathsf s_k$, at rate $g$. For a finite set $X$ of ordinary cells, a planar history $h$ with markers, and a real field $y$, define $\Phi^{[k],y,g}_X(h)$ as follows. If $g=0$ and $h$ has a pin in $X$, the value is $0$. If $X$, moved near the origin by an even spatial and an integer time translation, does not fit into the torus, the value is $0$. Otherwise take a torus history that shows on the image of $X$ what $h$ shows on $X$, and let $\Phi_X^{[k],y,g}(h)$ be the real part of the sum of all functions of $U^{[k]}$ whose refined support has the image of $X$ as its hull of ordinary cells; if there is no such torus history the value is $0$.
+\lean{FH.\allowbreak{}R6.\allowbreak{}prefB,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}prefTB,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}valB,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}stB,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}sid,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}sid\_\allowbreak{}ge}
+\end{definition}
+
+Several refined supports can have the same hull. The sum over all of them is what makes the definition independent of the refinement. For a torus $d\times d\times J$ of any other size write $\Phi^{[k],y,g;d,J}_X$ for the same construction on it. \lean{FH.\allowbreak{}R6.\allowbreak{}prefTB}
+
+\renewcommand{\thetheorem}{C.11}\begin{theorem}[the canonical prefix]\label{C.11}
+Let the constants be those of Part J, and let the parameters be above a threshold that depends on the fixed data only. Let $\mu$ be in the slope range and $m$ the subgradient as in Part J. Write $J(D)=\min\{j:(\log(2+D))^{M}<R_j\}$.
+\begin{enumerate}[label=(\alph*)]
+\item\emph{Independence of the torus.} For $0\le g\le1$, a real field $y$ with $|y|\le\delta_k$ and even $d,J\ge200R_k$, one has $\Phi^{[k],y,g;d,J}=\Phi^{[k],y,g}$.
+\item\emph{Structure.} At zero field and zero rate, for $k\le J(D)$, $D\ge1$: $\Phi^{[0]}=0$; $\Phi^{[k]}_X$ reads histories and markers only in $X$; it is invariant under even spatial and integer time translations; it vanishes if a free pin lies in $X$, if $X$ is empty and if $X$ is not connected; it is measurable in the times of the free events; it is invariant under both reflections of the lattice axes; and it is invariant under time reversal at every history that defines a path, whose events occur at pairwise different times, none of them an integer.
+\item\emph{Increments.} For every $C_{\rm low}>0$ there are $C_{17}$ and a function $c_s(D_f,\Lambda,r_0,\varepsilon_0)>0$ with the following property. Let $0\le g\le1$, let $y$ be real with $|y|_2\le c_sR_i^{-10}$, and let (LC$_k$) hold at rate $g$ with constants $(\Lambda+1,1,C_{\rm low})$ for all $k\le i$. Then there are numbers $\beta(X)$ with
+\[
+\bigl|\Phi^{[i+1],y,g}_X-\Phi^{[i],y,g}_X\bigr|\le\beta(X),\qquad
+\sum_{X\ni z}(1+\operatorname{diam}X)^6\beta(X)\le C_{17}R_i^{15}e^{-R_i^{\nu}}\quad\text{for all cells }z.
+\]
+The threshold here depends also on $C_{\rm low}$.
+\item\emph{Smallness.} Let $D\ge1$ and $k\le J(D)$, and let (LC$_i$) hold at rate $0$ with constants $(\Lambda+1,1,C_{\rm low})$ for all $i<k$. Then there is $\beta\ge0$ with $|\Phi^{[k],0,0}_X|\le\beta(X)$ and $\sum_{X\ni z}(1+\operatorname{diam}X)^6\beta(X)\le\varepsilon_0\le1$ for all $z$. The threshold here depends also on $C_{\rm low}$.
+\end{enumerate}
+\lean{FH.\allowbreak{}R6.\allowbreak{}CanB6,\allowbreak{}FH.\allowbreak{}CN.\allowbreak{}canB6\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}CT.\allowbreak{}cht,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}PrefS,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}prefS\_\allowbreak{}of,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}C10T,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Track.\allowbreak{}c10\_\allowbreak{}CN,\allowbreak{}FHGR.\allowbreak{}C17,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}C11preS,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}c11\_\allowbreak{}of,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}PotOkM}
+\end{theorem}
+
+\begin{leanproof}{FH.\allowbreak{}CN.\allowbreak{}canB6\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}CT.\allowbreak{}cht,\allowbreak{}FH.\allowbreak{}CN.\allowbreak{}sinvC,\allowbreak{}FH.\allowbreak{}CN.\allowbreak{}stage\_\allowbreak{}iso}
+\emph{Part (a).} A \emph{chart} between two path models is a correspondence between parts of the two cell sets, together with corresponding histories, marks, trial lists, admissions, densities and kernels. The stages are natural: if two models are related by a chart at the scales $R_0,\dots,R_{k-1}$, and the primitive families correspond, then the families and potentials of stage $k$ correspond. This is proved by induction on the stage from the definitions (C8), (C9) and Definition~C.b. The structural facts used are that eligible footprints lie in $B(a_A,R_j/20)$ and that a function whose support meets a trial cube has its support in $B(a_A,32R_j)$; they need no comparison hypothesis. Two tori with periods at least $200R_k$ have such charts about every point, wide enough for all supports of diameter at most $9R_{k-1}$. A support of $U^{[k]}$ is a ball of radius $4R_i$, $i<k$, so for larger $X$ both sides are zero.
+\end{leanproof}
+\begin{leanproof}{FH.\allowbreak{}R6.\allowbreak{}prefS\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}SY.\allowbreak{}symT\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}P84S.\allowbreak{}sym,\allowbreak{}FH.\allowbreak{}P84S.\allowbreak{}Motion.\allowbreak{}family,\allowbreak{}FH.\allowbreak{}P84S.\allowbreak{}Attached.\allowbreak{}sym\_\allowbreak{}of\_\allowbreak{}local}
+\emph{Part (b).} Reading, periods, the pin rule, measurability and the empty set follow from the definition; connectedness holds because each support is a ball. For the reflections and the time reversal it is first shown that the motion carries the primitive family of the torus into itself, with the same laws and coefficients, at zero field and zero rate. Then the induction of (a) is applied on the torus of Definition~C.f, with the motion in place of the chart: cubes, trial laws, admission and kernels are carried into each other. For $k=0$, for empty $X$ and for $\operatorname{diam}X>9R_{k-1}$ both sides are zero. For time reversal a cell $[j,j+1)$ is carried to $(-j-1,-j]$. The two conventions differ for an event at an integer time, which is why the class of histories is restricted. \lean{FH.\allowbreak{}R6.\allowbreak{}prefB\_\allowbreak{}zero,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}prefB\_\allowbreak{}reads,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}prefB\_\allowbreak{}periods,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}prefB\_\allowbreak{}nopin,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}prefB\_\allowbreak{}empty,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}prefB\_\allowbreak{}shape,\allowbreak{}FH.\allowbreak{}SY.\allowbreak{}SymR,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}SymT}
+\end{leanproof}
+\begin{leanproof}{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Track.\allowbreak{}c10\_\allowbreak{}CN,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Track.\allowbreak{}c10\_\allowbreak{}B6S,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Track.\allowbreak{}diff,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Track.\allowbreak{}fibre,\allowbreak{}FH.\allowbreak{}PB.\allowbreak{}lam\_\allowbreak{}two}
+\emph{Part (c).} By (a) both prefixes may be computed on the torus of side $\mathsf s_{i+1}$. Lemma~C.g supplies (C12), (C13) there on retained histories for $k\le i$, and Theorem~C.11(a) for all stages gives (C17) for the generation $i$. The difference of the prefixes on $X$ is the sum of the functions of generation $i$ with hull $X$. On this torus the diameter of $X$, the number of cells and the number of sets $X$ with a given hull image are bounded by powers of $\mathsf s_{i+1}$. The weighted sum through a cell is therefore at most $4(1+\mathsf s_{i+1})^{12}\,C_4R_i^9e^{-\lambda_i2^i}$, and $\mathsf s_{i+1}+1$ is at most a constant times $R_i$. By the definition of $\lambda_i$ and by $\varrho^\nu<2$,
+\[
+\lambda_i2^i\ge R_i^{\nu}+200\log(2R_i),
+\]
+and the logarithm pays for the additional powers of $R_i$. A history that is not retained is handled through the reading property: on the support $X$ its picture is shown by a retained one, or the value is $0$ on both sides.
+\end{leanproof}
+\begin{leanproof}{FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}c11\_\allowbreak{}of,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}c10z\_\allowbreak{}of}
+\emph{Part (d).} Sum (c) at $y=0$, $g=0$ over $i<k$, starting from $\Phi^{[0]}=0$. For $R_0$ large each term is at most $R_i^{-1}$, and $\sum_iR_i^{-1}\le R_0^{-1}/(1-\varrho^{-1})\le\varepsilon_0$, since $R_0$ is chosen after $\varepsilon_0$. The structural properties are (b).
+\end{leanproof}
+
+The form of (d) used in Part G is stated at a side $D$, for $\Phi_D=\Phi^{[J(D)]}$. The local comparisons needed for it have sides at most $2R_{J(D)-1}\le2(\log(2+D))^{M}$, and they are part of the induction hypothesis for large $D$. In the same way, for $\frac12D_f\le s\le D$, the energies of a cube of side $s$ with the potentials $\Phi_D$ and $\Phi_s$ differ by at most $1/100$. The partition functions of a box with sides at most $R$ formed with $\Phi_R$ and $\Phi_D$, $fR\le D\le R$, differ by a factor at most $e^{C_rR^2}$ for $R\geq R_0(f)$. \lean{FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}c11\_\allowbreak{}forms,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}C11at,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}C11D,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}C11tl,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}A1at,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}TailLe,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}PreCh,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}preCh\_\allowbreak{}of}
+
+\renewcommand{\thetheorem}{C.i}\begin{lemma}[supports in any position]\label{C.i}
+Let the constants be those of Part J, and let the parameters be above a threshold that depends on the fixed data only. Let $0\le g\le1$, let $y$ be a real field with $|y|\le\delta_k$ and let $d,J\ge200R_k$ be even. Let $w$ be a torus history in general position with a list of prescribed marks, and let $X$ be a set of planar cells, in any position, that meets the fundamental domain $[0,d)^2\times[0,J)$, satisfies $4\operatorname{diam}X<\min(d,J)$ and contains no mark. Then the sum of the functions of the torus potential $U^{[k]}$ whose hull is the image of $X$, at the history $w$, equals $\Phi^{[k],y,g}_X$ at the lift of $w$.
+\lean{FH.\allowbreak{}TT.\allowbreak{}need\_\allowbreak{}shift,\allowbreak{}FH.\allowbreak{}CY.\allowbreak{}GT.\allowbreak{}NeedShift,\allowbreak{}FH.\allowbreak{}CY.\allowbreak{}GT.\allowbreak{}Exposed}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}TT.\allowbreak{}need\_\allowbreak{}shift,\allowbreak{}FH.\allowbreak{}TT.\allowbreak{}need\_\allowbreak{}shift\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}TT.\allowbreak{}core,\allowbreak{}FH.\allowbreak{}TT.\allowbreak{}need\_\allowbreak{}at,\allowbreak{}FH.\allowbreak{}TT.\allowbreak{}inv\_\allowbreak{}of}
+By Theorem~C.11(a) the prefix may be computed on the same torus. It remains to compare $X$ with its translate near the origin. The translation is by an even spatial and an integer time vector, so it maps the primitive labels, trial laws, admission and kernels into themselves, and by the induction over the stages the sums over a fibre of the hull map are carried into each other. At $k=0$ both sides are zero. If $\operatorname{diam}X>9R_{k-1}$ no support has hull $X$ and both sides are zero.
+\end{leanproof}
+
+\subsection{The exact trace and the positive ensemble}
+
+We now compare the exact trace $Z_{\rm ex}(y,g)$ of Part A on the torus $d\times d\times J$ with the partition function
+\[
+Z^\Phi(y,g)=\int w_y\,e^{\Phi^{[J(d)],y,g}}\,d\mu_{g,\emptyset}
+\]
+of the prefix. Write $P=\frac1{V}\log Z$ for the corresponding pressures, with $V=d^2J$ and the normalization of Part G. The rate $g$ lies in the range (G11), $w_d\le g\le2d^{-\gamma}$, with $w_d=e^{-d^{\kappa_s}}$ the base rate of Definition~G.0e. \lean{FH.\allowbreak{}C.\allowbreak{}Zper,\allowbreak{}FHGR.\allowbreak{}G11,\allowbreak{}FHG.\allowbreak{}tvol,\allowbreak{}FHG.\allowbreak{}Jd}
+
+\renewcommand{\thetheorem}{C.12(d) with C.11(e)}\begin{theorem}[trace comparison]\label{C.12d}
+There is $C>0$ such that for all admissible fixed data and all $C_{\rm low}>0$ there is a threshold, and for all $C_y>0$ and $n\in\N$ there is $d_0$, with the following property. Let the parameters be above the threshold. Let $\mu,m$ be as in Part J, $d\ge d_0$ and $d,J$ even with $d\le J\le C_pd$. Assume
+\begin{enumerate}[label=(\roman*)]
+\item (LC$_i$) with constants $(\Lambda+1,1,C_{\rm low})$ for all $i<J(d)$, at rate $0$ and at every rate in (G11);
+\item for every rate in (G11) and every real $y$ with $|y|_2\le C_yd^{-\gamma}$, the torus comparison (C25): $Z^\Phi$ with a graph of $E$ full edges and flags of radii between $r_0$ and the top radius $R_{J(d)-1}$ of Definition~G.0e is at most $\exp\bigl((\Lambda+1)E-\sum_fr_f^{3/2}\bigr)Z^\Phi(y,g)$.
+\end{enumerate}
+Then for every rate in (G11) and every real $y$ with $|y|_2\le C_yd^{-\gamma}$ one has $Z_{\rm ex}>0$, $0<Z^\Phi<\infty$ and
+\[
+\Bigl|\frac{Z_{\rm ex}(y,g)}{Z^\Phi(y,g)}-1\Bigr|\le d^{-n}, \tag{C22}
+\]
+and for every real field $h$ with $|h|_2\le1$ along the same axis as $y$,
+\[
+|\partial_hP_{\rm ex}(y,g)-\partial_hP^\Phi(y,g)|\le d^{-n},\qquad |\partial_hP_{\rm ex}(y,g)|\le C\,C_p,
+\]
+with $C_p$ the period constant of the fixed data.
+\lean{FHGR.\allowbreak{}U.\allowbreak{}TraceB,\allowbreak{}FH.\allowbreak{}RZ.\allowbreak{}trace\_\allowbreak{}of\_\allowbreak{}test}
+\end{theorem}
+\begin{leanproof}{FH.\allowbreak{}RZ.\allowbreak{}trace\_\allowbreak{}of\_\allowbreak{}test,\allowbreak{}FH.\allowbreak{}RZ.\allowbreak{}trace\_\allowbreak{}paired,\allowbreak{}FH.\allowbreak{}RZ.\allowbreak{}torus,\allowbreak{}FH.\allowbreak{}TR9.\allowbreak{}compare\_\allowbreak{}line,\allowbreak{}FH.\allowbreak{}TR9.\allowbreak{}maj\_\allowbreak{}line,\allowbreak{}FH.\allowbreak{}TR9.\allowbreak{}sum\_\allowbreak{}le\textquotesingle{},\allowbreak{}FH.\allowbreak{}TR9.\allowbreak{}num,\allowbreak{}FH.\allowbreak{}TR9.\allowbreak{}C23a\_\allowbreak{}tot}
+Let $K=J(d)$ and let $V$ also denote the number of cells. By Part A, $Z_{\rm ex}$ is $Z(0,\mathcal F_0;y)$. By Theorem~C.5 it equals $Z(U^{[K]},\mathcal F_K;y)$ for $|y|\le\delta_K$. The hypotheses of Theorem~C.5 hold on retained histories by Lemma~C.g and Theorem~C.11(a). By Lemma~C.i the term $n=0$ of (C5) is $Z^\Phi(y,g)$. If $K=0$ the potential is zero and the argument is the same.
+
+\emph{The remaining terms.} Take absolute values in (C5). For a list of labels with disjoint footprints the mark lists and flags satisfy the hypotheses of (C25). With $\kappa\ge\max(C_{\rm cl},0)+1$ and $c_0\le c_{\rm cl}/2$ the integral is at most $Z^\Phi\prod\mathsf b_{A_i}$. By property (v) of Definition~C.c and $m\ge2^K$ the sum over lists gives
+\[
+|Z_{\rm ex}-Z^\Phi|\le\eta\,Z^\Phi,\qquad \eta=\exp\bigl(V e^{-\lambda_K2^K}\bigr)-1 .
+\]
+Here $\lambda_K2^K\ge R_K^{\nu}>(\log(2+d))^{M\nu}$ and $M\nu>4$, so $\eta$ is smaller than every power of $d$. \lean{FH.\allowbreak{}TR9.\allowbreak{}lam\_\allowbreak{}ge,\allowbreak{}FH.\allowbreak{}HY.\allowbreak{}top\_\allowbreak{}gen}
+
+\emph{Derivatives.} Let $y_0$ be real and $|y-y_0|<\rho$, with $y$ complex on the line $y_0+zh$. Let $\rho=\vartheta/V$ with a small constant $\vartheta$ that depends on $\tau$ only. By (C2) and Theorem~C.12(a) for first differences, $|w_ye^{U(y)}|\le|w_{y_0}e^{U(y_0)}|\exp\bigl(|y-y_0|(10K+CV)\bigr)$. H\"older's inequality with the exponential moment of the number of moves turns (C25) at $y_0$ into the same bound at $y$, with a factor $e$ and with $c_{\rm cl}/2$ in place of $c_{\rm cl}$. Hence $|Z_{\rm ex}(y)-Z^\Phi(y)|$ is at most a constant times $\eta Z^\Phi(y_0)$ in the whole disc, and both functions are holomorphic there. Cauchy's formula gives
+\[
+|\partial\log Z_{\rm ex}-\partial\log Z^\Phi|\le\frac{32\eta}{\rho},\qquad|\partial\log Z_{\rm ex}|\le\frac{24}{\rho}
+\]
+at $y_0$. Divide by the volume. Since $\rho^{-1}=V/\vartheta$, the second quantity is bounded by a constant and the first is $O(\eta)$. \lean{FH.\allowbreak{}TR9.\allowbreak{}compare\_\allowbreak{}line,\allowbreak{}FH.\allowbreak{}TR9.\allowbreak{}tht,\allowbreak{}FH.\allowbreak{}RZ.\allowbreak{}GT.\allowbreak{}tilt2}
+\end{leanproof}
+
+\subsection{Response to fields}
+
+\renewcommand{\thetheorem}{C.12(a), (b), (c)}\begin{theorem}[field response]\label{C.12}
+\begin{enumerate}[label=(\alph*)]
+\item Let the stage bounds at $j$ hold for $(U,\mathcal F)$, with nonempty supports, let $R_0\ge1$, and let $N$ be the number of cells. Put $e_j=\sum_{i<j}\frac{16}{\delta_{i+1}^2}C_4R_i^9e^{-\lambda_i2^i}$. For all histories and marks and $|y|\le\delta_j/2$,
+\[
+\begin{aligned}
+|U(y+h)-U(y)|&\le e_j|h|N&&(|h|\le\tfrac14\delta_j),\\
+|U(y+h)+U(y-h)-2U(y)|&\le e_j|h|^2N&&(|h|\le\tfrac12\delta_j).
+\end{aligned}\tag{C23}
+\]
+The same bounds hold without the factor $N$ for the sum of the functions through one cell. The number $e_j$ tends to $0$ as $R_0\to\infty$, uniformly in $j$.
+\item Let $C_{\rm low}>0$, let the parameters be above a threshold that depends on the fixed data and on $C_{\rm low}$, and let $\mu$ be in the slope range at some $S\ge1$ and $m$ a subgradient as in Part J. If (LC$_i$) holds at rate $0$ with constants $(\Lambda+1,1,C_{\rm low})$ for all $i<k$, then $\Phi^{[k],(b,0),0}=\Phi^{[k],0,0}$ for every $b\in\R^3$. No bound on $b$ is needed.
+\item Let the stage bounds at $j$ hold, let $w_0=1$ and let (C25) hold at zero field with the constants $C_{\rm cl},c_{\rm cl}$ and the radii between $r_0$ and $R_{j-1}$. Let the model be in the class above, with the total mass of $|w_y|$ bounded uniformly in $G$, let the supports be nonempty and $R_0\ge\max(1,2C_4)$. Let $K$ be a measurable function of the history with $\int e^K d\mu_G\le e^{C_mN}$ for all $G$, and let $\mu_\emptyset$ have mass at least $1$. Write ${\rm i}h$ for the field $(0,0,0,{\rm i}h)$, and let $|w_{{\rm i}h}|\le e^{2h^2K}$ for a real $h$ with $|h|\le\min(\delta_j,1)/2$. Put $Z=\int e^{\operatorname{Re}U}d\mu_\emptyset$ at zero field and $\beta=Ne^{-\lambda_j2^j}$. Then $Z>0$, $|Z(U,\mathcal F;0)-Z|\le(e^\beta-1)Z$ and
+\[
+|Z(U,\mathcal F;{\rm i}h)|\le Z\exp\Bigl(\tfrac12e_jh^2N+2h^2(C_m+2)N+\beta\Bigr). \tag{S1}
+\]
+\end{enumerate}
+\lean{FH.\allowbreak{}TR9.\allowbreak{}C23a\_\allowbreak{}tot,\allowbreak{}FH.\allowbreak{}TR9.\allowbreak{}C23a\_\allowbreak{}cell,\allowbreak{}FH.\allowbreak{}PF.\allowbreak{}C23\_\allowbreak{}tot,\allowbreak{}FH.\allowbreak{}PF.\allowbreak{}C23\_\allowbreak{}cell,\allowbreak{}FH.\allowbreak{}PF.\allowbreak{}e2S,\allowbreak{}FH.\allowbreak{}PF.\allowbreak{}e2\_\allowbreak{}small,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Cycle.\allowbreak{}Path.\allowbreak{}ordinary,\allowbreak{}FH.\allowbreak{}HY.\allowbreak{}S1\_\allowbreak{}abs,\allowbreak{}FH.\allowbreak{}HY.\allowbreak{}TopR}
+\end{theorem}
+\begin{leanproof}{FH.\allowbreak{}TR9.\allowbreak{}C23a\_\allowbreak{}tot,\allowbreak{}FH.\allowbreak{}TR9.\allowbreak{}C23a\_\allowbreak{}cell,\allowbreak{}FH.\allowbreak{}PF.\allowbreak{}C23\_\allowbreak{}tot,\allowbreak{}FH.\allowbreak{}PF.\allowbreak{}C23\_\allowbreak{}cell,\allowbreak{}FH.\allowbreak{}PF.\allowbreak{}e2\_\allowbreak{}small}
+(a) A function of generation $i$ is holomorphic in $|y|<\delta_{i+1}$ and $\delta_j\le\delta_{i+1}$. Apply Schwarz's lemma to $z\mapsto f(y+zh)$, for the first difference and for the even part of the second difference. A function with supremum $B$ then has a first difference of at most $4B|h|/\delta_{i+1}$ and a second difference of at most $16B|h|^2/\delta_{i+1}^2$. Sum with (C17). Every support contains a cell, which gives the factor $N$ for the total.
+\end{leanproof}
+\begin{leanproof}{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Cycle.\allowbreak{}Path.\allowbreak{}ordinary,\allowbreak{}FH.\allowbreak{}CY.\allowbreak{}Drift,\allowbreak{}FH.\allowbreak{}CY.\allowbreak{}DrSide,\allowbreak{}FH.\allowbreak{}CY.\allowbreak{}DrStage.\allowbreak{}path,\allowbreak{}FH.\allowbreak{}CY.\allowbreak{}DrStage.\allowbreak{}step,\allowbreak{}FH.\allowbreak{}CY.\allowbreak{}DrStage.\allowbreak{}pot,\allowbreak{}FH.\allowbreak{}CY.\allowbreak{}drBase}
+(b) At $s=0$ and $g=0$ a field $b$ gives each event of displacement $x$ the factor $e^{b\cdot x}$. In a cube with a given record the product of these factors over the interior is a nonzero number $p(e)$ times a product of factors that belong to the marks, because the displacement between the fixed words at the two ends is determined. The primitive coefficient of a label carries the inverse factors of its marks. In the ratio $N_i/D_i$ the number $p(e)$ cancels, and the factors of the marks cancel with those of the coefficient. So $G_A$ does not depend on $b$, and the coefficients of the new labels again carry only the factors of their marks. This is the induction step over the stages; at stage $0$ it is a property of the primitive labels. The cancellation needs $p(e)\ne0$, but no lower bound on $D_i$. The hypotheses on (LC$_i$) are used only for the geometry of the stages: the marks and footprints of the labels lie in the enlarged footprints, and the footprints of eligible labels lie deep in their trial cubes.
+\end{leanproof}
+\begin{leanproof}{FH.\allowbreak{}HY.\allowbreak{}S1\_\allowbreak{}abs,\allowbreak{}FH.\allowbreak{}PF.\allowbreak{}C23\_\allowbreak{}tot,\allowbreak{}FH.\allowbreak{}PF.\allowbreak{}CN.\allowbreak{}abs\_\allowbreak{}pre}
+(c) The bound at zero field is the estimate of the remaining terms in the proof of Theorem~C.12(d). At the field ${\rm i}h$, coefficients and potentials are real at real fields, so $U(-{\rm i}h)$ is the complex conjugate of $U({\rm i}h)$, and $\operatorname{Re}U({\rm i}h)=\frac12(U({\rm i}h)+U(-{\rm i}h))$ differs from $U(0)$ by at most $\frac12e_jh^2N$. The weight costs $e^{2h^2K}$, and by H\"older's inequality with exponent $2h^2\le\frac12$ against the moment of $K$ this costs $e^{2h^2(C_m+2)N}$. The flag exponent loses at most a factor $\frac12$, which $c_0\le c_{\rm cl}/2$ allows. Then sum over lists as before.
+\end{leanproof}
+
+For the prefixes the second difference estimate holds uniformly on admissible tori: for every $\epsilon>0$ there are a threshold and $d_0$ such that, under the induction hypothesis at side $D$, for $d_0\le d\le D$ the constant in the second line of (C23) for $\Phi^{[J(d)]}$ is at most $\epsilon$. \lean{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}Eps2N,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Track.\allowbreak{}eps2,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Track.\allowbreak{}second}
+
+\nolean{Only first and second differences are stated, because only these are used. No bound on higher derivatives of the pressure is claimed.}
+
+\subsection{Two pin rates}
+
+A history with its markers is \emph{clean} on $X$ if it has no pin in $X$ and its events are a list of free events together with prescribed units that fit the markers. For two families $\Phi,\Psi$ of functions write $\Phi\approx_\delta\Psi$ if there is $B\ge0$ with $\sum_{X\ni z}B(X)\le\delta$ for all cells $z$ and $|\Phi_X-\Psi_X|\le B(X)$ at all histories that are clean on $X$. For $u>0$ let $\sigma(u)=\min\{i:(\log(2+u))^{M_0}<R_i\}$. \lean{FH.\allowbreak{}C13.\allowbreak{}Clean,\allowbreak{}FH.\allowbreak{}C13.\allowbreak{}Delta,\allowbreak{}FH.\allowbreak{}C13.\allowbreak{}stop}
+
+\renewcommand{\thetheorem}{C.13}\begin{theorem}[common stages at a tiny rate and at rate zero]\label{C.13}
+For all $C_{\rm low}>0$, all admissible fixed data and all $\chi>0$, $c>0$, $p\ge0$ there are a threshold and $u_0$ with the following property. Let the parameters be above the threshold, $\mu$ in the slope range at some $D\ge1$, $m$ as in Part J, $u\ge u_0$ and $0\le g\le e^{-cu^\chi}$. If (LC$_i$) holds with constants $(\Lambda+1,1,C_{\rm low})$ at the rates $g$ and $0$ for all $i<\sigma(u)$, then
+\[
+\Phi^{[\sigma(u)],0,g}\ \approx_{\delta}\ \Phi^{[\sigma(u)],0,0},\qquad\delta=\tfrac13u^{-p}. \tag{C26}
+\]
+\lean{FH.\allowbreak{}C13.\allowbreak{}Common,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Cycle.\allowbreak{}common}
+\end{theorem}
+\begin{leanproof}{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Cycle.\allowbreak{}common,\allowbreak{}FH.\allowbreak{}C.\allowbreak{}C\_\allowbreak{}13\_\allowbreak{}step2,\allowbreak{}FH.\allowbreak{}CY.\allowbreak{}matching,\allowbreak{}FH.\allowbreak{}CYK.\allowbreak{}paired\_\allowbreak{}step,\allowbreak{}FH.\allowbreak{}CYK.\allowbreak{}iteration,\allowbreak{}FH.\allowbreak{}CY.\allowbreak{}Stable,\allowbreak{}FH.\allowbreak{}CY.\allowbreak{}Frame,\allowbreak{}FH.\allowbreak{}CY.\allowbreak{}Side,\allowbreak{}FH.\allowbreak{}CY.\allowbreak{}PairP,\allowbreak{}FH.\allowbreak{}CY.\allowbreak{}fee,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Cycle.\allowbreak{}finite,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Cycle.\allowbreak{}Path.\allowbreak{}compare,\allowbreak{}FH.\allowbreak{}CY.\allowbreak{}growth,\allowbreak{}FH.\allowbreak{}CY.\allowbreak{}decay}
+\emph{The tests agree.} For $u$ large, the inverse rate is at least $e^{cu^\chi}$ and all radii below stage $\sigma(u)$ are at most $(\log(2+u))^{M_0}$. At such sides $s$ the amplitude of Part B is $s^{-\gamma}$ and the side is not screened, at rate $g$ and at rate $0$. So the number of trials, the trial laws and the admission tests are the same at the two rates.
+
+\emph{Pairing.} Run the stages at both rates on one torus of side $n$, the side of Definition~C.f at the stage reached. The labels at the two rates are in bijection. Two paired labels have the same footprint, size, flags and the same number $\mathsf A$; their auxiliary variables can be coupled so that the marks agree, and then the coefficients differ by at most $\mathsf A\,m\,\delta$ on histories that have no pin in the footprint. At stage $0$ this holds with $\delta=g$.
+
+\emph{One stage.} Let the pairs at stage $j$ differ by $\delta$. Put $B=\exp(16n^6)$. The kernels of a trial cube at the rates $g$ and $0$ can be coupled so that they differ by at most $g$ times the kernel at rate $1$. By the crude bound at rate $1$ the integral of $|w^{\rm in}|$ against that kernel is at most $B$. By (C13) the denominators at both rates are at least $1/B$ in modulus. So the quotients $N_i/D_i$, the factors $1-e^{-V[Q]}$ and the products in clusters are changed by at most $\delta$ times powers of $B$. In all, the difference at stage $j+1$ is at most $\delta B^{16}$. After $k$ stages it is at most $g\,B^{16k}$. This bounds the sum over all functions of the potential of the difference at histories without a pin in the support.
+
+\emph{Conclusion.} Summing over supports in the torus costs $n^3$. With $k\le n$ the total is at most
+\[
+n^3g\,B^{16k}\le\exp\bigl(257\,n^7-cu^\chi\bigr).
+\]
+Since $n$ is at most a power of $\log(2+u)$, this is less than $\frac13u^{-p}$ for $u$ large.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{C.j}\begin{corollary}[the pin at the top]\label{C.j}
+For all admissible fixed data and all $C_{\rm low}>0$ there is a threshold, and for all $C_y>0$, $n$ there are $n'$, $d_0$ with the following property. Let the parameters be above the threshold, let $\mu,m$ be as in Part J, let $d\ge d_0$ and let $d,J$ be even with $d\le J\le C_pd$. Let $z\in\R^3$, $|z|_2\le C_yd^{-\gamma}$, and assume (LC$_i$) with constants $(\Lambda+1,1,C_{\rm low})$ for $i<J(d)$ at the rates $w_d$, $2w_d$ and $0$. Suppose $0<Z^\Phi(z,w_d)<\infty$ and
+\[
+|\log Z^\Phi(z,2w_d)-\log Z^\Phi(z,w_d)|\le d^{-n'} .
+\]
+Then $|\log Z^\Phi(z,w_d)-\log Z_p(z)|\le d^{-n}$, where $Z_p(z)$ is the partition function without pins, with the potential $\Phi^{[J(d)],0,0}$ and the field $z$ in the weight only.
+\lean{FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}PinOffS,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Cycle.\allowbreak{}pin}
+\end{corollary}
+\begin{leanproof}{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Cycle.\allowbreak{}pin,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Cycle.\allowbreak{}profile,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Cycle.\allowbreak{}rate\_\allowbreak{}tilt,\allowbreak{}FH.\allowbreak{}CY.\allowbreak{}Per.\allowbreak{}remove,\allowbreak{}FH.\allowbreak{}CY.\allowbreak{}Per.\allowbreak{}left,\allowbreak{}FH.\allowbreak{}CY.\allowbreak{}Per.\allowbreak{}right,\allowbreak{}FH.\allowbreak{}CY.\allowbreak{}Per.\allowbreak{}log,\allowbreak{}FH.\allowbreak{}CY.\allowbreak{}sandwich\_\allowbreak{}scalar,\allowbreak{}FH.\allowbreak{}C13.\allowbreak{}tails}
+\emph{Potentials.} Up to the stage $\sigma(d)$ compare the potential at the rates $w_d$ and $2w_d$ with that at rate $0$, by the argument of Theorem~C.13 carried out with the field $z$ present at both rates. At rate $0$ the field $z$ may be removed from the potential by Theorem~C.12(b). For the stages from $\sigma(d)$ to $J(d)$ use the increments of Theorem~C.11(c), whose sum is smaller than every power of $d$. The increments are used at the rates $w_d$, $2w_d$ with the field $z$ and at rate $0$ without field. So the potentials at the rates $w_d$ and $2w_d$ with field $z$ agree with $\Phi^{[J(d)],0,0}$ in the sense of $\approx_\delta$ with $\delta=d^{-(n+11)}$. \lean{FH.\allowbreak{}C13.\allowbreak{}tails,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Cycle.\allowbreak{}rate\_\allowbreak{}tilt,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Cycle.\allowbreak{}profile}
+
+\emph{Removing the pins.} Let $E$ be the larger of $V\delta$ and the assumed difference of logarithms. Let $g=w_d$ and split $Z^\Phi(z,g)$ by the number of pins. The histories without a pin give $Z_p(z)\le e^{V\delta}Z^\Phi(z,g)$. A history with $r\ge1$ pins carries $g^r$ at rate $g$ and $(2g)^r\ge2g^r$ at rate $2g$. A history without a pin has weight $1$ at both rates. Since $3\le2\cdot2^r$ for $r\ge1$ and $3=2+1$ for $r=0$,
+\[
+3\,Z^\Phi(z,g)\le2e^{2V\delta}Z^\Phi(z,2g)+e^{V\delta}Z_p(z).
+\]
+By assumption $Z^\Phi(z,2g)\le e^EZ^\Phi(z,g)$. If $E\le1/128$, this gives $(1-12E)Z^\Phi(z,g)\le e^{V\delta}Z_p(z)$. Hence the logarithms of $Z^\Phi(z,g)$ and $Z_p(z)$ differ by at most $25E$. With $n'=n+7$ and $\delta=d^{-(n+11)}$ the factor $V$ and the constant are absorbed for $d$ large.
+\end{leanproof}
+
+The same comparison of potentials, for a cube with a wall instead of a torus, is used in the shell estimate of Part G, where the rate is $w_d$ and the difference of the potentials is $\frac13d^{-1}$ per cell. \lean{FH.\allowbreak{}C13.\allowbreak{}CommonTilt,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Cycle.\allowbreak{}commonTilt,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Cycle.\allowbreak{}shell,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}X.\allowbreak{}Shell16}
+
+\subsection{What is joined, and what is not claimed}
+
+The five inputs of this Part used later are collected in one structure: the test rule and its locality, the increments of Theorem~C.11(c), the structure of Theorem~C.11(b), and the local statements on boxes. For the final theorem each of them is a theorem, not a hypothesis. \lean{FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}PartBC,\allowbreak{}FH.\allowbreak{}RZ.\allowbreak{}known\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}both,\allowbreak{}FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Track.\allowbreak{}c10\_\allowbreak{}CN,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}prefS\_\allowbreak{}of}
+
+\renewcommand{\thetheorem}{C.k}\begin{remark}\label{C.k}
+The comparison (LC) is not proved in this Part; see Theorems~B.h and~G.8. The bridge of Lemma~C.g is proved with $c_{\rm cl}\le\frac12$, and only at retained records. The symmetries in Theorem~C.11(b) are proved at zero field and zero rate only. Theorem~C.13 compares a tiny rate with the rate zero. It does not compare two arbitrary rates.
+\lean{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}lcb\_\allowbreak{}half,\allowbreak{}FH.\allowbreak{}SY.\allowbreak{}SymR,\allowbreak{}FH.\allowbreak{}C13.\allowbreak{}Common}
+\end{remark}

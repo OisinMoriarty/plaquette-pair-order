@@ -1,0 +1,581 @@
+\renewcommand{\thesection}{E}\section{The limiting variational problem and the gain above surface order}\label{sec:E}
+
+\nolean{This Part is pure analysis on a cube. It has five pieces: convex functions with quadratic bounds; an interior growth estimate for minimal currents with an exponent strictly above $2$; the trace space of the cube and its description by dyadic wall data; a convex obstacle problem with its dual; and the approximation of a current by fields that take finitely many exposed values. Part F uses the gain, the wall limits and Theorem E.16. Part D uses Lemmas E.2, E.13 and E.k and Theorem E.15(7); Lemmas E.3, E.12, E.20 and E.21 are used to prove Lemma E.k.}
+
+\nolean{The numbering has gaps on purpose. The numbers E.4 to E.8, E.10 and E.17 to E.19 belong to steps that the verified proof does not use, or replaces by the lettered lemmas below. In particular no weak convergence of tilted laws is used: Part F takes limits of expectations along an ultrafilter and hands a linear functional directly to Theorem E.16.}
+
+\subsection{Conventions}
+
+\renewcommand{\thetheorem}{E.0}\begin{definition}[Function spaces on the cube]\label{E.0}
+$|\cdot|$ is the Euclidean norm on $\R^3$ and $|\cdot|_\infty$ the maximum norm. $Q=(0,1)^3$ and $Q_s(x)=\{y:|y_i-x_i|<s,\ i=1,2,3\}$, a cube of side $2s$. A smooth function is a $C^\infty$ function on all of $\R^3$. A test function in $U$ is a smooth function with compact support inside $U$. For $U\subset\R^3$, $u\in W^{1,2}(U)$ with weak gradient $p$ means that $u$ and $p$ are Borel, square integrable on $U$, and $\int_Uu\,\partial_i\eta=-\int_Up_i\eta$ for every test function $\eta$ in $U$ and each $i$; $H^1(Q)=W^{1,2}(Q)$. We write $\|u\|_{H^1}^2=\int_Q(u^2+|\nabla u|^2)$ and $C_P=(1+\pi^{-2})^{1/2}$. A field $J\in L^2(U;\R^3)$ is divergence free in $U$ if $\int_UJ\cdot\nabla\eta=0$ for every test function $\eta$ in $U$.
+
+$H^{-1/2}(\partial Q)$ is the set of functionals $\ell$ which are additive and homogeneous on $H^1(Q)$, vanish on test functions in $Q$, and satisfy $|\ell(u)|\le N\|u\|_{H^1}$ for some $N\ge0$. We write $\|\ell\|_{-1/2}\le N$ for the last bound. $\ell(1)$ is the value on the constant $1$.
+\lean{FHE.\allowbreak{}Q,\allowbreak{}FHE.\allowbreak{}Qs,\allowbreak{}FHE.\allowbreak{}W12,\allowbreak{}FHE.\allowbreak{}Test,\allowbreak{}FHE.\allowbreak{}DivFree,\allowbreak{}FHE.\allowbreak{}CP,\allowbreak{}FHE.\allowbreak{}Hm}
+\end{definition}
+
+\nolean{So the trace space itself never appears. Its dual is realised as an annihilator, which is all that is needed. The statements below about $H^{-1/2}$ are statements about functionals on $H^1(Q)$.}
+
+\renewcommand{\thetheorem}{E.0b}\begin{definition}[Tiles and flux systems]\label{E.0b}
+The six faces of $Q$ are parametrised by the half-open unit square $[0,1)^2$, and are treated as disjoint. $\mathcal D_j$ is the set of the $6\cdot4^j$ dyadic tiles of side $2^{-j}$ on the faces; each tile of $\mathcal D_j$ is the union of its four children in $\mathcal D_{j+1}$. A flux system $\ell$ assigns a real number $\ell(P)$ to every $P\in\bigcup_j\mathcal D_j$. It is additive if $\ell(P)$ is the sum of $\ell$ over the four children of $P$. Its total is $\ell(1)=\sum_{P\in\mathcal D_0}\ell(P)$. Its density at level $j$ is $g_j=4^j\ell(P)$ on $P\in\mathcal D_j$, and $\int g_jf=\sum_{P\in\mathcal D_j}4^j\ell(P)\int_Pf$. For $0<\alpha<1$ and $A\ge0$, $\ell$ satisfies (E14) with $(\alpha,A)$ if
+\[
+\sum_{j<J}2^{\alpha j}\sum_{P\in\mathcal D_j}2^j\ell(P)^2\le A\qquad\text{for every }J .\tag{E14}
+\]
+A tile density of level $j$ is a function $r$ on $\mathcal D_j$, read as a function on $\partial Q$ that is constant on the tiles; $\int r=\sum_Pr(P)4^{-j}$ and $\|r\|_{L^1}=\sum_P|r(P)|4^{-j}$.
+\lean{FHE.\allowbreak{}Face,\allowbreak{}FHE.\allowbreak{}Dy,\allowbreak{}FHE.\allowbreak{}Flux,\allowbreak{}FHE.\allowbreak{}Additive,\allowbreak{}FHE.\allowbreak{}tot,\allowbreak{}FHE.\allowbreak{}pairJ,\allowbreak{}FHE.\allowbreak{}E14,\allowbreak{}FHE.\allowbreak{}tcInt,\allowbreak{}FHE.\allowbreak{}tcL1}
+\end{definition}
+
+\subsection{Standard facts that are proved here}
+
+\nolean{The verified proof assumes no theorem of analysis beyond what is in the Mathlib library. This subsection lists the facts about Sobolev spaces that are used, and how each is obtained.}
+
+\renewcommand{\thetheorem}{E.a}\begin{lemma}[facts on $H^1(Q)$]\label{E.a}
+\begin{enumerate}[label=(\arabic*)]
+\item Weak gradients on $Q$ are unique up to null sets.
+\item A smooth $f$ is in $H^1(Q)$, with weak gradient $\nabla f$.
+\item Smooth functions are dense in $H^1(Q)$ for $\|\cdot\|_{H^1}$. The approximants can be chosen with the same essential upper and lower bounds on $Q$ as the given function.
+\item For every tile density $r$ there is $\tau\in H^{-1/2}(\partial Q)$ with $\tau(f)=\int rf$ for every smooth $f$.
+\item If $u\in H^1(Q)$ and $\int_Qu=0$ then $\int_Qu^2\le\pi^{-2}\int_Q|\nabla u|^2$.
+\item A function $\varphi$ on $\R^3$ with Lipschitz constant $L$ is in $H^1(Q)$. For every $\epsilon>0$ there is a smooth $f$ with Lipschitz constant $L$, $\sup|f-\varphi|\le\epsilon$ and $\|f-\varphi\|_{H^1}<\epsilon$.
+\end{enumerate}
+\lean{FHE.\allowbreak{}Sob,\allowbreak{}FHE.\allowbreak{}Sob\_\allowbreak{}proof,\allowbreak{}FHE.\allowbreak{}sob\_\allowbreak{}dens2}
+\end{lemma}
+\begin{leanproof}{FHE.\allowbreak{}sob\_\allowbreak{}uniq,\allowbreak{}FHE.\allowbreak{}sob\_\allowbreak{}smW,\allowbreak{}FHE.\allowbreak{}sob\_\allowbreak{}dens,\allowbreak{}FHE.\allowbreak{}sob\_\allowbreak{}dens2,\allowbreak{}FHE.\allowbreak{}sob\_\allowbreak{}trace,\allowbreak{}FHE.\allowbreak{}sob\_\allowbreak{}poin,\allowbreak{}FHE.\allowbreak{}sob\_\allowbreak{}lip,\allowbreak{}FHE.\allowbreak{}mo\_\allowbreak{}L2,\allowbreak{}FHE.\allowbreak{}mo\_\allowbreak{}conv,\allowbreak{}FHE.\allowbreak{}dl\_\allowbreak{}conv,\allowbreak{}FHE.\allowbreak{}dir\_\allowbreak{}pi,\allowbreak{}FHE.\allowbreak{}neu1,\allowbreak{}FHE.\allowbreak{}var\_\allowbreak{}prod,\allowbreak{}FHE.\allowbreak{}poin\_\allowbreak{}box,\allowbreak{}FHE.\allowbreak{}RT\_\allowbreak{}ip\textquotesingle{},\allowbreak{}FHE.\allowbreak{}L2\_\allowbreak{}complete,\allowbreak{}FHE.\allowbreak{}W12\_\allowbreak{}closed}
+All six rest on mollification with smooth nonnegative kernels of integral $1$. Mollification is a contraction of $L^2(\R^3)$, by Jensen's inequality for the kernel as a probability measure. Approximation in $L^2$ by continuous functions with compact support then gives convergence in $L^2$ as the radius tends to $0$. (1) follows by testing with shifted kernels, and (2) is integration by parts.
+
+(3) Extend $u$ and $\nabla u$ by $0$ outside $Q$, mollify at a radius at most $(1-t)/2$, and compose with the contraction $x\mapsto x_c+t(x-x_c)$ about the centre $x_c$ of $Q$, $t<1$. The contraction maps $Q$ to points at distance at least $(1-t)/2$ from $\partial Q$. There the mollified function has gradient equal to the mollified weak gradient, and its values are averages of values of $u$ in $Q$. The composition converges as $t\to1$ since dilations are continuous in $L^2$. No extension operator across the faces is needed.
+
+(4) For a tile density one writes down a bounded field $U$ and a bounded function $D$ on a dyadic grid, with component $U_i$ affine in $x_i$ on each cell, such that $\int_QU\cdot\nabla f+\int_QDf=\int rf$ for smooth $f$. The left side is bounded by $(\|U\|_2+\|D\|_2)\|f\|_{H^1}$ and is defined for all of $H^1(Q)$.
+
+(5) In one dimension the inequality for $C^1$ functions with $G(0)=G(1)=0$ is $\pi^2\int_0^1G^2\le\int_0^1G'^2$. It is proved first with $a^2$ for each $a<\pi$, and then in the limit. The inequality for the variance, with Neumann conditions, follows from it. The variance of a function of several variables on a product of unit intervals is at most the sum of the averaged partial variances, so the constant $\pi^{-2}$ passes to the cube. Density extends it to $H^1(Q)$.
+
+(6) Mollification preserves the Lipschitz constant and moves values by at most a constant times $L$ times the radius. The gradients are bounded, and a bounded functional on $L^2$ gives the weak gradient on a larger cube. The mollified gradients converge to it.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{E.b}\begin{lemma}[representation in $L^2$]\label{E.b}
+Let $U\subset\R^3$, and let $S$ be a nonempty set of pairs $(g,c)$, $g\in L^2(U;\R^3)$, $c\in\R$, closed under $(g,c),(g',c')\mapsto(tg+g',tc+c')$ for $t\in\R$. Suppose $|c|\le C\|g\|_2$ for all $(g,c)\in S$, with $C\ge0$. Then there is $P\in L^2(U;\R^3)$ with $\int_UP\cdot g=c$ for all $(g,c)\in S$, $\|P\|_2\le C$, and $P$ is an $L^2$ limit of fields occurring in $S$.
+\lean{FHE.\allowbreak{}riesz}
+\end{lemma}
+\begin{leanproof}{FHE.\allowbreak{}riesz,\allowbreak{}FHE.\allowbreak{}L2\_\allowbreak{}complete}
+Minimise $\int_U|g|^2-2c$ over $S$. It is bounded below by $-C^2$. By the parallelogram identity a minimising sequence is Cauchy, and $L^2(U)$ is complete. The first variation gives the representation, and pairing $P$ with the sequence gives $\|P\|_2^2\le C\|P\|_2$.
+\end{leanproof}
+
+\nolean{Several general theorems were not in the part of Mathlib that the build uses, and the sources contain copies of the corresponding Mathlib files. Those used in this Part are partitions of unity, bump functions and convolution, the Riesz, Markov and Kakutani theorem, the Gagliardo, Nirenberg and Sobolev inequality, and Caratheodory's theorem. Completeness of $L^2$ is taken from Mathlib. The Poincare inequality, the representation in Lemma E.b, the continuity estimate of Morrey type and the finite covering lemma of Vitali type are proved in the sources. Rademacher's theorem, De Giorgi or Moser iteration, Gehring's lemma, reflexivity and weak compactness of $H^1$ are not used.}
+
+\subsection{Convex functions with quadratic bounds}
+
+\renewcommand{\thetheorem}{E.1}\begin{definition}[Condition (E1)]\label{E.1def}
+$F:\R^3\to\R$ satisfies (E1) with constants $c,C$ if $c>0$, $F$ is convex and $c|p|^2\le F(p)\le C|p|^2$ for all $p$. Its conjugate is $F^*(v)=\sup_z(v\cdot z-F(z))$, and $\xi\in\partial F(p)$ means $F(p)+\xi\cdot(z-p)\le F(z)$ for all $z$. For the pressure $q$ of the model the constants are called $c_q,C_q$, and $\omega=C_q/c_q$.
+\lean{FHE.\allowbreak{}E1,\allowbreak{}FHE.\allowbreak{}conj,\allowbreak{}FHE.\allowbreak{}Sub}
+\end{definition}
+
+\renewcommand{\thetheorem}{E.1}\begin{lemma}[quadratic bounds]\label{E.1}
+Let $F$ satisfy (E1) with $c,C$.
+\begin{enumerate}[label=(\arabic*)]
+\item $|v|^2/(4C)\le F^*(v)\le|v|^2/(4c)$, and $F^*$ satisfies (E1) with $1/(4C)$, $1/(4c)$.
+\item If $\xi\in\partial F(p)$ then $F(p)\le\xi\cdot p$, $c|p|\le|\xi|\le4C|p|$ and $F(p)+F^*(\xi)=\xi\cdot p$.
+\item $|F(p)-F(p')|\le4C\max(|p|,|p'|)\,|p-p'|$.
+\item For every $v$ there is $b$ with $v\in\partial F(b)$ and $c|b|\le|v|$.
+\end{enumerate}
+\lean{FHE.\allowbreak{}conj\_\allowbreak{}lo,\allowbreak{}FHE.\allowbreak{}conj\_\allowbreak{}hi,\allowbreak{}FHE.\allowbreak{}E1\_\allowbreak{}conj,\allowbreak{}FHE.\allowbreak{}sub\_\allowbreak{}bounds,\allowbreak{}FHE.\allowbreak{}fenchel,\allowbreak{}FHE.\allowbreak{}lip\_\allowbreak{}two,\allowbreak{}FHE.\allowbreak{}exists\_\allowbreak{}sub}
+\end{lemma}
+\begin{leanproof}{FHE.\allowbreak{}conj\_\allowbreak{}lo,\allowbreak{}FHE.\allowbreak{}conj\_\allowbreak{}hi,\allowbreak{}FHE.\allowbreak{}conj\_\allowbreak{}convex,\allowbreak{}FHE.\allowbreak{}sub\_\allowbreak{}bounds,\allowbreak{}FHE.\allowbreak{}fenchel,\allowbreak{}FHE.\allowbreak{}lip\_\allowbreak{}one,\allowbreak{}FHE.\allowbreak{}exists\_\allowbreak{}sub}
+(1) Insert the quadratic bounds in the supremum. (2) The first inequality is the definition at $z=0$, since $F(0)=0$. It gives the lower bound for $|\xi|$. The supremum in $F^*(\xi)$ is attained at $p$; with (1) this gives $|\xi|^2/(4C)\le\xi\cdot p$. (3) Prolong the segment from $p'$ to $p$ beyond $p$ by the length $\max(|p|,|p'|)$ and use convexity and the upper bound at the end point. (4) The continuous function $v\cdot z-F(z)$ has a maximum on the ball $|z|\le|v|/c$, with value at least $0$. Outside the ball it is negative by the lower bound. So the maximum is global, which is the subgradient inequality.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{E.2}\begin{lemma}[locally uniform convergence]\label{E.2}
+Let $C\ge0$, let $f_j$ be convex on $\R^3$ with $0\le f_j(z)\le C|z|^2$ for all $j\ge j_0$, and let $f_j(z)\to q(z)$ for every $z$. Then for every $r>0$ and $\epsilon>0$ there is $j_1$ with $|f_j(z)-q(z)|\le\epsilon$ for all $j\ge j_1$ and $|z|^2\le r$.
+\lean{FH.\allowbreak{}K.\allowbreak{}loc\_\allowbreak{}unif}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}K.\allowbreak{}loc\_\allowbreak{}unif}
+The limit is convex with the same bounds. Convexity and the quadratic bound give one Lipschitz constant on the ball for all $f_j$ and for $q$. Cover the ball by finitely many small balls and use convergence at their centres.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{E.3}\begin{definition}[Exposed slopes]\label{E.3def}
+For $b\in\R^3$, $S(b)$ is the set of limits of $\nabla q(b_n)$ over sequences $b_n\to b$ of points at which $q$ is differentiable.
+\lean{FHE.\allowbreak{}Slim,\allowbreak{}FHE.\allowbreak{}GradAt}
+\end{definition}
+
+\renewcommand{\thetheorem}{E.3}\begin{lemma}[exposed slopes]\label{E.3}
+Let $q$ satisfy (E1).
+\begin{enumerate}[label=(\arabic*)]
+\item Points of differentiability of $q$ are dense.
+\item $\partial q(b)=\operatorname{conv}S(b)$ for every $b$.
+\item A point of the convex hull of $S\subset\R^3$ is a convex combination of four points of $S$.
+\end{enumerate}
+\lean{FHE.\allowbreak{}dense\_\allowbreak{}grad,\allowbreak{}FHE.\allowbreak{}sub\_\allowbreak{}eq\_\allowbreak{}hull,\allowbreak{}FHE.\allowbreak{}cara4}
+\end{lemma}
+\begin{leanproof}{FHE.\allowbreak{}touch,\allowbreak{}FHE.\allowbreak{}dense\_\allowbreak{}grad,\allowbreak{}FHE.\allowbreak{}slim\_\allowbreak{}cluster,\allowbreak{}FHE.\allowbreak{}hull\_\allowbreak{}compact,\allowbreak{}FHE.\allowbreak{}separate,\allowbreak{}FHE.\allowbreak{}sub\_\allowbreak{}eq\_\allowbreak{}hull,\allowbreak{}FHE.\allowbreak{}cara4}
+(1) Given $x_0$ and $\delta>0$, maximise $q(x)-n|x-x_0|^2$ over $|x-x_0|\le\delta$ with $n$ so large that the maximum is not on the sphere. At the maximum $x$ the convex function $q$ is touched from above by a paraboloid. Applying convexity to $x\pm z$ gives $|q(x+z)-q(x)-g\cdot z|\le n|z|^2$, $g=2n(x-x_0)$. So $q$ is differentiable at $x$.
+
+(2) Limits of subgradients are subgradients, and $\partial q(b)$ is convex. This is one inclusion. By (3) the hull of the compact set $S(b)$ is compact. If $v\in\partial q(b)$ is not in it, the nearest point gives $e\ne0$ with $e\cdot w\le e\cdot v-|e|^2$ on the hull. By compactness, gradients $g$ at points of differentiability close to $b$ satisfy $e\cdot g\le e\cdot v-|e|^2/2$. By (1) this passes to some $w\in S(b+te)$ with small $t>0$. Monotonicity of the subdifferential between $b$ and $b+te$ gives $e\cdot v\le e\cdot w$, a contradiction. (3) is Caratheodory's theorem.
+\end{leanproof}
+
+\subsection{The interior gain}
+
+\renewcommand{\thetheorem}{E.9}\begin{definition}[Gain]\label{E.9def}
+Let $C,\eta,\omega\in\R$. $\mathrm{Gain}(C,\eta,\omega)$ is the following statement. For all $q$ satisfying (E1) with constants $c_q,C_q$ and $C_q/c_q=\omega$, all $x_0$ and $\rho>0$, all $u\in W^{1,2}(Q_\rho(x_0))$ and all divergence-free $J\in L^2(Q_\rho(x_0);\R^3)$ with $J(x)\in\partial q(\nabla u(x))$ for almost every $x$,
+\[
+\int_{Q_s(x_0)}|J|^2\le C\Bigl(\frac s\rho\Bigr)^{2+\eta}\int_{Q_\rho(x_0)}|J|^2\qquad(0<s\le\rho).
+\]
+\lean{FHE.\allowbreak{}Gain}
+\end{definition}
+
+\renewcommand{\thetheorem}{E.9}\begin{theorem}[interior gain]\label{E.9}
+For every $\omega\ge1$ there are $C>0$ and $\eta>0$, depending only on $\omega$, such that $\mathrm{Gain}(C,\eta,\omega)$ holds.
+\lean{FHE.\allowbreak{}Interior.\allowbreak{}gain}
+\end{theorem}
+
+\nolean{Neither $C$ nor $\eta$ is given by a formula. The exponent comes from a decay factor $1-1/S$ per level, where $S$ is a polynomial in a constant that also contains the derivative bounds of a smooth cutoff function, and those bounds are only asserted to exist. An explicit value of $\eta$ is therefore not a verified statement. What matters later is only that $\eta>0$ depends on $\omega$ alone. Neither smoothness nor strict convexity of $q$ is assumed.}
+
+\nolean{The plan of the proof is as follows. First replace $q$ by a regular law with a Lipschitz flux; every later constant must be independent of the regularisation. For regular laws prove a reverse inequality for the fourth power of the gradient. Then show that a cube carrying energy forces many disjoint cubes to carry fourth moment, and compare this with a stopping argument that removes a fixed fraction of the fourth moment at each level.}
+
+\renewcommand{\thetheorem}{E.c}\begin{definition}[Regular law]\label{E.cdef}
+$(F,A)$ is a regular law with constants $C,t,L$ if $F$ satisfies (E1) with constants $\tfrac12,C$, $t>0$, $L>0$, and for all $p,r\in\R^3$
+\[
+F(p)+A(p)\cdot(r-p)+t|r-p|^2\le F(r),\qquad|A(p)-A(r)|^2\le L|p-r|^2 .
+\]
+A solution in $U$ is a pair $(v,P)$ with $v\in W^{1,2}(U)$, $\nabla v=P$ and $A(P)$ divergence free in $U$.
+\lean{FHE.\allowbreak{}Interior.\allowbreak{}Law,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}Solution}
+\end{definition}
+
+\renewcommand{\thetheorem}{E.c}\begin{lemma}[regularisation]\label{E.c}
+Let $q$ satisfy (E1) with constants $1,\omega$, let $k\ge1$ and $0<t\le1$. For each $p$ let $a(p)$ be a minimiser of $q(a)+k|p-a|^2$. Then
+\[
+F(p)=q(a(p))+k|p-a(p)|^2+t|p|^2,\qquad A(p)=2k(p-a(p))+2tp
+\]
+is a regular law with constants $\omega+1$, $t$, $L=2(2k)^2+2(2t)^2$.
+\lean{FHE.\allowbreak{}Interior.\allowbreak{}envelope}
+\end{lemma}
+\begin{leanproof}{FHE.\allowbreak{}Interior.\allowbreak{}obj\_\allowbreak{}min,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}sub\_\allowbreak{}min,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}tangent,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}resid,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}support,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}envelope}
+Minimality gives $2k(p-a(p))\in\partial q(a(p))$. This vector is also a subgradient at $p$ of the envelope $p\mapsto\min_a[q(a)+k|p-a|^2]$. Monotonicity of $\partial q$ shows that $p\mapsto p-a(p)$ does not increase distances. The term $t|p|^2$ adds the quadratic lower bound. The bounds (E1) with $\tfrac12$ and $\omega+1$ follow from $k\ge1$ and $t\le1$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{E.d}\begin{lemma}[Dirichlet problem]\label{E.d}
+Let $(F,A)$ be a regular law and let $u\in W^{1,2}(Q_R(x))$ with $\nabla u=P$, $R>0$. There is a solution $(v,G)$ in $Q_R(x)$ with $\int_{Q_R(x)}F(G)\le\int_{Q_R(x)}F(P)$ and $\int_{Q_R(x)}J\cdot G=\int_{Q_R(x)}J\cdot P$ for every divergence-free $J\in L^2(Q_R(x);\R^3)$.
+\lean{FHE.\allowbreak{}Interior.\allowbreak{}solve}
+\end{lemma}
+\begin{leanproof}{FHE.\allowbreak{}Interior.\allowbreak{}near\_\allowbreak{}min,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}zero\_\allowbreak{}poincare,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}grad\_\allowbreak{}limit,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}first\_\allowbreak{}variation,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}boundary,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}solve}
+Minimise $\int F(P+\nabla f)$ over test functions $f$. The midpoint inequality
+\[
+F\bigl(\tfrac{p+r}2\bigr)+\tfrac t4|p-r|^2\le\tfrac12(F(p)+F(r))
+\]
+makes the gradients of a minimising sequence Cauchy in $L^2$. For test functions $\|f\|_2$ is at most a constant times $\|\nabla f\|_2$ on a bounded set. So the functions converge as well and the limit is a weak gradient. The Lipschitz bound of $A$ gives $F(r)\le F(p)+A(p)\cdot(r-p)+(L+1)|r-p|^2$, and the first variation of the minimum gives the equation. The pairing with $J$ is the same along the sequence.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{E.e}\begin{lemma}[reduction to regular laws]\label{E.e}
+Suppose that for every $C\ge1$ there are $K>0$ and $\eta>0$ such that for every regular law with constants $C,t,L$, with arbitrary $t$ and $L$, and every solution $(v,P)$ in $Q_R(x)$,
+\[
+\int_{Q_s(x)}|P|^2\le K\Bigl(\frac sR\Bigr)^{2+\eta}\int_{Q_R(x)}|P|^2\qquad(0<s\le R). \tag{E.e}
+\]
+Then the conclusion of Theorem E.9 holds.
+\lean{FHE.\allowbreak{}Interior.\allowbreak{}growth\_\allowbreak{}suffices,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}InteriorGrowth}
+\end{lemma}
+\begin{leanproof}{FHE.\allowbreak{}Interior.\allowbreak{}normalize\_\allowbreak{}law,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}gap\_\allowbreak{}size,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}compare,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}local\_\allowbreak{}gain,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}sub\_\allowbreak{}energy,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}normal,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}growth\_\allowbreak{}suffices}
+Divide $q$ and $J$ by $c_q$, so that $q$ has constants $1,\omega$. Let $P=\nabla u$ and $U=Q_R(x)$. For $0<t\le1$ take the law of Lemma E.c with $k=1/t$ and the solution $G$ of Lemma E.d with data $u$. Put
+\[
+\mathrm{gap}=F(G)+t|J|^2-q(P)-J\cdot(G-P).
+\]
+It is nonnegative, because $J\in\partial q(P)$, and pointwise $|J|^2\le8\omega\,\mathrm{gap}+64\omega^2|G|^2$. Since $\int J\cdot G=\int J\cdot P$, $\int F(G)\le\int F(P)$ and $F\le q+t|\cdot|^2$,
+\[
+\int_U\mathrm{gap}\le t\int_U(|P|^2+|J|^2).
+\]
+Hence, for $s\le R$,
+\[
+\int_{Q_s}|J|^2\le8\omega t\int_U(|P|^2+|J|^2)+64\omega^2\int_{Q_s}|G|^2 .
+\]
+Apply (E.e) to $G$ with $C=\omega+1$. Since $t\le1$ and $|P|\le|J|$, the energy of $G$ is bounded by $\frac12\int_U|G|^2\le\int_UF(G)\le\int_UF(P)\le(\omega+1)\int_U|J|^2$. Let $t\to0$. The constant is $64\omega^2\cdot2(\omega+1)K$ and the exponent is unchanged.
+\end{leanproof}
+
+\nolean{From here to Lemma E.g the law is regular. The numbers $t$ and $L$ may be used to show that quantities are finite, but no bound may depend on them.}
+
+\renewcommand{\thetheorem}{E.f}\begin{lemma}[second derivatives and the sign of the trace]\label{E.f}
+Let $(v,P)$ be a solution in $Q_R(x)$ of a regular law with constants $C,t,L$, let $Z=A(P)$ and $s<R$. Then $P$ and $Z$ have weak derivatives in $L^2(Q_s(x))$. The density $\mu=\sum_{i,j}\partial_iZ_j\,\partial_jZ_i$ is nonnegative almost everywhere on $Q_s(x)$. For every test function $f$ in $Q_s(x)$,
+\[
+\int_{Q_s(x)}f\mu=\int_{Q_s(x)}\sum_{i,j}\partial_i\partial_jf\,Z_iZ_j .
+\]
+\lean{FHE.\allowbreak{}Interior.\allowbreak{}local\_\allowbreak{}second,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}ae\_\allowbreak{}mu,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}jac\_\allowbreak{}balance}
+\end{lemma}
+\begin{leanproof}{FHE.\allowbreak{}Interior.\allowbreak{}uniform\_\allowbreak{}profile,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}caccioppoli,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}component\_\allowbreak{}control,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}dq\_\allowbreak{}bound\_\allowbreak{}dual,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}represent\_\allowbreak{}coord,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}weak\_\allowbreak{}of\_\allowbreak{}control,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}local\_\allowbreak{}second,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}joint\_\allowbreak{}deriv,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}blow\_\allowbreak{}plane,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}at\_\allowbreak{}point,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}Tangent.\allowbreak{}radial,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}Tangent.\allowbreak{}symmetric\_\allowbreak{}le,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}Tangent.\allowbreak{}symmetry,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}Tangent.\allowbreak{}vanish,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}Compatible.\allowbreak{}peel\_\allowbreak{}le,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}Compatible.\allowbreak{}compress,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}mu\_\allowbreak{}nn,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}Jac.\allowbreak{}free\_\allowbreak{}col,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}Balance.\allowbreak{}cut,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}double\_\allowbreak{}product,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}jac\_\allowbreak{}balance}
+\emph{Derivatives.} An increment $v(\cdot+h)-v$ satisfies the difference of two equations. Strict monotonicity ($t>0$) and the Lipschitz bound turn the usual cutoff argument into $\int|P(\cdot+h)-P|^2\le B|h|^2$ on a smaller cube. Letting $h\to0$ along a coordinate direction gives $|\int P_j\,\partial_if|\le B^{1/2}\|f\|_2$ for every test function $f$ in the smaller cube. Lemma E.b, applied to the functional $f\mapsto-\int P_j\,\partial_if$, gives the weak derivative $\partial_iP_j$ in $L^2$. The same holds for $Z$ since $A$ is Lipschitz.
+
+\emph{Sign.} $F$ need not have second derivatives, so the inequality is proved by a blow-up. Choose one sequence of steps along which the difference quotients of $P$ and $Z$ converge almost everywhere, for all directions in a countable dense set. Fix a point of convergence, and write $D$ for the derivative of $P$, which is symmetric because $P$ is a gradient, and $B$ for the derivative of $Z$. The functions $[F(p+\tau z)-F(p)-\tau A(p)\cdot z]/\tau^2$ lie between $0$ and $(L+1)|z|^2$. Let $g$ be their limit along an ultrafilter. Passing to the limit in the subgradient inequalities gives $Be\in\partial g(De)$ for every direction $e$. Along the line through $De$ this forces $2g(De)=Be\cdot De$. The following three properties hold:
+\[
+Be\cdot De'=Be'\cdot De,\qquad Be\cdot De\ge0,\qquad Be\cdot De=0\Rightarrow Be=0 .
+\]
+For the first, use the subgradient inequality at $De$ with the point $D(e+se')$, insert the formula for $g$, divide by $s$ and let $s\to0$. This gives $Be\cdot De'\le Be'\cdot De$, and the roles of $e$ and $e'$ can be exchanged. The second holds since $g\ge0$. For the third, use the subgradient inequality at $De$ with the point $sBe$ and the bound $g(z)\le(L+1)|z|^2$, divide by $s$ and let $s\to0$. This gives $|Be|^2\le0$.
+
+From these three properties and the symmetry of $D$ the trace of $B^2$ is nonnegative: if $Be\ne0$, subtract from $B$ the rank-one matrix that makes the image of $e$ vanish. The three properties persist and the trace of the square does not increase. After at most three steps, over the coordinate directions, $B$ is replaced by $0$. No inverse of $D$ and no spectral theorem is used.
+
+\emph{Identity.} $Z$ is divergence free, and so is each derivative $\partial_iZ$. Test the equation for $\partial_iZ$ with $fZ_i$ and the equation for $Z$ with $Z_i\partial_if$. Sum over $i$ and subtract. The terms with first derivatives of $f$ cancel, and the identity remains.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{E.g}\begin{lemma}[reverse inequality for the fourth power]\label{E.g}
+For every $C>0$ there is $H>0$ depending only on $C$ such that for every regular law with constants $C,t,L$, every solution $(v,P)$ in $Q_R(x)$, and all $R'<R$, $s>0$ and $y$ with $Q_{2s}(y)\subset Q_{R'}(x)$,
+\[
+\int_{Q_s(y)}|P|^4\le\frac H{s^3}\Bigl(\int_{Q_{2s}(y)}|P|^2\Bigr)^2 .
+\]
+Moreover $v$ has a continuous representative on $Q_{R'}(x)$ with
+\[
+(v(y)-v(z))^4\le18874368\,r\int_{Q_r(x')}|P|^4\qquad\bigl(y,z\in Q_r(x')\subset Q_{R'}(x)\bigr).
+\]
+\lean{FHE.\allowbreak{}Interior.\allowbreak{}reverse\_\allowbreak{}four,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}local\_\allowbreak{}pass,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}Pass.\allowbreak{}morrey}
+\end{lemma}
+\begin{leanproof}{FHE.\allowbreak{}Interior.\allowbreak{}weak\_\allowbreak{}cut\_\allowbreak{}embedding,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}weak\_\allowbreak{}four,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}strong\_\allowbreak{}four,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}approx₂,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}pick,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}smooth\_\allowbreak{}cauchy,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}uniform\_\allowbreak{}rep,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}local\_\allowbreak{}pass,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}ray\_\allowbreak{}split,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}ray\_\allowbreak{}boot,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}smooth\_\allowbreak{}morrey,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}Pass.\allowbreak{}morrey,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}local\_\allowbreak{}mu,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}smooth8\_\allowbreak{}balance,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}balance8,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}Law.\allowbreak{}absorb,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}reverse\_\allowbreak{}scale,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}reverse\_\allowbreak{}four}
+\emph{Finiteness.} By Lemma E.f and the Sobolev inequality $P\in L^4$ locally. Mollification gives smooth $\varphi_n$ on a smaller cube such that $\varphi_n\to v$ in $L^2$, $\nabla\varphi_n\to P$ in $L^4$ and $D^2\varphi_n\to\nabla P$ in $L^2$. After passing to a subsequence the derivatives converge almost everywhere, and $|\nabla\varphi_n|^4+|D^2\varphi_n|^2$ is bounded by one integrable function. The bounds obtained in this way may depend on $t$ and $L$. They give finiteness, and they allow the limits below.
+
+\emph{Continuity.} For smooth $f$ and $y\in Q_r=Q_r(x')$ put $d(\tau)=\int_{Q_r}|f(y+\tau(z-y))-f(y)|^4dz$. Splitting the segment at $\tau/16$ gives
+\[
+d(\tau)\le4718592\,r^4\,\tau\int_{Q_r}|\nabla f|^4+8\,d(\tau/16).
+\]
+Since $8/16=\frac12$ and $d(\tau)=O(\tau)$, iteration gives $d(1)\le2\cdot4718592\,r^4\int_{Q_r}|\nabla f|^4$. Comparing two points through a third and averaging gives the stated constant, which is the estimate of the lemma for smooth functions. Apply it to $\varphi_n-\varphi_m$ and a point at which the numbers $\varphi_n$ converge. Since $\nabla\varphi_n$ converges in $L^4$, the functions $\varphi_n$ converge uniformly. The limit is the continuous representative of $v$ and satisfies the same estimate.
+
+\emph{The main identity.} Let $w=v-c$, with $c$ a constant, $Z=A(P)$, and $f$ a test function. First replace $v$ by $\varphi_n$, that is, put $w_n=\varphi_n-c$ and keep $Z$ and $\mu$. The identity of Lemma E.f with $fw_n^2$ in place of $f$ contains the second derivatives of $\varphi_n$. Add twice the equation for $Z$ tested with $fw_nF(\nabla\varphi_n)$, whose gradient contains $D^2\varphi_n\,A(\nabla\varphi_n)$. The second derivatives then occur only in the term
+\[
+-2f\,w_n\,\bigl(Z-A(\nabla\varphi_n)\bigr)\cdot\bigl(D^2\varphi_n\,Z\bigr).
+\]
+As $n\to\infty$ this term tends to $0$ almost everywhere, and all terms are bounded by one integrable function. The limit is
+\[
+\begin{aligned}
+\int\Bigl[&fw^2\mu-w^2\sum_{i,j}\partial_i\partial_jf\,Z_iZ_j-2w\,(\nabla f\cdot Z)\,(2P\cdot Z-F(P))\\
+&-2f\,(P\cdot Z)\,(P\cdot Z-F(P))\Bigr]=0 .
+\end{aligned}
+\]
+By Lemma E.1, $P\cdot Z-F(P)\ge|Z|^2/(4C)$, $P\cdot Z\ge\frac12|P|^2$ and $|Z|\ge\frac12|P|$. So the last term controls $|P|^4$ from below with a constant depending only on $C$. Take $f=\chi^2$, where $\chi$ is a cutoff function that is $1$ on $Q_\rho$ and is supported in $Q_s$. Then the third term is absorbed at the cost of a constant, depending only on $C$, times $w^2|\nabla\chi|^2|P|^2$. The second term is at most a constant times $(s-\rho)^{-2}w^2|Z|^2$.
+
+\emph{The first term.} Here $\mu\ge0$ is used. With another cutoff, Lemma E.f gives $\int_{Q_\rho}\mu\le9K(s-\rho)^{-2}\int_{Q_s}|Z|^2$, where $K$ bounds the scaled second derivatives of the cutoff. If $M=\sup_{Q_s}|v-c|$, then
+\[
+\int_{Q_\rho}|P|^4\le\frac{C'M^2}{(s-\rho)^2}\int_{Q_s}|P|^2 ,
+\]
+with $C'$ depending only on $C$ and $K$. By the continuity estimate with $c=v(y)$, $M^4$ is at most $18874368\,s\int_{Q_s}|P|^4$. Young's inequality leaves $\frac1{32}\int_{Q_s}|P|^4$ on the right, plus $C''s(s-\rho)^{-4}(\int_{Q_s}|P|^2)^2$. Iteration over radii between $s$ and $2s$ removes the first term.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{E.h}\begin{lemma}[many cubes carry fourth moment]\label{E.h}
+Let $(v,P)$ be a solution in $Q_R(x)$ of a regular law with first constant $C$, let $v$ be continuous and satisfy the continuity estimate of Lemma E.g in $Q_R(x)$. Let $0<64s\le R$ and $\int_{Q_s(x)}|P|^2>0$. There are $N$ and points $o_1,\dots,o_N$ with $R\le128sN$, $|o_i-x|_\infty\le R/8$, pairwise disjoint cubes $Q_{3s}(o_i)$, and
+\[
+\Bigl(\int_{Q_s(x)}|P|^2\Bigr)^2\le D_0\,s^3\int_{Q_{3s}(o_i)}|P|^4\qquad(i=1,\dots,N),
+\]
+where $D_0>0$ depends only on $C$.
+\lean{FHE.\allowbreak{}Interior.\allowbreak{}pack}
+\end{lemma}
+\begin{leanproof}{FHE.\allowbreak{}Interior.\allowbreak{}caccioppoli,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}big\_\allowbreak{}osc,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}start\_\allowbreak{}osc,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}weak\_\allowbreak{}step,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}shell\_\allowbreak{}positive,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}pushes,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}floor\_\allowbreak{}count,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}row\_\allowbreak{}sep,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}row,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}pack}
+The energy inequality with the constant $v(x)$ shows that some point $z\in Q_{2s}(x)$ has $\int_{Q_s(x)}|P|^2\le C's(v(z)-v(x))^2$. So there is a vector $h$, $|h|_\infty<2s$, for which the increment $\Delta=v(\cdot+h)-v$ is positive at a point of $Q_{2s}(x)$, with $\int_{Q_s(x)}|P|^2\le C's\Delta^2$ there. Let $k$ be half of this value.
+
+The increment obeys a maximum principle: if $\Delta>k$ at a point of $Q_\rho(x)$, $\rho<\rho'$ and $\rho'+|h|_\infty<R$, then $\Delta>k$ at a point of $Q_{\rho'}(x)\setminus Q_\rho(x)$. Otherwise a smooth nondecreasing function of $\Delta-k$, vanishing for $\Delta\le k$, times a cutoff that is constant on $Q_\rho(x)$, is an admissible test for the difference of the two equations. On the support of the gradient of the cutoff the function of $\Delta-k$ vanishes. Strict monotonicity makes the remaining integrand nonnegative, so the gradient of the product vanishes. By the Poincare inequality the product itself vanishes. This contradicts $\Delta>k$ at a point of $Q_\rho(x)$, since $\Delta$ is continuous.
+
+Apply this to the shells between $4s+8si$ and $5s+8si$, $i=0,1,\dots$, up to $R/8$. The points found have disjoint cubes $Q_{3s}$, and their number is at least $R/(128s)$. Each cube $Q_{3s}(o_i)$ contains $o_i$ and $o_i+h$. The continuity estimate gives $k^4\le18874368\cdot3s\int_{Q_{3s}(o_i)}|P|^4$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{E.i}\begin{lemma}[stopping cubes]\label{E.i}
+Let $R>0$ and $H\ge1$, let $P$ be in $L^2$ and $L^4$ on $Q_R(x)$, and let the inequality of Lemma E.g hold with $H$ for all $Q_{2s}(y)\subset Q_R(x)$. Let $0<64s\le R$, $D_0>0$, and let points $o_i$ be given with the properties in Lemma E.h. Put
+\[
+S=4\bigl(1+(512H)^2\,4096\bigr),\qquad\delta=1-\frac1S .
+\]
+If $n\ge0$ is an integer with $S^{2n}\le R/s$, then
+\[
+\Bigl(\int_{Q_s(x)}|P|^2\Bigr)^2\le\bigl(27D_0(2048H)^2+1024D_0H\bigr)\Bigl(\frac sR\Bigr)^4\delta^n\Bigl(\int_{Q_R(x)}|P|^2\Bigr)^2 .
+\]
+\lean{FHE.\allowbreak{}Interior.\allowbreak{}packed\_\allowbreak{}step,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}decay}
+\end{lemma}
+\begin{leanproof}{FHE.\allowbreak{}Interior.\allowbreak{}selected\_\allowbreak{}radius,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}Level.\allowbreak{}charge,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}Level.\allowbreak{}vol,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}greedy,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}level,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}Level.\allowbreak{}high,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}Level.\allowbreak{}low,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}shrink,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}stops\_\allowbreak{}mono,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}stop\_\allowbreak{}decay,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}Packed.\allowbreak{}place,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}step\_\allowbreak{}decay,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}small\_\allowbreak{}mass,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}large\_\allowbreak{}mass,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}packed\_\allowbreak{}step}
+Let $k_0=2048H\int_{Q_R(x)}|P|^2/R^3$. Call $Q_r(y)$ high at level $k$ if $r\le R/4$ and $\int_{Q_r(y)}|P|^4>k^2r^3$.
+
+\emph{One level.} Let $k\ge k_0$ and suppose every $Q_{3s}(o_i)$ is high at level $k$. Enlarge the radius $3s$ by factors $8$ and stop at the last radius $r_i$ before the first cube that is not high. The reverse inequality and the choice of $k_0$ give $r_i<R/64$. At the stopping radius
+\[
+k^2r_i^3\le\int_{Q_{r_i}(o_i)}|P|^4,\qquad\int_{Q_{8r_i}(o_i)}|P|^4\le k^2(8r_i)^3 .
+\]
+With the reverse inequality the first gives $kr_i^3\le H\int_{Q_{2r_i}(o_i)}|P|^2$. Hence
+\[
+\int_{Q_{8r_i}}|P|^4\le512Hk\int_{Q_{2r_i}}|P|^2,\qquad k^2|Q_{8r_i}|\le4096\int_{Q_{2r_i}}|P|^4 .
+\]
+Let $U_k=\bigcup_iQ_{2r_i}(o_i)\subset Q_{R/2}(x)$. Selecting cubes greedily by decreasing radius gives a disjoint subfamily of the $Q_{2r_i}$ whose fourfold enlargements cover $U_k$. Therefore
+\[
+\int_{U_k}|P|^4\le512Hk\int_{U_k}|P|^2,\qquad k^2|U_k|\le4096\int_{U_k}|P|^4 .
+\]
+
+\emph{Two levels.} Raising $k$ can only decrease the radii, so $W=U_{Sk}\subset U=U_k$. By the second inequality at level $Sk$ and Young's inequality, $512Hk\int_W|P|^2$ is small compared with $\int_W|P|^4$: at most half of it. By the first inequality at level $k$, splitting $U$ into $W$ and $U\setminus W$ and using Young's inequality with the volume bound, a fixed fraction of $\int_U|P|^4$ lies outside $W$. The numbers are arranged to give $\int_W|P|^4\le\delta\int_U|P|^4$.
+
+\emph{Conclusion.} Suppose first that all cubes $Q_{3s}(o_i)$ are high at level $S^nk_0$. Then they are high at all lower levels, and $\int_{U_{S^nk_0}}|P|^4\le\delta^n\int_{Q_{R/2}(x)}|P|^4$. The disjoint cubes $Q_{3s}(o_i)$ lie in $U_{S^nk_0}$. Summing the lower bound over $i$,
+\[
+N\Bigl(\int_{Q_s(x)}|P|^2\Bigr)^2\le D_0s^3\,\delta^n\int_{Q_{R/2}(x)}|P|^4\le D_0s^3\,\delta^n\,\frac{8H}{R^3}\Bigl(\int_{Q_R(x)}|P|^2\Bigr)^2 .
+\]
+Since $N\ge R/(128s)$ this is the claim with $1024D_0H$. In the other case some $Q_{3s}(o_i)$ is not high at level $S^nk_0$. Then
+\[
+\Bigl(\int_{Q_s(x)}|P|^2\Bigr)^2\le D_0s^3(S^nk_0)^2(3s)^3 .
+\]
+From $S^2\delta\ge1$ and $S^{2n}\le R/s$ one gets $S^{2n}s^2\le R^2\delta^n$, which is the claim with $27D_0(2048H)^2$.
+\end{leanproof}
+
+\begin{leanproof}{FHE.\allowbreak{}Interior.\allowbreak{}good\_\allowbreak{}exponent,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}pow\_\allowbreak{}decay,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}packed\_\allowbreak{}growth,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}interior\_\allowbreak{}box,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}growth,\allowbreak{}FHE.\allowbreak{}Interior.\allowbreak{}gain}
+\emph{Proof of Theorem E.9.} By Lemma E.e it is enough to prove (E.e) for a regular law with constants $C,t,L$. Lemma E.g on $Q_{R/2}(x)$ gives the hypotheses of Lemmas E.h and E.i on that cube, with $H$ and $D_0$ depending only on $C$; increase $H$ to at least $1$. By continuity there is $\eta>0$ with $\delta S^{4\eta}\le1$. For $64s\le R/2$ choose the largest $n$ with $S^{2n}\le R/(2s)$. Then $\delta^n\le\delta^{-1}(2s/R)^{2\eta}$. Taking the square root in Lemma E.i,
+\[
+\int_{Q_s(x)}|P|^2\le C'\Bigl(\frac{2s}R\Bigr)^{2+\eta}\int_{Q_{R/2}(x)}|P|^2 .
+\]
+If $64s>R/2$ the ratio $s/R$ is bounded below and (E.e) is trivial with a larger constant. If the energy on $Q_s(x)$ is zero there is nothing to prove.
+\end{leanproof}
+
+\nolean{The exponent $2$ is the surface order. One factor $s/R$ in the squared inequality comes from the number $R/s$ of disjoint cubes, and three come from scaling. The gain above $2$ comes only from the factor $\delta^n$ with $n$ of order $\log(R/s)$.}
+
+\subsection{The trace space and the layer extension}
+
+\renewcommand{\thetheorem}{E.11}\begin{lemma}[Neumann extension]\label{E.11}
+Let $\ell_0\in H^{-1/2}(\partial Q)$ with $\|\ell_0\|_{-1/2}\le N$ and $\ell_0(1)=0$. There is $w\in H^1(Q)$ with $\int_Q\nabla w\cdot\nabla f=\ell_0(f)$ for all $f\in H^1(Q)$ and $\|\nabla w\|_2\le C_PN$. The gradient $\nabla w$ is unique almost everywhere.
+\lean{FHE.\allowbreak{}E\_\allowbreak{}11,\allowbreak{}FHE.\allowbreak{}E\_\allowbreak{}11\_\allowbreak{}proof}
+\end{lemma}
+\begin{leanproof}{FHE.\allowbreak{}E\_\allowbreak{}11\_\allowbreak{}proof,\allowbreak{}FHE.\allowbreak{}riesz,\allowbreak{}FHE.\allowbreak{}h1\_\allowbreak{}CP,\allowbreak{}FHE.\allowbreak{}W12\_\allowbreak{}closed}
+Since $\ell_0(1)=0$, $\ell_0(f)$ does not change if the mean of $f$ is subtracted. Lemma E.a(5) then gives $|\ell_0(f)|\le C_PN\|\nabla f\|_2$. Apply Lemma E.b to the pairs $(\nabla f,\ell_0(f))$. The field $P$ is a limit of gradients. The corresponding functions with mean $0$ converge by the same inequality, so $P$ is a gradient. For uniqueness test the difference of two solutions with itself.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{E.12}\begin{lemma}[layer extension]\label{E.12}
+There are maps $U_0,W_0,W_1,\dots,U_\infty$ from flux systems to fields on $Q$, with $U_0$ and all $W_i$ linear, such that the following holds. For every $0<\alpha<1$ there is $C_\alpha>0$ such that for every $A$ and every additive $\ell$ satisfying (E14) with $(\alpha,A)$ and $\ell(1)=0$, with $U^{(j)}=U_0+\sum_{i<j}W_i$ and $U_\ell=U_\infty(\ell)$:
+\begin{enumerate}[label=(\arabic*)]
+\item All fields $U_0,W_i$ are bounded. $U^{(j)}$ is divergence free in $Q$, and $\int_QU^{(j)}\cdot\nabla f=\int g_jf$ for every smooth $f$.
+\item $W_i=0$ at points of $Q$ at distance more than $2^{-i}$ from $\partial Q$. Moreover $\int_Q|U_0|^2\le A$ and $\|W_i\|_2\le4\sqrt A\,2^{-\alpha i/2}$.
+\item $U_\ell\in L^2(Q)$, $\|U_\ell-U^{(j)}\|_2\le C_\alpha\sqrt A\,2^{-\alpha j/2}$ and $\|U_\ell\|_2\le C_\alpha\sqrt A$.
+\item For $j\le n$, on each open dyadic cell of side $2^{-n}$ the component $U^{(j)}_i$ is affine in $x_i$ and constant in the other variables. Its values agree on common faces. For every set $G$ of cells and every $i$, $\sum_{k\in G}8^{-n}m_k^2\le4\int_{\bigcup G}|U^{(j)}_i|^2$, where $m_k$ is the larger absolute value of $U^{(j)}_i$ on the two faces of the cell $k$ normal to $e_i$.
+\end{enumerate}
+\lean{FHE.\allowbreak{}E\_\allowbreak{}12,\allowbreak{}FHE.\allowbreak{}E12For,\allowbreak{}FHE.\allowbreak{}E\_\allowbreak{}12\_\allowbreak{}proof,\allowbreak{}FHE.\allowbreak{}Item4,\allowbreak{}FHE.\allowbreak{}strip}
+\end{lemma}
+\begin{leanproof}{FHE.\allowbreak{}cell\_\allowbreak{}ibp,\allowbreak{}FHE.\allowbreak{}RT\_\allowbreak{}tc,\allowbreak{}FHE.\allowbreak{}RT\_\allowbreak{}en,\allowbreak{}FHE.\allowbreak{}W0\_\allowbreak{}ip,\allowbreak{}FHE.\allowbreak{}W0\_\allowbreak{}en,\allowbreak{}FHE.\allowbreak{}T\_\allowbreak{}div,\allowbreak{}FHE.\allowbreak{}pW\_\allowbreak{}div,\allowbreak{}FHE.\allowbreak{}pW\_\allowbreak{}bd,\allowbreak{}FHE.\allowbreak{}pW\_\allowbreak{}deep,\allowbreak{}FHE.\allowbreak{}pW\_\allowbreak{}en,\allowbreak{}FHE.\allowbreak{}Rl\_\allowbreak{}block,\allowbreak{}FHE.\allowbreak{}Rl\_\allowbreak{}sq,\allowbreak{}FHE.\allowbreak{}Wi\_\allowbreak{}ip,\allowbreak{}FHE.\allowbreak{}Wi\_\allowbreak{}en,\allowbreak{}FHE.\allowbreak{}Wi\_\allowbreak{}supp,\allowbreak{}FHE.\allowbreak{}aff\_\allowbreak{}sq,\allowbreak{}FHE.\allowbreak{}PL.\allowbreak{}item4,\allowbreak{}FHE.\allowbreak{}E\_\allowbreak{}12\_\allowbreak{}proof}
+All fields are given by numbers $\varphi_i(k)$ on the faces of the dyadic cells of one level, interpolated affinely in the direction $e_i$. Such a field has a normal component without jumps. If the six outward values on each cell add up to $0$, integration by parts on the cells telescopes, and only the values on $\partial Q$ remain.
+
+$U_0$ is the field on the single cell $Q$ with the six values $\ell(P)$, $P\in\mathcal D_0$. They add up to $0$.
+
+$W_i$ lives on cells of side $2^{-(i+1)}$ and has boundary values $R=g_{i+1}-g_i$. By additivity the four values of $R$ on the children of a tile of $\mathcal D_i$ add up to $0$. For each face the normal component is $R$ on the face, $\frac12R$ one cell deeper, and $0$ from depth two on. In each of the two layers of cells the flux $\frac12R$ is returned by tangential components inside the $2\times2$ block of cells: first between the two columns, then between the two rows. These two components are linear in $R$ and vanish on the boundary of the block. So the six faces do not interfere. The support has depth two cells, that is $2^{-i}$. Counting face values gives a constant times $\sum_{P\in\mathcal D_{i+1}}2^{i+1}\ell(P)^2$ for the energy, and (E14) turns it into $16A2^{-\alpha i}$.
+
+At each point of $Q$ only finitely many $W_i$ are nonzero, so $U_\ell$ is defined pointwise. The geometric series and Fatou's lemma give (3). For (4), a field of one level is again of the same form on every finer grid, and the square of an affine function on an interval has integral at least a quarter of the interval length times the larger end value squared.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{E.13}\begin{lemma}[limits of wall data]\label{E.13}
+Let $0<\alpha<1$. There is $C_\alpha>0$ with the following properties.
+\begin{enumerate}[label=(\arabic*)]
+\item Let $\ell$ be additive and satisfy (E14) with $(\alpha,A)$. There is a functional $\ell\in H^{-1/2}(\partial Q)$, denoted by the same letter, with $\|\ell\|_{-1/2}\le C_\alpha\sqrt A$, whose value at the constant $1$ is the total, and $\int g_j\varphi\to\ell(\varphi)$ for every smooth and every Lipschitz function $\varphi$ on $\R^3$.
+\item Let $A\ge0$, $a_n\to0$ with $a_n>0$ for large $n$, $j_n\to\infty$, and let $\omega_n$ be additive flux systems such that for all large $n$
+\[
+\sum_{j\le j_n}2^{\alpha j}\sum_{P\in\mathcal D_j}\min\Bigl\{2^j\omega_n(P)^2,\ \frac{|\omega_n(P)|}{a_n2^j}\Bigr\}\le A .\tag{E15}
+\]
+Then along a subsequence $\omega_n(P)\to\ell(P)$ for every tile $P$. The limit $\ell$ is additive, satisfies (E14) with the same $(\alpha,A)$, and for every smooth $f$ the limit $\ell(f)=\lim_j\int g_jf$ exists with $|\ell(f)|\le C_\alpha\sqrt A\|f\|_{H^1}$.
+\end{enumerate}
+\lean{FHE.\allowbreak{}E13fun,\allowbreak{}FHE.\allowbreak{}E13fun\_\allowbreak{}of,\allowbreak{}FHE.\allowbreak{}E13fun\_\allowbreak{}proof,\allowbreak{}FH.\allowbreak{}Need\_\allowbreak{}E\_\allowbreak{}13,\allowbreak{}FHE.\allowbreak{}F\_\allowbreak{}E\_\allowbreak{}13}
+\end{lemma}
+\begin{leanproof}{FHE.\allowbreak{}E14\_\allowbreak{}sub,\allowbreak{}FHE.\allowbreak{}tot\_\allowbreak{}le,\allowbreak{}FHE.\allowbreak{}HmOf,\allowbreak{}FHE.\allowbreak{}level\_\allowbreak{}abs,\allowbreak{}FHE.\allowbreak{}level\_\allowbreak{}bound,\allowbreak{}FHE.\allowbreak{}tele,\allowbreak{}FHE.\allowbreak{}tele14,\allowbreak{}FHE.\allowbreak{}lim\_\allowbreak{}exists,\allowbreak{}FHE.\allowbreak{}E13fun\_\allowbreak{}of,\allowbreak{}FHE.\allowbreak{}E13\_\allowbreak{}flux,\allowbreak{}FHE.\allowbreak{}F\_\allowbreak{}E\_\allowbreak{}13}
+(1) By Cauchy and Schwarz on $\mathcal D_0$, $|\ell(1)|\le(6A)^{1/2}$. Subtract from $\ell$ the uniform system with the same total. The difference has total $0$ and satisfies (E14) with $A$ replaced by $(2+2/(1-2^{\alpha-1}))A$. Lemma E.12 gives its field $U_\ell$, and $\int_QU_\ell\cdot\nabla f$ is the limit of its pairings for smooth $f$. The uniform part is a multiple of the area functional, which is in $H^{-1/2}(\partial Q)$ by Lemma E.a(4). This gives the functional and its bound.
+
+For Lipschitz $\varphi$ with constant $L$ a telescoping argument is used. By additivity $\int(g_{j+1}-g_j)\varphi$ only sees the oscillation of $\varphi$ on tiles of side $2^{-j}$, so it is at most $4L2^{-j}\sum_{P\in\mathcal D_{j+1}}|\ell(P)|$. By (E14) and the number $6\cdot4^j$ of tiles, $2^{-j}\sum_{P\in\mathcal D_j}|\ell(P)|\le3\sqrt A\,2^{-(1+\alpha)j/2}$. Hence the pairings converge, with an error bounded by a constant times $L\sqrt A\,2^{-(1+\alpha)j/2}$. Approximate $\varphi$ by smooth functions with the same Lipschitz constant (Lemma E.a(6)) to identify the limit with $\ell(\varphi)$.
+
+(2) For fixed $P$ the numbers $\omega_n(P)$ are bounded, since $|x|\le(2^{-j}m)^{1/2}+a_n2^jm$ with $m$ the minimum in (E15). A subsequence converges for all of the countably many tiles. As $a_n\to0$ the minimum tends to $2^j\ell(P)^2$. For fixed $J$ the finite sum over $j<J$ passes to the limit, which gives (E14) with the same $A$. Then apply (1).
+\end{leanproof}
+
+\renewcommand{\thetheorem}{E.14}\begin{lemma}[dyadic approximation in $H^{-1/2}$]\label{E.14}
+Let $\zeta\in H^{-1/2}(\partial Q)$ and $e>0$. There is a tile density $r$ of some level with $|\zeta(f)-\int rf|\le e\|f\|_{H^1}$ for every smooth $f$ and $\int r=\zeta(1)$. If $\nu$ is a finite signed measure on $\partial Q$, given with its Jordan decomposition, and $\zeta(f)=\int f\,d\nu$ for every smooth $f$, then also $\|r\|_{L^1}\le\|\nu\|_{TV}$, and $r\ge0$ if $\nu\ge0$, $r\le0$ if $\nu\le0$. The same $r$ serves all such $\nu$.
+\lean{FHE.\allowbreak{}E\_\allowbreak{}14,\allowbreak{}FHE.\allowbreak{}E\_\allowbreak{}14\_\allowbreak{}proof,\allowbreak{}FHE.\allowbreak{}DClose}
+\end{lemma}
+\begin{leanproof}{FHE.\allowbreak{}rep\_\allowbreak{}field,\allowbreak{}FHE.\allowbreak{}layer,\allowbreak{}FHE.\allowbreak{}ftc2,\allowbreak{}FHE.\allowbreak{}tang,\allowbreak{}FHE.\allowbreak{}strip3,\allowbreak{}FHE.\allowbreak{}Zs\_\allowbreak{}int,\allowbreak{}FHE.\allowbreak{}proj,\allowbreak{}FHE.\allowbreak{}near\_\allowbreak{}test,\allowbreak{}FHE.\allowbreak{}E\_\allowbreak{}14\_\allowbreak{}proof}
+\emph{A field for $\zeta$.} Put $m=\zeta(1)$. The functional $v\mapsto\int_Qmx_1\partial_1v+m\int_Qv$ is in $H^{-1/2}(\partial Q)$ and has value $m$ at $1$. Lemma E.11 applied to the difference gives $J\in L^2(Q)$ with $\zeta(v)=\int_QJ\cdot\nabla v+m\int_Qv$ for smooth $v$.
+
+\emph{The density.} Let $h=2^{-j}$. Assign to each point of $\R^3$ a tile of $\mathcal D_j$, by choosing a face within distance $4h$ when there is one, and the tile of that face nearest to the projection. Mollify the indicator functions of the resulting sets at radius $h$. This gives smooth $\varphi_P\ge0$ with $\sum_P\varphi_P=1$. Put $r(P)=4^j\zeta(\varphi_P)$. With $\bar f_P$ the mean of $f$ on $P$, $\int rf=\zeta(\sum_P\bar f_P\varphi_P)$. For $f=1$ this is $\zeta(1)$. If $\zeta$ is given by $\nu$ then $|\zeta(\varphi_P)|\le\int\varphi_Pd|\nu|$, and the sum over $P$ is $\|\nu\|_{TV}$. The signs are clear from $\varphi_P\ge0$.
+
+\emph{The error.} Near a face there is the inequality
+\[
+\int_Q\int_{\{p:\,|x-p|_\infty\le l\}}|f(x)-f(p)|^2\,dp\,dx\le32\,l^4\int_Q|\nabla f|^2 ,
+\]
+with $p$ on the face. It is proved by integrating along a normal and a tangential segment. With $l=5h$ it bounds $f-\sum_P\bar f_P\varphi_P$ in the layer of width $3h$ at $\partial Q$. Multiply this difference by a smooth cutoff which is $1$ within $h$ of $\partial Q$ and $0$ beyond $3h$. The product $v$ satisfies $\int_Qv^2\le Kh^2\int_Q|\nabla f|^2$ and $\int_Q|\nabla v|^2\le K\int_Q|\nabla f|^2$, with $K$ independent of $j$ and $f$. It differs from $f-\sum_P\bar f_P\varphi_P$ by a test function in $Q$, so
+\[
+\Bigl|\zeta(f)-\int rf\Bigr|=|\zeta(v)|\le\sqrt K\Bigl[\Bigl(\int_{\mathrm{layer}\ 3h}|J|^2\Bigr)^{1/2}+|m|h\Bigr]\|f\|_{H^1} .
+\]
+The bracket tends to $0$ as $j\to\infty$.
+\end{leanproof}
+
+\subsection{The obstacle problem}
+
+\renewcommand{\thetheorem}{E.15}\begin{definition}[Cost of wall data]\label{E.15def}
+Let $q$ satisfy (E1) with $c_q,C_q$, let $\ell\in H^{-1/2}(\partial Q)$ with $\|\ell\|_{-1/2}\le N$, and let $\sigma\in\{1,-1\}$ with $\sigma\ell(1)=|\ell(1)|$. A pair $(J,\nu)$ with $J\in L^2(Q;\R^3)$ and $\nu$ a finite signed measure on $\partial Q$ is feasible if
+\[
+\int_QJ\cdot\nabla f+\int f\,d\nu=\ell(f)\qquad\text{for all smooth }f .
+\]
+For $0\le\lambda<\infty$,
+\[
+\mathcal C_\lambda(\ell)=\inf_{(J,\nu)\ \mathrm{feasible}}\Bigl\{\int_Qq^*(J)+\lambda\bigl(\|\nu\|_{TV}-|\ell(1)|\bigr)\Bigr\}.\tag{E18}
+\]
+For $\lambda=\infty$, $\mathcal C_\infty(\ell)$ is the infimum of $\int_Qq^*(J)$ over feasible pairs with $\sigma\nu\ge0$. For $\psi\in H^1(Q)$ put $\mathcal J(\psi)=\ell(\psi)-\int_Qq(\nabla\psi)$. $K_\lambda$ is the set of $\psi\in H^1(Q)$ with $-2\lambda\le\sigma\psi\le0$ almost everywhere on $Q$, where the lower bound is absent for $\lambda=\infty$. A smooth $\psi$ is strict if for some $\epsilon>0$, $-2\lambda+\epsilon\le\sigma\psi\le-\epsilon$ on $\overline Q$, again without the lower bound for $\lambda=\infty$.
+\lean{FHE.\allowbreak{}Dat,\allowbreak{}FHE.\allowbreak{}SgnOk,\allowbreak{}FHE.\allowbreak{}Feas,\allowbreak{}FHE.\allowbreak{}pc,\allowbreak{}FHE.\allowbreak{}Cl,\allowbreak{}FHE.\allowbreak{}Jo,\allowbreak{}FHE.\allowbreak{}Kl,\allowbreak{}FHE.\allowbreak{}Strict}
+\end{definition}
+
+\renewcommand{\thetheorem}{E.15}\begin{theorem}[obstacle problem]\label{E.15}
+In the setting of the last definition:
+\begin{enumerate}[label=(\arabic*)]
+\item $\mathcal C_\lambda(\ell)\le C_P^2N^2/(4c_q)$ for all $0\le\lambda\le\infty$, and $\lambda\mapsto\mathcal C_\lambda(\ell)$ is nondecreasing on $[0,\infty]$.
+\item For $0<\lambda\le\infty$ the infimum is attained.
+\item For $0<\lambda\le\infty$,
+\[
+\mathcal C_\lambda(\ell)=\sup_{\psi\in K_\lambda}\mathcal J(\psi)=\sup_{\psi\ \mathrm{strict}}\mathcal J(\psi),
+\]
+and strict functions are dense in $K_\lambda$ for $\|\cdot\|_{H^1}$.
+\item[(7)] Let $\epsilon>0$. For $0<\lambda\le\infty$ there are $J$ and a tile density $r$ of some level such that $(J,r\,dA)$ is feasible, $\int r=\ell(1)$, $\sigma r\ge0$ if $\lambda=\infty$, and its cost is at most $\mathcal C_\lambda(\ell)+\epsilon$. There are also $J$ and $r$ with $(J,r\,dA)$ feasible, $\int r=\ell(1)$ and $\int_Qq^*(J)\le\epsilon$.
+\end{enumerate}
+\lean{FHE.\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}1,\allowbreak{}FHE.\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}1\_\allowbreak{}of,\allowbreak{}FHE.\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}2,\allowbreak{}FHE.\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}2\_\allowbreak{}proof,\allowbreak{}FHE.\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}3,\allowbreak{}FHE.\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}3\_\allowbreak{}proof,\allowbreak{}FHE.\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}7,\allowbreak{}FHE.\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}7\_\allowbreak{}proof}
+\end{theorem}
+
+\nolean{Items (4) to (6) of the usual list, on the existence of a dual maximiser and its contact relations, are not needed. Item (2) at $\lambda=0$ is not claimed: by the second part of (7), $\mathcal C_0(\ell)=0$, and this value need not be attained.}
+
+\begin{leanproof}{FHE.\allowbreak{}weak\_\allowbreak{}dual,\allowbreak{}FHE.\allowbreak{}clamp,\allowbreak{}FHE.\allowbreak{}trunc,\allowbreak{}FHE.\allowbreak{}dom,\allowbreak{}FHE.\allowbreak{}strict\_\allowbreak{}dens,\allowbreak{}FHE.\allowbreak{}Kl\_\allowbreak{}ub,\allowbreak{}FHE.\allowbreak{}NN\_\allowbreak{}hom,\allowbreak{}FHE.\allowbreak{}NN\_\allowbreak{}add,\allowbreak{}FHE.\allowbreak{}gph\_\allowbreak{}le,\allowbreak{}FHE.\allowbreak{}rmk,\allowbreak{}FHE.\allowbreak{}cost\_\allowbreak{}le,\allowbreak{}FHE.\allowbreak{}jordan,\allowbreak{}FHE.\allowbreak{}strong,\allowbreak{}FHE.\allowbreak{}Cl\_\allowbreak{}mono\_\allowbreak{}all,\allowbreak{}FHE.\allowbreak{}Cl\_\allowbreak{}fin\_\allowbreak{}top,\allowbreak{}FHE.\allowbreak{}E19\_\allowbreak{}bd,\allowbreak{}FHE.\allowbreak{}Jo\_\allowbreak{}le,\allowbreak{}FHE.\allowbreak{}corr,\allowbreak{}FHE.\allowbreak{}cost\_\allowbreak{}add,\allowbreak{}FHE.\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}1\_\allowbreak{}of,\allowbreak{}FHE.\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}2\_\allowbreak{}proof,\allowbreak{}FHE.\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}3\_\allowbreak{}proof,\allowbreak{}FHE.\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}7\_\allowbreak{}of}
+\emph{Weak duality.} Let $(J,\nu)$ be feasible and $\psi$ smooth with the bounds of $K_\lambda$ on $\partial Q$. Then $\ell(\psi)=\int J\cdot\nabla\psi+\int\psi\,d\nu$. The first term is at most $\int q(\nabla\psi)+\int q^*(J)$. By the bounds on $\psi$ and $\sigma\nu(\partial Q)=|\ell(1)|$, the second is at most $\lambda(\|\nu\|_{TV}-|\ell(1)|)$, or $0$ if $\lambda=\infty$. So $\mathcal J(\psi)$ is at most the cost of $(J,\nu)$.
+
+\emph{Strict functions suffice.} Let $D$ be an upper bound of $\mathcal J$ over strict functions. Then $\mathcal J(\varphi)\le D$ for every smooth $\varphi$ that satisfies the bounds only on $\partial Q$. To see this, move $\varphi$ slightly towards the constant $-\sigma\lambda$ (or $-\sigma$ if $\lambda=\infty$), so that the bounds on $\partial Q$ become strict. Then compose with a smooth function of one variable that is the identity on the range of values on $\partial Q$, has derivative in $[0,1]$, and keeps the values within the strict bounds. The new function differs from the old by a test function in $Q$, so $\ell$ is unchanged, and $\int q(\nabla\cdot)$ does not increase. The density of strict functions in $K_\lambda$ follows from Lemma E.a(3), whose approximants keep the bounds, and the same shift.
+
+\emph{Strong duality with attainment.} Let $\lambda>0$ and $D$ be as above. Then $D\ge0$. On the space $L^2(Q;\R^3)\times C(\R^3)\times C(\R^3)$ consider
+\[
+\mathcal N(p,g,h)=\inf_{t,s}\Bigl\{tD+t\int_Qq(p/t)+|\ell(1)|\,s\Bigr\},
+\]
+over $t>0$ and $s\in\R$ with $g\le s$ on $\partial Q$ and, if $\lambda<\infty$, $h\le-s+2\lambda t$ on $\partial Q$. It is finite, positively homogeneous and subadditive. On the subspace of elements $(\sigma\nabla g,g,-g)$, $g$ smooth, the linear functional $\ell(\sigma g)$ is at most $\mathcal N$: this is the preceding step for the function $(\sigma g-\sigma s)/t$. By the algebraic theorem of Hahn and Banach it extends to a linear functional $\Lambda\le\mathcal N$ on the whole space.
+
+Read off the three parts of $\Lambda$. On $L^2$ it satisfies $\Lambda(p)\le D+\int q(p)$; replacing $p$ by its multiples shows that it is bounded, so it is given by a field $J$ (Lemma E.b). On each copy of $C(\R^3)$ it is nonnegative on functions that are nonnegative on $\partial Q$, so it is given by a finite measure on $\partial Q$, by the theorem of Riesz, Markov and Kakutani; call these $\mu_1$ and $\mu_2$. For $\lambda=\infty$ the third variable is not constrained, so $\mu_2=0$. The equality $\Lambda(\sigma\nabla g,g,-g)=\ell(\sigma g)$ says that $(J,\nu)$ with $\nu=\sigma(\mu_1-\mu_2)$ is feasible. Testing $\Lambda\le\mathcal N$ with $h=2\lambda$ gives
+\[
+\int_QJ\cdot p-\int_Qq(p)\le D-2\lambda\mu_2(\partial Q)\qquad\text{for all }p\in L^2 .
+\]
+Choosing $p(x)$ measurably among finitely many values, close to optimal for $q^*(J(x))$, and using monotone convergence, $\int_Qq^*(J)\le D-2\lambda\mu_2(\partial Q)$. Since $\|\nu\|_{TV}-|\ell(1)|\le2\mu_2(\partial Q)$, the cost of $(J,\nu)$ is at most $D$.
+
+Taking for $D$ the supremum over strict functions, and using weak duality, gives (3). Taking $D=\mathcal C_\lambda(\ell)$ gives (2).
+
+\emph{Item (1).} Monotonicity is direct for finite $\lambda$. For $\lambda=\infty$ note that a feasible $\nu$ with $\sigma\nu\ge0$ has $\|\nu\|_{TV}=|\ell(1)|$. Finiteness of $\mathcal C_\infty$ follows from Lemma E.11 with the uniform density on $\partial Q$. For $\psi\in K_\infty$, subtracting the mean and using Lemma E.a(5),
+\[
+\ell(\psi)\le C_PN\|\nabla\psi\|_2+\ell(1)\int_Q\psi ,
+\]
+and the last term is at most $0$. So $\mathcal J(\psi)\le C_PN\|\nabla\psi\|_2-c_q\|\nabla\psi\|_2^2\le C_P^2N^2/(4c_q)$, and (3) gives the bound at $\lambda=\infty$, hence for all $\lambda$.
+
+\emph{Item (7).} Let $(J,\nu)$ be optimal. The functional $\zeta(f)=\ell(f)-\int J\cdot\nabla f$ is in $H^{-1/2}(\partial Q)$ and equals $\int f\,d\nu$ on smooth $f$. Take $r$ from Lemma E.14 with a small $e$, and let $\nabla w$ be the field of Lemma E.11 for $\zeta-r\,dA$, with $\|\nabla w\|_2\le C_Pe$. Then $(J+\nabla w,r\,dA)$ is feasible. The penalty does not increase since $\|r\|_{L^1}\le\|\nu\|_{TV}$, and Lemma E.1 bounds the change of $\int q^*$ by a constant times $e$. The second part is the same with $J=0$ and $\zeta=\ell$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{E.15}\begin{remark}[Two encodings]\label{E.15rem}
+Parts D and F state the cost for flux systems $\ell(P)$ directly, with $\ell(f)=\lim_j\int g_jf$ and $\nu$ given by two finite positive measures. For Part F the bound (1) reads: there is $K_1>0$ with $\mathcal C_\lambda(\ell)\le K_1N^2/c_q$ for all $q$ with (E1), all additive $\ell$ with $|\ell(f)|\le N\|f\|_{H^1}$ on smooth $f$, and all $\lambda\in[0,\infty]$. For Part D, (7) is used for $\ell$ with (E14) and $\lambda>0$, in the form that every number above $\mathcal C_\lambda(\ell)$ exceeds the cost of a pair with a tile density.
+\lean{FH.\allowbreak{}Need\_\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}1,\allowbreak{}FHE.\allowbreak{}F\_\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}1,\allowbreak{}FHE.\allowbreak{}Cost\_\allowbreak{}le,\allowbreak{}FHE.\allowbreak{}Hm\_\allowbreak{}ext,\allowbreak{}FH.\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}7,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}D\_\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}7\_\allowbreak{}proof}
+\end{remark}
+
+\subsection{Limiting currents have no interior source}
+
+\nolean{Part F produces, in a limit, a linear functional $L$ on continuous fields: the limit of the expected current tested with the field. Two inequalities are known, one from exponential moments and one from the boundary. The next theorem turns them into a current to which Theorem E.9 applies.}
+
+\renewcommand{\thetheorem}{E.16}\begin{definition}[Limiting functional]\label{E.16def}
+Let $q$ satisfy (E1), $\ell$ be an additive flux system for which $\ell(f)=\lim_j\int g_jf$ exists with $|\ell(f)|\le N\|f\|_{H^1}$ for smooth $f$, $\sigma\in\{1,-1\}$ with $\sigma\ell(1)=|\ell(1)|$, and $\lambda\in(0,\infty]$. Let $L$ be a real function on fields, linear on continuous fields $f:\R^3\to\R^3$. The two conditions on $L$ are, with real numbers $C$ and $D$,
+\begin{align*}
+L(f)&\le C+\int_Qq(f)&&\text{for all continuous }f,\\
+\ell(\psi)-L(\nabla\psi)&\le D&&\text{for all strict }\psi .
+\end{align*}
+\lean{FHE.\allowbreak{}V16.\allowbreak{}Functional,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}Honors,\allowbreak{}FH.\allowbreak{}DualLe,\allowbreak{}FH.\allowbreak{}Cost}
+\end{definition}
+
+\renewcommand{\thetheorem}{E.16}\begin{theorem}[source-free interior]\label{E.16}
+In the setting of the last definition suppose $N\ge0$ and $C+D\le\mathcal C_\lambda(\ell)$. There is $J\in L^2(Q;\R^3)$ with $\int_QJ\cdot f=L(f)$ for all continuous $f$, such that $J$ is divergence free in $Q$,
+\[
+\int_Q|J|^2\le\frac{C_q}{c_q}C_P^2N^2 ,
+\]
+and there is $u\in H^1(Q)$ with $J(x)\in\partial q(\nabla u(x))$ for almost every $x\in Q$.
+\lean{FHE.\allowbreak{}V16.\allowbreak{}current,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}Current}
+\end{theorem}
+\begin{leanproof}{FHE.\allowbreak{}V16.\allowbreak{}wall,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}Functional.\allowbreak{}bound,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}Functional.\allowbreak{}represent,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}Probes.\allowbreak{}bound,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}of\_\allowbreak{}probes,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}Budget.\allowbreak{}capped,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}en\_\allowbreak{}price,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}Budget.\allowbreak{}bound,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}clipped,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}perturb,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}clip\_\allowbreak{}bound,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}Budget.\allowbreak{}variation,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}Budget.\allowbreak{}source\_\allowbreak{}free,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}Budget.\allowbreak{}seek,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}Near.\allowbreak{}control,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}track,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}Tracks.\allowbreak{}cauchy,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}grad\_\allowbreak{}closed,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}realized,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}contact,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}Budget.\allowbreak{}potential,\allowbreak{}FHE.\allowbreak{}V16.\allowbreak{}current}
+\emph{The field.} Extend $\ell$ from smooth functions to an element of $H^{-1/2}(\partial Q)$ with the same bound, by density. The first condition on $L$, applied to multiples of $f$, gives $|L(f)|\le(C+C_q)\|f\|_2$. So $L$ is given by a field $J\in L^2$ (Lemma E.b). By density of continuous fields in $L^2$ and the choice of $p$ in the proof of Theorem E.15, $\int_Qq^*(J)\le C$. With the second condition,
+\[
+\int_Qq^*(J)+\ell(\psi)-\int_QJ\cdot\nabla\psi\le\mathcal C_\lambda(\ell)\qquad\text{for all strict }\psi .\tag{E.16a}
+\]
+Everything else follows from (E.16a) and Theorem E.15.
+
+\emph{Energy.} Take $\psi=-\tau\sigma$, a small constant. This gives $\int_Qq^*(J)\le\mathcal C_\lambda(\ell)$. Lemma E.1(1) and Theorem E.15(1) give the energy bound.
+
+\emph{No source.} Let $g$ be a test function in $Q$, $c\in\R$, and $\psi$ strict. The function $\psi+cg$ has the same boundary values as $\psi$ but may violate the bounds inside. Compose it with a smooth function of one variable as in the proof of Theorem E.15. The result $\varphi$ is strict, $\ell(\varphi)=\ell(\psi)$, and $\nabla\varphi=\tau(\nabla\psi+c\nabla g)$ with $0\le\tau(x)\le1$. By convexity, pointwise $q(\nabla\varphi-c\nabla g)\le q(\nabla\psi)+C_qc^2|\nabla g|^2$. Use (E.16a) for $\varphi$ and $q^*(J)\ge J\cdot(\nabla\varphi-c\nabla g)-q(\nabla\varphi-c\nabla g)$:
+\[
+\mathcal J(\psi)\le\mathcal C_\lambda(\ell)+c\int_QJ\cdot\nabla g+C_qc^2\int_Q|\nabla g|^2 .
+\]
+Take the supremum over strict $\psi$. By Theorem E.15(3) the left side becomes $\mathcal C_\lambda(\ell)$. Hence $0\le c\int J\cdot\nabla g+C_qc^2\int|\nabla g|^2$ for every real $c$, so $\int J\cdot\nabla g=0$.
+
+\emph{A potential.} By (E.16a) and Theorem E.15(3) there are, for every $\epsilon>0$, strict $\psi$ with $\int q^*(J)\le\int J\cdot\nabla\psi-\int q(\nabla\psi)+\epsilon$. The set of gradients with this property, in $H^1(Q)$, is convex in the sense that midpoints stay in it, and has bounded energy. Among them choose, as $\epsilon\to0$, gradients of almost minimal energy. The parallelogram identity makes the sequence Cauchy in $L^2$. The functions with mean $0$ converge too, so the limit is $\nabla u$ with $u\in H^1(Q)$, and
+\[
+\int_Q\bigl[q^*(J)+q(\nabla u)-J\cdot\nabla u\bigr]\le0 .
+\]
+The integrand is nonnegative. So it vanishes almost everywhere, which says $J\in\partial q(\nabla u)$.
+\end{leanproof}
+
+\nolean{The variation is made at every strict function before the supremum is taken. This is why neither a maximiser of the dual problem nor any regularity of the set where it touches the obstacle is needed.}
+
+\renewcommand{\thetheorem}{E.j}\begin{lemma}[decay of the limiting current]\label{E.j}
+Let $J$ be a field with the properties in Theorem E.16 for $q$ and $N$, let $\mathrm{Gain}(C,\eta,C_q/c_q)$ hold with $C>0$, and let $\xi>0$. If $Q_{\xi/4}(x)\subset Q$, $z>0$ and $12z\le\xi/4$, then
+\[
+\int_{Q_{12z}(x)}|J|^2\le C\Bigl(\frac{48}\xi\Bigr)^{2+\eta}\frac{C_q}{c_q}C_P^2N^2\;z^{2+\eta}.
+\]
+\lean{FH.\allowbreak{}S22.\allowbreak{}decay,\allowbreak{}FH.\allowbreak{}S22.\allowbreak{}Decay,\allowbreak{}FH.\allowbreak{}S22.\allowbreak{}energyCost}
+\end{lemma}
+\begin{leanproof}{FHE.\allowbreak{}V16.\allowbreak{}Current.\allowbreak{}decay,\allowbreak{}FH.\allowbreak{}S22.\allowbreak{}decay}
+Apply the gain on $Q_{\xi/4}(x)$ with $s=12z$ and bound the energy on the larger cube by Theorem E.16.
+\end{leanproof}
+
+\nolean{This lemma is the only place where the gain enters the many-body argument. Part F compares $z^{2+\eta}$, multiplied by the powers of $z$ that come from its tests, with a fixed reserve, for scales $z\le2/K$ with $K$ large. The threshold for $K$ depends on $\omega$, $\eta$, $\xi$ and $N$. See the proof of Theorem F.22.}
+
+\subsection{Approximation of fields for the lower bound}
+
+\nolean{Part D needs, for given wall data, a field on a fine grid of cubes with exact fluxes across all faces, such that most cubes carry a constant slope $\nabla q(z)$ from a finite list, and the total cost is close to the minimum. Lemma E.20 produces grid fields close to a given field. Lemma E.21 produces the finite list. Lemma E.k combines them.}
+
+\renewcommand{\thetheorem}{E.20}\begin{definition}[Grid fields and wall normals]\label{E.20def}
+For $n\ge0$ divide $Q$ into $8^n$ dyadic cubes of side $2^{-n}$. A face table $\varphi$ of level $n$ assigns a number to each face of these cubes. $U_\varphi$ is the field whose component $i$ is affine in $x_i$ on each cube, with the values of $\varphi$ on the two faces normal to $e_i$. The table is balanced if the outward values on each cube add up to $0$. For a flux system $\ell$ it has wall values $\ell$ if the outward value on each tile $P\in\mathcal D_n$ is $4^n\ell(P)$. A field $U\in L^2(Q;\R^3)$ has normal data $\ell$ if $\int g_jf\to\int_QU\cdot\nabla f$ for every smooth $f$.
+\lean{FHE.\allowbreak{}RT,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}Table,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}balanced,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}normal,\allowbreak{}FH.\allowbreak{}IsNormal}
+\end{definition}
+
+\renewcommand{\thetheorem}{E.20}\begin{lemma}[grid fields with exact wall data]\label{E.20}
+Let $\ell$ be additive with $\ell(1)=0$ and satisfy (E14) for some $\alpha\in(0,1)$ and $A$. Let $U\in L^2(Q;\R^3)$ have normal data $\ell$, and let $\epsilon>0$. For all sufficiently large $n$ there is a balanced table $\varphi$ of level $n$ with wall values $\ell$ and $\int_Q|U_\varphi-U|^2\le\epsilon^2$.
+\lean{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}interp,\allowbreak{}FH.\allowbreak{}E14}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}layers\_\allowbreak{}bal,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}layers\_\allowbreak{}bd,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}layers\_\allowbreak{}realizes,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}layer\_\allowbreak{}zero,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}sm\_\allowbreak{}div,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}sm\_\allowbreak{}zero,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}sample\_\allowbreak{}bal,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}sample\_\allowbreak{}bd,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}sample\_\allowbreak{}limit,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}interp}
+The field $U^{(n)}$ of Lemma E.12 is given by a balanced table of level $n$ with wall values $\ell$, and converges to $U_\ell$ in $L^2$. The difference $U-U_\ell$ satisfies $\int(U-U_\ell)\cdot\nabla f=0$ for all smooth $f$, so its extension by $0$ is divergence free on $\R^3$. Mollify it and contract its support slightly towards the centre of $Q$. This gives a smooth divergence-free field $W$ that vanishes outside $Q$ and is close to $U-U_\ell$ in $L^2$. The averages of its normal components over the faces of the grid form a balanced table with zero wall values, and the corresponding grid fields converge uniformly to $W$. Add the two tables.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{E.21}\begin{lemma}[laminates]\label{E.21}
+For $W\subset\R^3$ let $C_0(W)=W$ and $C_{m+1}(W)=\{lw+(1-l)w':0\le l\le1,\ w\in W,\ w'\in C_m(W)\}$. Then $\operatorname{conv}W\subset C_3(W)$. Let $\rho>0$, $\epsilon>0$ and integers $m,j\ge0$ be given. There is $J\ge j$ such that for every dyadic cube $p$ of side $2^{-j}$ in $Q$ which does not touch $\partial Q$, every $W\subset\R^3$ and $M$ with $|w|_\infty\le M$ on $W$, and every $v\in C_m(W)$, there are a measurable field $V$ and disjoint finite sets $\mathcal P,\mathcal E$ of dyadic cubes contained in $p$ with sides at least $2^{-J}$, such that:
+\begin{enumerate}[label=(\arabic*)]
+\item $|V|_\infty\le8Mm$, $V=0$ outside $p$, and $\int V\cdot\nabla f=0$ for every smooth $f$.
+\item The cubes of $\mathcal P\cup\mathcal E$ are pairwise disjoint and cover $p$.
+\item On each cube of $\mathcal P$ the field $v+V$ is constant with value in $W$, and the cube does not touch $\partial Q$.
+\item $\sum_{p'\in\mathcal E}(\text{side of }p')^{2+\rho}\le\epsilon$.
+\end{enumerate}
+Here dyadic cubes are half open.
+\lean{FH.\allowbreak{}K.\allowbreak{}lam,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}hull\_\allowbreak{}Cm,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}Cm,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}Is,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}nb}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}K.\allowbreak{}ibp,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}crossF\_\allowbreak{}WZ,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}saw\_\allowbreak{}d1,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}saw\_\allowbreak{}d2,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}lamP\_\allowbreak{}nice,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}lamV\_\allowbreak{}val,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}lamV\_\allowbreak{}zero,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}lamV\_\allowbreak{}bd,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}lamV\_\allowbreak{}WZ,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}exists\_\allowbreak{}orth,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}mt\_\allowbreak{}card,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}mt\_\allowbreak{}cost,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}inner,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}good\_\allowbreak{}sigma,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}Sol.\allowbreak{}split,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}Sol.\allowbreak{}add,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}lam,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}hull\_\allowbreak{}Cm}
+The first statement is Caratheodory's theorem, Lemma E.3(3), with the four points added one at a time.
+
+The construction is by induction on $m$. Let $v=lw+(1-l)w'$ and $d=w-w'$. Choose a unit vector $n$ orthogonal to $d$. Let $s_l$ be the continuous periodic sawtooth function of period $1$ with slope $1-l$ on $(0,l)$ and $-l$ on $(l,1)$. With $\delta=2^{-J_1}$ put
+\[
+\varphi(x)=\min\{\operatorname{dist}_\infty(x,p^c),\ \delta s_l(n\cdot x/\delta)\},\qquad V_1=\nabla\varphi\times(d\times n).
+\]
+This field vanishes outside $p$, and it is orthogonal to gradients by integration by parts along coordinate lines, on which $\varphi$ is Lipschitz and differentiable off a countable set. At distance at least $\delta$ from the boundary of $p$ and off the planes $n\cdot x/\delta\in\Z$ and $n\cdot x/\delta\in l+\Z$ it equals $(1-l)d$ or $-ld$. So $v+V_1$ is $w$ or $w'$ there. No cutoff function is needed.
+
+Now subdivide. The cubes of side $2^{-J_1}$ in the outermost layers of $p$, and the cubes of side $2^{-J_2}$ that meet one of the finitely many planes, are put into $\mathcal E$. A plane meets at most $9\cdot4^J$ cubes of side $2^{-J}$. So their contribution to (4) is at most a constant times $2^{-\rho J_1}$ plus a constant depending on $J_1$ times $2^{-\rho J_2}$. Choose $J_1$ and then $J_2$ to make each at most $\epsilon/3$. On each remaining cube of side $2^{-J_2}$ the field $v+V_1$ is constant, because the cube is connected and meets no plane. If the value is $w$ the cube goes into $\mathcal P$. If it is $w'\in C_{m-1}(W)$, apply the induction hypothesis with $\epsilon/(3\cdot8^{J_2})$. The levels $J_1,J_2,J$ are fixed before $p$, $W$ and $v$. Each step adds at most $8M$ to the bound of $V$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{E.k}\begin{lemma}[grid field with exposed slopes]\label{E.k}
+Let $q$ satisfy (E1). Let $\ell$ be additive with $\ell(1)=0$ and satisfy (E14) for some $\alpha\in(0,1)$ and $A$. Let $\mathcal C$ be the infimum of $\int_Qq^*(J)$ over $J\in L^2(Q;\R^3)$ with normal data $\ell$, let $C_1>\mathcal C$ and $\Lambda\ge0$. There are $M_v>0$ and $\epsilon_1>0$ such that for every $\epsilon'>0$ there is a finite list $(z_i,v_i)$, $i=1,\dots,N$, with $q$ differentiable at $z_i$, $v_i=\nabla q(z_i)$ and $|v_i|\le M_v$, and for every $j_1$ there are $j\ge j_1$, numbers $g_k(f)$ for the cubes $k$ of side $2^{-j}$ and their six faces $f$, numbers $b_k$, a set $\mathcal K$ of cubes, and a map $k\mapsto i(k)$, with:
+\begin{enumerate}[label=(\arabic*)]
+\item $g$ has opposite values on the two sides of a common face, $\sum_fg_k(f)=0$ for every cube, and $g_k(f)=4^j\ell(P)$ when the face $f$ of $k$ is the tile $P\in\mathcal D_j$.
+\item $|g_k(f)|\le b_k$ for all $f$, and $4^{j+1}|\ell(P')|\le b_k$ when $P'\in\mathcal D_{j+1}$ is a child of a face of $k$.
+\item Each $k\in\mathcal K$ has at least two cubes between it and every face of $Q$, and $|g_k(f)-n_f\cdot v_{i(k)}|\le\epsilon'/4$ for its six faces, $n_f$ the outward normal.
+\item
+\[
+\sum_{k\in\mathcal K}\frac{q^*(v_{i(k)})+\epsilon_1}{8^j}+\Lambda\sum_{k\notin\mathcal K}\frac{b_k^2}{8^j}\le C_1 .
+\]
+\end{enumerate}
+\lean{FH.\allowbreak{}Field17,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}field17,\allowbreak{}FH.\allowbreak{}CubeField,\allowbreak{}FH.\allowbreak{}ExpCubes,\allowbreak{}FH.\allowbreak{}Cmin}
+\end{lemma}
+
+\nolean{The order of the choices matters in Part D: the bound on the slopes and the margin $\epsilon_1$ do not depend on the accuracy $\epsilon'$ of the face values.}
+
+\begin{leanproof}{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}initial,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}dense,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}contact,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}near\_\allowbreak{}slope,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}exposed,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}exceptional,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}reject\_\allowbreak{}high,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}rooms,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}small,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}build\_\allowbreak{}stage,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}assemble,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}prepare,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}side\_\allowbreak{}err,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}offered,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}absent,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}debt\_\allowbreak{}lim,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}slope\_\allowbreak{}list,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}select,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}resolve,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}field17}
+Choose $J$ with normal data $\ell$ and $\int q^*(J)<C_1$, and let $2\rho$ be the difference. Put $B=8\Lambda$.
+
+\emph{Step 1, a field with priced cubes.} We claim: there is $M_v$ such that for every $A'\ge0$ there are $U\in L^2$ with normal data $\ell$, an integrable $D$ with $\int_QD\le\int_Qq^*(J)+\rho$, and a level such that on each cube $p$ of that level one of two bounds holds. Either $p$ does not touch $\partial Q$ and there is a gradient $a=\nabla q(z)$, $|a|\le M_v$, with $q^*(a)+A'|U-a|^2\le D$ on $p$. Or $B|U|^2\le D$ on $p$.
+
+Take a bounded continuous $Y$ close to $J$ in $L^2$, and $M\ge4\sup|Y|$. This fixes $M_v=4C_qM/c_q+1$. Then, depending on $A'$, take a continuous $G$ much closer to $J$, and a fine grid on whose cubes $G$ is almost constant, equal to $v$ up to a small error. On a cube with $|v|\le M$ pick $b$ with $v\in\partial q(b)$, $|b|\le M/c_q$ (Lemma E.1(4)). By Lemmas E.3 and E.21, $v\in\operatorname{conv}S(b)\subset C_3(S(b))$. Add to $J$ the laminate $V$ of Lemma E.21 with $W=S(b)$ and $\rho=1$, for which the sum in (4) is the volume of the exceptional cubes. All values $w\in S(b)$ satisfy $q^*(w)=w\cdot b-q(b)$, with the same $b$. Since $q^*(J)\ge J\cdot b-q(b)$, on a cube where $v+V=w$
+\[
+q^*(w)\le q^*(J)+(v-J)\cdot b+V\cdot b .
+\]
+The term $(v-J)\cdot b$ is bounded by a small constant plus a multiple of $|J-v|^2$. The term $V\cdot b$ has integral $0$. Replacing $w$ by a nearby gradient $a$ costs a small constant. On exceptional cubes, and on the cubes at $\partial Q$, the field is bounded by constants and $|J-v|$, and the cost is a constant times their volume. On cubes with $|v|>M$ nothing is added: there $|v|\ge4|Y|$, hence $|J|^2\le4|J-Y|^2+|J-v|^2$. The sum of all errors has integral at most $\rho$. The laminates vanish outside their cubes and are orthogonal to gradients, so the normal data are unchanged.
+
+\emph{Step 2, the grid.} Let $\delta=\epsilon'/4$ and use Step 1 with $A'=16\Lambda(1+4M_v^2/\delta^2)$. The finitely many gradients $a$ on the coarse cubes are the list. For large $j$ take the table $\varphi$ of Lemma E.20 for $U$, and let $g$ be its outward values. For a grid field, $8^{-j}$ times the square of the deviation of a face value from $n_f\cdot a$ is at most $4\int_k|U_\varphi-a|^2$. If this integral is so small that all six deviations are at most $\delta$, and $k$ lies in a cube of the first kind, then $k$ can be put into $\mathcal K$; its cost is bounded by $\int_kD$ plus $A'\int_k|U_\varphi-U|^2$. In that case (3) holds because $k$ is a strict subcube of a coarse cube that does not touch $\partial Q$. If the integral is not small, then $\int_k|U_\varphi|^2$ is at most a constant times $(1+M_v^2/\delta^2)\int_k|U_\varphi-a|^2$, and the choice of $A'$ pays for $\Lambda b_k^2$. In a cube of the second kind the choice of $B$ pays.
+
+Put $b_k^2=8^j\bigl(4\int_k|U_\varphi|^2+8\sum_{P'}2^{j+1}\ell(P')^2\bigr)$, with the sum over the children $P'$ in (2). By (E14) the sum of the last terms over all cubes tends to $0$ as $j\to\infty$. Also $\int_Q|U_\varphi-U|^2\to0$. With $\epsilon_1=\rho/4$ the total is at most $\int q^*(J)+2\rho=C_1$.
+\end{leanproof}

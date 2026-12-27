@@ -1,0 +1,24 @@
+\subsection*{What was checked}
+The proof is a Lean 4 development (Lean 4.24.0, Mathlib 4.24.0) of 4{,}627 modules, 96 of which are copies of Mathlib files. Its last theorem has no hypotheses. \lean{FH.\allowbreak{}Main.\allowbreak{}final}
+\nolean{Lean reports that it depends on three axioms only: \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, the standard axioms of Lean's classical mathematics. The following checks were made. They are facts about computer runs and are not themselves Lean theorems.
+\begin{itemize}[leftmargin=*]
+\item All modules were compiled from the sources on two computers.
+\item Every constant of the development was scanned for axioms. None uses an axiom other than these three, so none uses \texttt{sorry} or compiled evaluation as a proof.
+\item The compiled proofs were sent through Lean's kernel a second time, in slices of 30 modules. A forged proof of a false statement, inserted as a test, was rejected.
+\end{itemize}
+The runs on the released sources are recorded in \texttt{docs/AXIOMS.txt} of the repository.}
+
+\subsection*{Controls on the statement}
+\nolean{A theorem can be correct and say something other than intended. Four controls address this. They are Lean theorems in the folder \texttt{audit}.}
+\begin{enumerate}[leftmargin=*]
+\item \emph{A second statement.} The theorem was also written down separately, with its own definitions, and that file was frozen before the formal proof was complete. The proved theorem implies the frozen one. \lean{Bridge.\allowbreak{}ROOT\_\allowbreak{}holds}
+\item \emph{Not empty.} At the root, for every $\eps$, ground bases with at least one vector exist at arbitrarily large even sizes. \lean{Audit.\allowbreak{}not\_\allowbreak{}vacuous}
+\item \emph{Disconnected plaquettes.} If the links are removed, so that the Hamiltonian is $\sum_xh_x$, the pair correlation of the ground average is $0$ for $x\ne y$, and the same two bounds are false. \lean{Audit.\allowbreak{}corr\_\allowbreak{}zero,\allowbreak{}Audit.\allowbreak{}disconnected\_\allowbreak{}false,\allowbreak{}Audit.\allowbreak{}disconnected\_\allowbreak{}false\_\allowbreak{}each}
+\nolean{So the order is an effect of the links and not of the definitions. This last sentence is an interpretation.}
+\item \emph{Not trivially large.} With $0.21$ replaced by any constant above $64$ the claim is false. \lean{Audit.\allowbreak{}large\_\allowbreak{}false}
+\end{enumerate}
+
+\subsection*{What the check does not establish}
+\nolean{Lean verifies that the statement in Section~\ref{sec:beside} follows from the axioms. It cannot verify that the statement means what we intend: that the matrices defined in Appendix~\ref{app:defs} are the electron model described in words, that $\rho_L$ is the average a physicist would use, or that the two bounds deserve the name pair order. A person must read about 150 lines of definitions to decide that. One also has to trust Lean's kernel, the compiler and hardware that ran it, and the Mathlib definitions that the statement uses: finite sums, matrices, complex numbers, spans and least elements.}
+
+\nolean{The English text of this paper and of the supplement is not checked by Lean. It was written from the Lean statements by AI systems and compared with them by AI systems. Where the text and the Lean code differ, the Lean code is what has been proved. The file \texttt{docs/TEXT\_CHECK.md} says how far this comparison went. No human expert has refereed the proof.}

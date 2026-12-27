@@ -1,0 +1,253 @@
+/-
+C86Q_TAssembly. `FH.Q84` (FH/Q84_Assembly.lean) with `LocalWf` weakened to what
+its proofs use.
+
+`LocalWf.meas` asks for measurability of the path at ALL histories. For
+`C86Q.path` this is known only on the retained histories when `lcb` is given
+as TestBridge. The proofs use `LocalWf` only through `LocalWf.realize`: one set
+G of full measure on which the restricted path satisfies `Path.Wf`. `LocalA`
+is this conclusion, `LawA` is `Q84.Law` with it, `InputsA` is `Q84.Inputs` with
+`LawA`; the field condition `Q84.Field` is unchanged. `h13_of_inputsA` gives the
+same field h13. The proofs below are those of Q84_Assembly and D84G_LocalCell.
+-/
+import FH.Q84_Assembly
+
+open MeasureTheory FH.HI FH.HR FH.Q84M FH.J86 FH.J86D.Join
+noncomputable section
+
+namespace FH.HR.D84G
+open Classical
+variable {L : ℕ} [NeZero L] {Q : Path L} {k : ℕ} {F : Link L → ℕ → ℝ → Q.Ω → ℝ} {M S Cs cs νt η δ₀ R₀ ρ : ℝ}
+
+/-- the conclusion of `LocalWf.realize` -/
+structure LocalA (Q : Path L) (k : ℕ) : Prop where
+  prob : IsProbabilityMeasure Q.ℙ
+  real : ∃ G : Set Q.Ω, (∀ᵐ ω ∂Q.ℙ, ω ∈ G) ∧ (localPath Q k G).Wf
+
+theorem LocalWf.toA (h : LocalWf Q k) : LocalA Q k := ⟨h.prob,h.realize⟩
+
+theorem H16_a (hQ : LocalA Q k) (hF : F = Q.A ∨ F = Q.C)
+    (hM : 0 ≤ M) (hS : 0 ≤ S) (hCs : 0 < Cs) (hcs : 0 < cs) (hν : 0 < νt)
+    (hη : η ≤ (Nn L ^ 40)⁻¹) (hd : δ₀ ≤ 1) (hp : D84P.Probes Q k M η δ₀)
+    (w : Link L → ℝ) (hρ : 1 ≤ ρ)
+    (hw : ((Finset.univ.filter fun i => w i ≠ 0).card : ℝ) ≤ S * ρ^2)
+    (hv : let d := rowDepth Cs cs νt ρ
+          ∀ i m, m < 2^d → ∀ᵐ ω ∂Q.ℙ, Q.inc Q.Dl i k (tick d m) (tick d (m+1)) ω ≤
+            varpi Cs cs νt δ₀ R₀ ((2:ℝ)^d)⁻¹) :
+    Q.SupL2 (fun s t ω => Q.X F w k s t ω)
+      (rowPrice M S Cs cs νt * Real.log (2 + ρ) ^ (1 + 4/νt) * Real.sqrt (∑ i, w i^2)) := by
+  obtain ⟨G, hg, hP⟩ := hQ.real
+  have hf := keep_field k G hF
+  have ht := row_of_probes w hf hM hd (clock_mesh hCs hcs hν hρ).1 (keep_probes hg hp)
+  refine keep_sup hg (H16_row hP hf hM hd hS hρ hCs hcs hν hw hη ht ?_)
+  refine weighted_of_varpi (δ₀ := δ₀) (R₀ := R₀) w hCs hcs hν hρ ?_
+  intro d i m hm
+  filter_upwards [hg, hv i m hm] with ω hω hω'
+  exact (keep_inc Q.Dl i k _ _ hω).le.trans hω'
+
+end FH.HR.D84G
+
+namespace FH.Q84
+open FH.HR.D84G (LocalA H16_a)
+
+/-- `Law` with `LocalA` -/
+structure LawA (D : Local) (p : Pt) (Q : HR.Path p.L) {α : Type} (B : Book p.L Q.J α)
+    (U : E.Shifts Q.J) (M νt δ η : ℝ) (r : Rates) : Prop where
+  clock : p.β = D.τ * (Q.J : ℝ)
+  wf : ∀ k < Q.J, LocalA Q k
+  nonneg : ∀ i k ω, 0 ≤ E.count Q i k ω
+  left : J86S.LeftVersion Q
+  eta : η ≤ (Nn p.L ^ 40)⁻¹
+  probes : ∀ k < Q.J, D84P.Probes Q k M η δ
+  modulus : ∀ k < Q.J, ∀ i s t, 0 ≤ s → s < t → t ≤ 1 → t - s ≤ 1/2 →
+    ∀ᵐ ω ∂Q.ℙ, Q.inc Q.Dl i k s t ω ≤ varpi r.Cs r.cs νt δ p.R₀ (t - s)
+  h8 : B.H8 10 δ
+  card : (U.card : ℝ) ≤ r.shifts
+  time : ∀ k < Q.J, TimeInput Q k
+
+
+theorem Law.toA {D : Local} {p : Pt} {Q : HR.Path p.L} {α : Type} {B : Book p.L Q.J α}
+    {U : E.Shifts Q.J} {M νt δ η : ℝ} {r : Rates} (h : Law D p Q B U M νt δ η r) : LawA D p Q B U M νt δ η r :=
+  ⟨h.clock,fun k hk => (h.wf k hk).toA,h.nonneg,h.left,h.eta,h.probes,h.modulus,h.h8,h.card,h.time⟩
+
+section law
+variable {D : Local} {p : Pt} {Q : HR.Path p.L} {α : Type} {B : Book p.L Q.J α}
+  {U : E.Shifts Q.J} {M νt δ η : ℝ} {r : Rates}
+
+theorem LawA.maxOn (h : LawA D p Q B U M νt δ η r) (hM : 0 ≤ M) (hν : 0 < νt) (hd : δ ≤ 1)
+    {k : ℕ} (hk : k < Q.J) {F : Link p.L → ℕ → ℝ → Q.Ω → ℝ} (hF : F = Q.A ∨ F = Q.C) :
+    MaxOn Q F k 1 50 (maxC M νt r) (1 + 4/νt) := by
+  intro w ρ hρ _ hw
+  refine H16_a (R₀ := p.R₀) (h.wf k hk) hF hM (by norm_num) r.Cs_pos r.cs_pos hν h.eta hd
+    (h.probes k hk) w hρ hw ?_
+  intro j i m hm
+  have hhalf := (D84G.clock_mesh r.Cs_pos r.cs_pos hν hρ).1
+  have hs := D84G.tick_step j m
+  have hp : (0:ℝ) < ((2:ℝ)^j)⁻¹ := by positivity
+  have := h.modulus k hk i (D84G.tick j m) (D84G.tick j (m+1)) (D84G.tick_nonneg j m)
+    (by linarith) (D84G.tick_le_one hm) (hs.le.trans hhalf)
+  rwa [hs] at this
+
+/-- H.10(a) with genuine integrability. -/
+theorem LawA.counts (h : LawA D p Q B U M νt δ η r) (hM : 0 ≤ M) (hd : δ ≤ 1) (hJ : 0 < Q.J) :
+    E.Counts Q (3*M) := by
+  have key (k : Fin Q.J) (i : Link p.L) : Integrable (E.count Q i k) Q.ℙ ∧
+      (∫ ω, E.count Q i k ω ∂Q.ℙ) ≤ 3*M := by
+    obtain ⟨G, hg, hP⟩ := (h.wf k k.isLt).real
+    obtain ⟨hi, hm⟩ := D84P.first_mean hP hM (D84G.eta_one h.eta) hd
+      (D84G.keep_probes hg (h.probes k k.isLt))
+    have he : (D84G.localPath Q k G).inc (D84G.localPath Q k G).K i k 0 1 =ᵐ[Q.ℙ] E.count Q i k := by
+      filter_upwards [hg] with ω hω
+      exact D84G.keep_inc Q.K i k 0 1 hω
+    exact ⟨(hi i).congr he, (integral_congr_ae he).symm.le.trans (hm i)⟩
+  exact ⟨(h.wf 0 hJ).prob, by positivity, h.nonneg, fun i k => (key k i).1, fun i k => (key k i).2⟩
+
+end law
+
+/-- The inputs of the summation part that concern the law only. -/
+theorem LawA.core {D : Local} (hD : D.Good) {p : Pt} {Q : HR.Path p.L} {α : Type}
+    {B : Book p.L Q.J α} {U : E.Shifts Q.J} {M νt δ η : ℝ} {r : Rates}
+    (h : LawA D p Q B U M νt δ η r) (hM : 0 ≤ M) (hν : 0 < νt) (h0 : 0 ≤ δ) (hd : δ ≤ 1)
+    (hβ : 0 < p.β) (he : Even p.L) {a : HI.Site p.L} {u : ℝ} (hu : PU a u)
+    {f : Link p.L → HI.Site p.L → ℝ} (hf : PartOf HY.prof a u f) (d : Link p.L → ℝ) :
+    Core Q B U f d (costs D hD hM νt r) δ p.β := by
+  have hJ : 0 < Q.J := by
+    rcases Nat.eq_zero_or_pos Q.J with hz | hz
+    · have := h.clock
+      rw [hz, Nat.cast_zero, mul_zero] at this
+      exact (hβ.ne' this).elim
+    · exact hz
+  refine ⟨h.h8, h.counts hM hd hJ, h.left, fun k => ?_, ?_, h.card, hβ.le, h0, hd⟩
+  · exact (osc_exists M νt r).choose_spec.2 p.L he a u hu f hf d Q k
+      (h.maxOn hM hν hd k.isLt (Or.inl rfl)) (h.maxOn hM hν hd k.isLt (Or.inr rfl))
+      (h.time k k.isLt)
+  · exact (clock_eq hD.τpos h.clock).le
+
+/-- **(H21) at one point** from the law and the field identities. -/
+theorem h21_atA {D : Local} (hD : D.Good) {p : Pt} {Q : HR.Path p.L} {α ι : Type} [Countable α]
+    {B : Book p.L Q.J α} {U : E.Shifts Q.J} {ev : J86S.Events Q ι} {M νt δ η ρ : ℝ} {r : Rates}
+    (h : LawA D p Q B U M νt δ η r) (hM : 0 ≤ M) (hν : 0 < νt) (h0 : 0 ≤ δ)
+    (hβ : 0 < p.β) (he : Even p.L) {a : HI.Site p.L} {u : ℝ} (hu : PU a u)
+    {f : Link p.L → HI.Site p.L → ℝ} (hf : PartOf HY.prof a u f) {d : Link p.L → ℝ}
+    {C F : ℝ} (k : Kernel f C F)
+    (hs : (costs D hD hM νt r).total C F ^ 2 * δ ≤ 1) (h1 : 1/2 ≤ ρ) (h2 : ρ ≤ 2)
+    (hfd : Field D p Q B U ev f d (costs D hD hM νt r) ρ) :
+    chiF p.β (two (Hmu D p.L p.ε p.μ)) (FW D (Wfld f d)) ≤
+      (16 * V84.triC F + 60) *
+        (Nn p.L + ∑ e, (HI.gib p.β (two (Hmu D p.L p.ε p.μ)) (Wfld f d e * Wfld f d e)).re) := by
+  set c := costs D hD hM νt r with hc
+  obtain ⟨hd1, hs1⟩ := Costs.small h0 hs
+  have core := h.core hD hM hν h0 hd1 hβ he hu hf d
+  have hw : 0 ≤ ∑ i, J86S.exactMoment D p f d i := Finset.sum_nonneg fun i _ => by
+    have := FH.HX.gib_sq (two_herm (Hmu_herm D p.L p.ε p.μ)) p.β (Wfld f d i)
+    rwa [HY.Wfld_he] at this
+  have hN : 0 ≤ Nn p.L := by unfold Nn; positivity
+  have h3 := V84.third_le hD p hβ.le k.sup k.point d
+  have hC3 := V84.triC_nn k.sup
+  have mom : Moments D p Q B U ev f d c (2 * V84.triC F) 1 := by
+    obtain ⟨Y, R, hY, hR, hi⟩ := hfd.third
+    refine ⟨hw, zero_le_one, hfd.density, Y, R, ρ * V84.third D p f d, Nn p.L * p.β, hY, hR, hi,
+      ?_, (one_mul _).ge⟩
+    have : ρ * V84.third D p f d ≤ 2 * |V84.third D p f d| :=
+      (mul_le_mul_of_nonneg_left (le_abs_self _) (by linarith)).trans
+        (mul_le_mul_of_nonneg_right h2 (abs_nonneg _))
+    linarith
+  have mm := mom.mm hβ.le
+  obtain ⟨g, hg, hb, hA⟩ := mom.budget core k
+  obtain ⟨S, T, hS, hT, hid⟩ := hfd.fourth
+  obtain ⟨t0, tk⟩ := hT.bounds core k hg
+  set t := c.total C F with ht
+  set X := MM D p f d with hX
+  set b := J86S.budget Q g with hbdef
+  have b0 : 0 ≤ b := J86S.budget_nonneg Q g
+  have tp : 0 < t := c.pos C F
+  have hj : c.join C F ≤ t := c.join_le C F
+  have NM : Nn p.L * p.β ≤ X := le_add_of_nonneg_right (mul_nonneg hβ.le hw)
+  have cb : t * δ * b ≤ X := by
+    calc t * δ * b ≤ t * δ * (t * X) := mul_le_mul_of_nonneg_left hb (by positivity)
+      _ = t^2 * δ * X := by ring
+      _ ≤ 1 * X := mul_le_mul_of_nonneg_right hs mm
+      _ = X := one_mul _
+  have cn : t * δ * (Nn p.L * p.β) ≤ X :=
+    (mul_le_mul_of_nonneg_right hs1 (by positivity)).trans (by rw [one_mul]; exact NM)
+  have ca : ev.A f d ≤ (2 * V84.triC F + 2) * X :=
+    hA.trans (mul_le_mul_of_nonneg_right (by linarith) mm)
+  have jb : c.join C F * δ * b ≤ X :=
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hj h0) b0).trans cb
+  have tk' (j : Fin 11) (hj0 : j ≠ 0) : T j ≤ 2 * X := by
+    refine (tk j hj0).trans ((mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hj h0)
+      (by positivity)).trans ?_)
+    rw [mul_add]; linarith
+  have ts : ∑ j : Fin 11, T j ≤ (4 * ev.A f d + X) + 10 * (2 * X) := by
+    rw [Fin.sum_univ_succ]
+    have : ∑ j : Fin 10, T j.succ ≤ ∑ _j : Fin 10, 2 * X :=
+      Finset.sum_le_sum fun j _ => tk' _ (Fin.succ_ne_zero j)
+    rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at this
+    push_cast at this; linarith
+  have sq : (∫ ω, (S ω * S ω).re ∂Q.ℙ) ≤ 0 := integral_nonpos_of_ae (hS.mono fun _ hω => HY.sq_im hω)
+  set χ := chiF p.β (two (Hmu D p.L p.ε p.μ)) (FW D (Wfld f d)) with hχ
+  have fin : ρ * (p.β * χ) ≤ (8 * V84.triC F + 30) * X := by linarith
+  have fin' : p.β * χ ≤ 2 * ((8 * V84.triC F + 30) * X) := by
+    rcases le_total 0 (p.β * χ) with hp | hp
+    · nlinarith
+    · exact hp.trans (by positivity)
+  refine le_of_mul_le_mul_left ?_ hβ
+  refine fin'.trans (le_of_eq ?_)
+  rw [hX]; unfold MM; ring
+
+/-- **The remaining inputs of h13.** `δ` may use the constants chosen before
+R₀; for fixed values of those it must tend to 0. The law may depend on every
+parameter of the point; the field identities are required on that one law. -/
+def InputsA [FHGR.U.Item3] (rk : FHG.RankRule) (D : Local) (hD : D.Good) (Mo : FHG.Model) : Prop :=
+  ∀ c Cβ : ℝ, 0 < c → c < Cβ → ∃ (M : ℝ) (hM : 0 ≤ M),
+    ∀ F : FHG.Fix3, FHGR.U.Adm3 F → F.X.P₀.τ = Mo.τ →
+      ∃ (r : ℝ → ℝ → ℝ → ℝ → Rates) (δ : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ) (t : FHG.Thr),
+        (∀ Df Λ r₀ ε₀, Filter.Tendsto (δ Df Λ r₀ ε₀) Filter.atTop (nhds 0)) ∧
+        (∀ Df Λ r₀ ε₀ R₀, 0 ≤ δ Df Λ r₀ ε₀ R₀) ∧
+        ∀ q : FHG.Par, ∃ L1 : ℕ, ∀ ε, FHG.Par.Ok F t { q with ε := ε } →
+          ∀ L : ℕ, ∀ _ : NeZero L, Even L → L1 ≤ L → ∀ μ, FH.HX.SupH rk Mo F q ε μ L →
+            ∀ β, Allowed D.τ L β → (BLow L β ∨ BHigh c Cβ L β) →
+              ∃ (Q : HR.Path L) (α ι : Type) (_ : Countable α) (B : Book L Q.J α)
+                (U : E.Shifts Q.J) (ev : J86S.Events Q ι) (η ρ : ℝ),
+                1/2 ≤ ρ ∧ ρ ≤ 2 ∧
+                LawA D ⟨q.R₀, ε, L, β, μ⟩ Q B U M F.νt (δ q.Df q.Λ q.r₀ q.ε₀ q.R₀) η
+                  (r q.Df q.Λ q.r₀ q.ε₀) ∧
+                ∀ (a : HI.Site L) (u : ℝ), PU a u → ∀ f : Link L → HI.Site L → ℝ,
+                  PartOf HY.prof a u f → ∀ d : Link L → ℝ, (∀ e, |d e| ≤ (Nn L)^5) →
+                    Field D ⟨q.R₀, ε, L, β, μ⟩ Q B U ev f d (costs D hD hM F.νt (r q.Df q.Λ q.r₀ q.ε₀)) ρ
+
+theorem h13x_of_inputsA [FHGR.U.Item3] {rk : FHG.RankRule} {D : Local} (hD : D.Good)
+    {Mo : FHG.Model} (h : InputsA rk D hD Mo) : FH.HX.Pe.H13x rk D Mo HY.prof := by
+  obtain ⟨C, G, hC, hG, hk⟩ := of_H11 H_11_prof
+  intro c Cβ hc hcC
+  obtain ⟨M, hM, h⟩ := h c Cβ hc hcC
+  refine ⟨16 * V84.triC G + 60, by have := V84.triC_nn hG; linarith, fun F hF hτ => ?_⟩
+  obtain ⟨r, δ, t, hlim, hδ, h⟩ := h F hF hτ
+  obtain ⟨R, hR⟩ := cutoff hlim fun a b e g => (costs D hD hM F.νt (r a b e g)).total C G ^ 2
+  refine ⟨⟨t.Df0, fun a b e g => max (t.Rmin a b e g) (R a b e g), t.em, t.pos⟩, fun q => ?_⟩
+  obtain ⟨L1, h⟩ := h q
+  refine ⟨L1, fun ε ok L nz ev hL μ hS β hA hr a u hu f hf d hd => ?_⟩
+  have ok' : FHG.Par.Ok F t { q with ε := ε } :=
+    FH.HX.Pe.Ok_mono ok le_rfl (fun _ _ _ _ => le_max_left _ _) le_rfl
+  obtain ⟨Q, α, ι, hα, B, U, evs, η, ρ, h1, h2, hl, hfd⟩ := h ε ok' L nz ev hL μ hS β hA hr
+  have hβ : 0 < β := by
+    obtain ⟨m, hm, rfl⟩ := hA
+    have hL' : (0:ℝ) < L := by exact_mod_cast Nat.pos_of_ne_zero nz.out
+    have hm' : (0:ℝ) < m := by exact_mod_cast hm
+    have := hD.τpos
+    positivity
+  have hs := hR q.Df q.Λ q.r₀ q.ε₀ q.R₀ ((le_max_right _ _).trans ok.R.2)
+  exact h21_atA hD (p := ⟨q.R₀, ε, L, β, μ⟩) hl hM hF.ok.s.1 (hδ _ _ _ _ _) hβ ev hu hf
+    (hk L ev a u hu f hf) hs h1 h2 (hfd a u hu f hf d hd)
+
+/-- **The exact field `h13`** of FH.R8.Assertions8 for the actual rank rule
+and prefix, conditional on `InputsA`. -/
+theorem h13_of_inputsA [FHGR.U.Item3] {D : Local} (hD : D.Good) {rk₀ : FH.B.RankRule}
+    {b : FH.PA.SBas D} {cst : FH.PA.CstF}
+    (h : InputsA (FH.T.pull (FH.W.rkF rk₀)) D hD (FH.P.modelP D (FH.R6.prefB D b cst))) :
+    FH.HX.Pe.H13x (FH.T.pull (FH.W.rkF rk₀)) D (FH.P.modelP D (FH.R6.prefB D b cst)) FH.HY.prof :=
+  h13x_of_inputsA hD h
+
+
+end FH.Q84
+#print axioms FH.Q84.h13_of_inputsA

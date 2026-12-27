@@ -1,0 +1,608 @@
+\renewcommand{\thesection}{B}\section{Space-time geometry, walls, tests, pins, clearing}\label{sec:B}
+
+\nolean{This Part fixes the geometric objects used in all later Parts: boxes, histories, graphs of prescribed operators, wall records, exteriors, admission tests, flags and weighted kernels. It then proves the estimates on these objects that do not depend on the construction of the effective potential. The model and its path expansion are in Part A. The construction of the potentials (the prefix) is in Part C, the limiting problem is in Part E, and the assertions F and P are stated and proved at one side in Part F. Part J joins all sides by an induction.}
+
+\nolean{A warning on words. In this Part a record of fixed constants is called admissible if it satisfies the list in Definition~B.D2. It is a part of the list of Definition~J.a, which is called valid there. In Part~J, and in Parts C, F, G and H, an admissible list satisfies the further conditions of Definition~J.d.}
+
+\nolean{All bounds below are for kernels with values in $[0,\infty]$. We write $\log^+x=\max(0,\log x)$ and $h(u)=\min(u^2,|u|)$. The letter $C$ denotes a constant whose dependence is stated. A statement about a potential is a statement about every potential in the stated class.}
+
+\subsection{Letters, words, boxes}
+
+\renewcommand{\thetheorem}{B.D1}\begin{definition}[letters, words and parameters]\label{B.D1}
+The space is $\Z^2$. A cell is a pair $(x,k)\in\Z^2\times\Z$ and stands for $\{x\}\times[k,k+1)$. The letters are $e,d,c,s$, with occupations $n(e)=0$, $n(d)=2$, $n(c)=n(s)=1$, and parities $\pi(s)=1$, $\pi(e)=\pi(d)=\pi(c)=0$ in $\Z/2$. A word is a map from $\Z^2$ to letters. For $a\in\{c,s\}$ the allowed moves of an ordered pair of neighbouring letters are
+\[ ea\leftrightarrow ae,\qquad da\leftrightarrow ad,\qquad ed\leftrightarrow aa,\qquad de\leftrightarrow aa . \]
+The allowed pins are $e\leftrightarrow c$ and $c\leftrightarrow d$. A word $w$ is \emph{mobile} in a finite set $R$ if it has an $e$ or a $d$ in $R$, or if two neighbouring sites of $R$ carry the same letter $c$ or the same letter $s$.
+
+The parameters are $\tau>0$, $\mu$, $\nu$, $p$, the exponents $\gamma,\sigma,\zeta,\theta_1,p_1$, the numbers $\eps_0,h_0,C_0$, the grain $\mathsf B$ and the scale ratio $K$, both in $\N$. We put $\delta=\sigma/8$, $\xi_1=\theta_1/p_1$, $\eta=1/200$ and $b_0=256$. For $H\in[0,\infty]$ and $s>0$,
+\[ a_s(H)=\max\bigl(s^{-\gamma},\min(s^{-\theta_1},H^{-p_1})\bigr),\qquad T_s=a_s(H)^2s^3,\qquad q_s=\exp(-s^{4\sigma}). \]
+Here $H^{-p_1}$ is read as $0$ both for $H=\infty$ and for $H=0$. The side $s$ is \emph{screened} at $H$ if $H\le s^{\xi_1}$. The pin rate that belongs to $H$ is $g(H)=e^{-H}$, with $g(\infty)=0$.
+\lean{FH.\allowbreak{}Letter,\allowbreak{}FH.\allowbreak{}ordMove,\allowbreak{}FH.\allowbreak{}pinMove,\allowbreak{}FH.\allowbreak{}Mobile,\allowbreak{}FH.\allowbreak{}Params,\allowbreak{}FH.\allowbreak{}amp,\allowbreak{}FH.\allowbreak{}TT,\allowbreak{}FH.\allowbreak{}Screened,\allowbreak{}FH.\allowbreak{}qAp,\allowbreak{}FH.\allowbreak{}gOf,\allowbreak{}FH.\allowbreak{}hfun,\allowbreak{}FH.\allowbreak{}b₀,\allowbreak{}FH.\allowbreak{}η}
+\end{definition}
+
+\renewcommand{\thetheorem}{B.D2}\begin{definition}[admissible constants]\label{B.D2}
+A record of fixed constants consists of parameters as above and numbers $\eta_0,\kappa_1,\kappa_d,c_1,d,c_{\rm gap}$ and $C_1,C_2,C_{\rm adm},C_4,C_{\rm st},p_{\rm st}$. It is \emph{admissible} if
+\begin{itemize}[nosep]
+\item $(1-\eta_0)/2<\gamma<1/2$, \ $\gamma<p_1(1-\gamma)$, \ $3\theta_1+\xi_1<1$, \ $0<p_1<1$, \ $\theta_1<\gamma$, \ $\zeta=1-\theta_1/2$;
+\item $\xi_1<\kappa_1$, \ $4\gamma^2/(3p_1)<\kappa_1<\gamma/p_1$, \ $\kappa_1p_1+\delta<\gamma$;
+\item $0<c_1<1-2\gamma$, \ $c_1<(1-p_1)\xi_1$, \ $0<\kappa_d<c_1/20$, \ $2(\gamma+\delta)<1-\sigma$;
+\item $\sigma>0$ and $50\sigma$ is smaller than each of $1-2\gamma$, $1-\zeta$, $3\zeta-2$, $\theta_1$, $\xi_1$, $\kappa_d$;
+\item $h_0,C_0,\eta_0,C_1,C_{\rm adm},C_4,C_{\rm st},p_{\rm st}>0$, \ $C_2\ge1$;
+\item $0<d\le1/20$, \ $0<c_{\rm gap}\le\min(8d,1/4)$;
+\item $K$ is a power of two, $K\ge256$, $K\ge8/d$; $\mathsf B$ is a power of two and a multiple of $256$.
+\end{itemize}
+Two parameter sets have \emph{the same fixed constants} if they agree in $\tau,\gamma,\sigma,\zeta,\theta_1,p_1,h_0,C_0,\mathsf B,K$. The numbers $\mu,\nu,p,\eps_0$ are then free.
+\lean{FH.\allowbreak{}Fixd,\allowbreak{}FH.\allowbreak{}FixOk,\allowbreak{}FH.\allowbreak{}SameP}
+\end{definition}
+
+\renewcommand{\thetheorem}{B.D3}\begin{definition}[boxes and tiles]\label{B.D3}
+A box $Q$ is a rectangle $\{x_1,\dots,x_1+L_1-1\}\times\{x_2,\dots,x_2+L_2-1\}$ of sites, a time interval $[t_0,t_1]$ with $t_1-t_0>0$, a nominal side $s$, and a \emph{phase}. A phase consists of an offset $o\in\Z^2$, a rounding direction for each spatial axis, and a time convention, direct or reversed. We write $|Q|=L_1L_2(t_1-t_0)$. As a subset of $\R^3$ the box is
+\[ [x_1-\tfrac12,x_1+L_1-\tfrac12]\times[x_2-\tfrac12,x_2+L_2-\tfrac12]\times[t_0,t_1]. \]
+A point $x\in\R^3$ has \emph{depth at least} $a$ in $Q$ if the closed max-norm ball $Q_a^{(3)}(x)$ of radius $a$ about $x$ lies in this set.
+
+The box is \emph{on its lattice} if $x-o$, $L_1$ and $L_2$ are multiples of $256$. It is a \emph{cube} if it is on its lattice, $L_1=L_2$, $|L_1-s|\le128$ and $t_1-t_0=s$.
+
+Each of the six faces is divided into tiles of levels $j=0,1,\dots,J$, with $J=\lfloor\log_2\lfloor s/\mathsf B\rfloor\rfloor$. A tile of level $j$ has two indices in $\{0,\dots,2^j-1\}$. The time planes are $t_0+(t_1-t_0)k/2^j$. The spatial planes are obtained by repeated halving, each midpoint being rounded to the lattice in the direction given by the phase. A tile $P$ of level $j$ has width $r_P=s/2^j$. Tiles of level $J$ are called elementary.
+\lean{FH.\allowbreak{}Box,\allowbreak{}FH.\allowbreak{}Box.\allowbreak{}OnLattice,\allowbreak{}FH.\allowbreak{}Box.\allowbreak{}IsCube,\allowbreak{}FH.\allowbreak{}Box.\allowbreak{}set,\allowbreak{}FH.\allowbreak{}Q3,\allowbreak{}FH.\allowbreak{}Box.\allowbreak{}deep,\allowbreak{}FH.\allowbreak{}Tile,\allowbreak{}FH.\allowbreak{}Tile.\allowbreak{}sites,\allowbreak{}FH.\allowbreak{}tplane,\allowbreak{}FH.\allowbreak{}lastLevel}
+\end{definition}
+
+\renewcommand{\thetheorem}{B.D4}\begin{definition}[candidate placements]\label{B.D4}
+Let a phase, a centre $x\in\R^3$, a side $u>0$ and a shift $v\in[-u/8,u/8]^3$ be given. The \emph{candidate} is the box of nominal side $u$ with $L_1=L_2$ equal to the multiple of $256$ nearest to $u$, time interval of length $u$ centred at $x_3+v_3$, and spatial corner obtained from $x_i+\frac12+v_i-L_1/2$ by rounding to $o_i+256\,\Z$ in the direction of the phase. The \emph{placement mean} of a function of $v$ is its mean over $[-u/8,u/8]^3$ with the uniform law.
+\lean{FH.\allowbreak{}cand,\allowbreak{}FH.\allowbreak{}rndR,\allowbreak{}FH.\allowbreak{}Lof,\allowbreak{}FH.\allowbreak{}cubeS,\allowbreak{}FH.\allowbreak{}placeE}
+\end{definition}
+
+\renewcommand{\thetheorem}{B.1}\begin{lemma}[placements]\label{B.1}
+\begin{enumerate}[nosep,label=(\arabic*)]
+\item Let $r\ge8192$, let $x$ have depth at least $1.3r+17$ in a box $Q$, let $r\le u\le2r$ and $v\in[-u/8,u/8]^3$. For every phase the candidate $R$ of side $u$ is a cube, and
+\begin{gather*}
+x_i(Q)+2\le x_i(R),\qquad x_i(R)+L_i(R)+2\le x_i(Q)+L_i(Q)\qquad(i=1,2),\\
+t_0(Q)+4\le t_0(R),\qquad t_1(R)+4\le t_1(Q).
+\end{gather*}
+\item Let $u>0$. For every coordinate $i$, every $c\in\R$ and every $w\ge0$, the shifts with $|v_i-c|\le w$ have mean at most $8w/u$.
+\item Let $u\ge8192$. The shifts for which $t_0$ or $t_1$ of the candidate lies within $\eta$ of an integer have mean at most $1/8$.
+\item Let $u>0$. For a finite graph as in Definition B.D6, the shifts for which $t_1$ of the candidate equals the time of a node have mean $0$.
+\item Let $u>0$ and let $G$ be a graph for a box as in Definition B.D6. (The conditions on the bases of caps and on nodes without edges are not needed.) The shifts for which a given edge of $G$ has exactly one end in the candidate have mean at most $24576/u$. The shifts for which a given move at a given time $t$ is made across the spatial boundary of the candidate, with $t$ in its open time interval, have mean at most $24576/u$.
+\end{enumerate}
+In (2) to (5) ``mean at most $a$'' means that the indicator of the set is bounded by a measurable function with placement mean at most $a$.
+\lean{FH.\allowbreak{}BP.\allowbreak{}trial\_\allowbreak{}box,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}outside,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}excludes,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}fresh\_\allowbreak{}shift,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}miss\_\allowbreak{}edge,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}miss\_\allowbreak{}event,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}Cover,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}Room}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}BP.\allowbreak{}trial\_\allowbreak{}box,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}space,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}outside,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}vol\_\allowbreak{}strip,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}face,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}near\_\allowbreak{}card,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}excludes,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}fresh\_\allowbreak{}shift,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}same\_\allowbreak{}site,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}same\_\allowbreak{}time,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}miss\_\allowbreak{}edge,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}miss\_\allowbreak{}event}
+(1) The candidate has $|L_1-u|\le128$. Rounding moves the corner by at most $256$, so its spatial centre is within $u/8+257$ of $x_i$. Its half side is at most $u/2+64$. Since $u\le2r$, the sum of $u/8$ and $u/2$ is at most $1.25r$. The remaining room $0.05r$ exceeds the additive constants when $r\ge8192$. The time estimate has no rounding.
+
+(2) The set is contained in a slab of volume $2w(u/4)^2$. The cube of shifts has volume $(u/4)^3$.
+
+(3) The time $t_0$ is $v_3$ plus a constant. At most $u$ integers can be within $1$ of the range of $t_0$. For each of them (2) with $w=\eta$ gives $8\eta/u$. The sum is at most $8\eta=1/25\le1/16$. The same holds for $t_1$.
+
+(4) There are finitely many nodes, and each excludes one value of $v_3$. Apply (2) with $w=0$.
+
+(5) The two present ends of an edge differ by at most one lattice step in each spatial coordinate and by at most $4$ in time. If both lie on the same side of each of the six face planes, both are inside or both are outside. A spatial face plane is the shift plus a constant, up to rounding by at most $256$. It can separate the two ends only if the shift lies in an interval of half-width at most $512$. By (2) this has mean at most $4096/u$ for each of the four spatial planes, hence $16384/u$ together. The two time planes contribute at most $8192/u$. A move joins two neighbouring sites at one time, so the first bound applies to it.
+\end{leanproof}
+
+\subsection{Histories, records and tests}
+
+\renewcommand{\thetheorem}{B.D5}\begin{definition}[wall records and their tests]\label{B.D5}
+An \emph{action} is a time $t$, a unit $x:a\to a'$ (a site and two letters), a face with a foot point on it, and a kind: \emph{half-action}, \emph{cap} or \emph{added}. Its increment is $\Delta n=n(a')-n(a)$. A \emph{record} is $\lambda=(w^-,w^+,\text{list of actions})$, where $w^\mp$ are the words at the lower and the upper time face. Its \emph{clock} is the list of the times of its half-actions and caps.
+
+For a tile $P$ let $\mathcal A_P$ be the actions with foot in $P$, $K_P$ their number, and $N_P(w)$ the occupation of $w$ on the sites of $P$. The centred flux is
+\[ F_P=\begin{cases} N_P(w^+)-\nu|P|-\sum_{\mathcal A_P}\Delta n&\text{on the upper time face,}\\ -\bigl(N_P(w^-)-\nu|P|\bigr)-\sum_{\mathcal A_P}\Delta n&\text{on the lower time face,}\\ -\sum_{\mathcal A_P}\Delta n&\text{on a spatial face.}\end{cases} \]
+The net count and the net parity are
+\[ m_Q(\lambda)=N_Q(w^+)-N_Q(w^-)-\sum\Delta n,\qquad \pi_Q(\lambda)=\pi_Q(w^+)-\pi_Q(w^-)-\sum\Delta\pi . \]
+The number $M_s$ is the least power of two with $M_s\ge s^3$.
+
+A tile $P$ on a time face, with $w$ the word on that face, is \emph{bad at height $h$} if $|N_P(w)-\nu|P||>hr_P^2$, or $|F_P|>hr_P^2$, or $w$ is not mobile in $P$. A tile on a spatial face is bad at height $h$ if for some $\theta$ the increments of the actions of $P$ before $\theta$, or those from $\theta$ on, have a sum of modulus larger than $hr_P^2$.
+
+The record is \emph{admitted} at $(Q,H)$, with $s$ the side of $Q$, if it is well formed, has no added actions and passes tests 1 to 4 and, when $s$ is not screened at $H$, also tests 5 to 7. Well formed means: all sites and times of actions are inside $Q$, half-actions lie on spatial faces, sit in the boundary row of their face and have $|\Delta n|=1$, and feet are the projections of the actions.
+\begin{enumerate}[nosep,label=\arabic*.]
+\item $t_0$ and $t_1$ are at distance more than $\eta$ from $\Z$ and are not times of actions; there are at most $M_s$ caps; $\pi_Q(\lambda)=0$; and $m_Q(\lambda)=0$ if $H=\infty$.
+\item $\sum_P K_P\le s^{2+3\sigma}$ over the elementary tiles.
+\item The clock has no repeated time. Every time of the clock has distance at least $q_s$ from every elementary time plane. For every tile $P$ of a time face, of any level, and every $\theta$, the caps of $P$ before $\theta$ and those from $\theta$ on have $|\sum\Delta n|\le|\sum_{\text{caps of }P}\Delta n|+1$.
+\item Over the successive gaps $\ell$ of the clock, $\sum\log^+(q_s/\ell)\le s^{2+\sigma}$ if $s$ is screened, and $\le s^\sigma T_s/s$ otherwise.
+\item $T_s^{-1}\sum_P(s/r_P)^\sigma r_P^3\,h(F_P/r_P^2)\le1$ over all tiles.
+\item No tile of width at least $s^\zeta$ is bad at height $h_0$, and $\sum_{P\text{ bad}}r_P^3\le s^{-10\sigma}T_s$.
+\item $\sum_{r_P\le3s^\zeta}r_P\bigl(K_P-C_0s^{2\sigma}r_P^2\bigr)_+\le s^{-10\sigma}T_s$.
+\end{enumerate}
+\lean{FH.\allowbreak{}Action,\allowbreak{}FH.\allowbreak{}Record,\allowbreak{}FH.\allowbreak{}Record.\allowbreak{}clock,\allowbreak{}FH.\allowbreak{}flux,\allowbreak{}FH.\allowbreak{}KP,\allowbreak{}FH.\allowbreak{}netCount,\allowbreak{}FH.\allowbreak{}netParity,\allowbreak{}FH.\allowbreak{}Ms,\allowbreak{}FH.\allowbreak{}Bad,\allowbreak{}FH.\allowbreak{}CapOrd,\allowbreak{}FH.\allowbreak{}NotExcluded,\allowbreak{}FH.\allowbreak{}test1,\allowbreak{}FH.\allowbreak{}test2,\allowbreak{}FH.\allowbreak{}test3,\allowbreak{}FH.\allowbreak{}test4,\allowbreak{}FH.\allowbreak{}test5,\allowbreak{}FH.\allowbreak{}test6,\allowbreak{}FH.\allowbreak{}test7,\allowbreak{}FH.\allowbreak{}tol₀,\allowbreak{}FH.\allowbreak{}Passes,\allowbreak{}FH.\allowbreak{}WellFormed,\allowbreak{}FH.\allowbreak{}Admitted}
+\end{definition}
+
+\renewcommand{\thetheorem}{B.r1}\begin{remark}[on the third test]\label{B.r1}
+The condition on partial sums of caps is part of test 3. For the caps of a graph it holds by Lemma~B.4, so it is no restriction on the records that occur in the kernels. Part D also uses tests 1 to 7 with weaker tolerances and with added actions. They are defined there.
+\lean{FH.\allowbreak{}CapOrd,\allowbreak{}FH.\allowbreak{}test3,\allowbreak{}FH.\allowbreak{}R7.\allowbreak{}B4\_\allowbreak{}core}
+\end{remark}
+
+\renewcommand{\thetheorem}{B.D6}\begin{definition}[graphs and caps]\label{B.D6}
+A graph $G$ has finitely many nodes and edges. A node is a \emph{station} $(x,j)$ with $j\in\Z$, or a \emph{physical node} $(x,u,a\to a')$ with a source $\varsigma\in\{0,\pm1\}$, or a cap, that is, a physical node with a base $j\in\Z$. An edge has a tail, a head, a number label $n_e\in\{-1,0,1\}$, a parity label $\pi_e\in\Z/2$, a charge $\Lambda_e\in\R$, and two original end points, which are not changed by cuts. The original edge is of one of three kinds. It is horizontal, between neighbouring sites at one integer time. Or it is vertical, along one site from time $j$ to $j+1$ with $j\in\Z$, in either direction. Or it is a spoke, along one site between a time and its floor or ceiling.
+
+For a box $Q$ an edge is \emph{full} if both ends are in $Q$ and \emph{crossing} if exactly one is. We call $G$ a \emph{graph for $Q$} if the following hold.
+\begin{itemize}[nosep]
+\item Every present end has the site of the original end and a time within $1+\eta/2$ of it. A node that is no cap is the original point. A cap has a time within $\eta/2$ of its base, and its base is the original integer, or the floor or the ceiling of the original time.
+\item Two different physical nodes at one site have different times. A cap has source $0$ and exactly one edge. Every node has an edge.
+\item At every node $v$ inside $Q$,
+\begin{equation*}
+\sum_{e:\,{\rm head}(e)=v}n_e-\sum_{e:\,{\rm tail}(e)=v}n_e=\Delta n_v-\varsigma_v,\qquad \sum_{e\ni v}\pi_e=\Delta\pi_v ,\tag{B2}
+\end{equation*}
+where for a station the right sides are $0$.
+\end{itemize}
+
+\emph{Caps.} Let $e$ be a crossing edge with inner end $v$. The base of $v$ is its own integer for a station or a cap. Otherwise it is the floor of its time if this lies in $(t_0,t_1)$ and the ceiling if not; in the reversed convention floor and ceiling are exchanged. A \emph{rank rule} assigns to $(Q,G)$ and each crossing edge an integer $\ell\ge1$. The cap of $e$ is the unit at the site of $v$ and the time
+\begin{equation*}
+j\pm\frac{\eta\,\ell}{2(M_s+1)},\qquad j\text{ the base of }v,\tag{B3}
+\end{equation*}
+with $+$ in the direct and $-$ in the reversed convention. It carries the increments $(\pm n_e,\pi_e)$ which the edge brings into $v$, with fixed letters for each value. Its face is the face through which $e$ leaves $Q$. We write ${\rm caps}_Q(G)$ for the list of these caps.
+\lean{FH.\allowbreak{}Node,\allowbreak{}FH.\allowbreak{}GEdge,\allowbreak{}FH.\allowbreak{}Graph,\allowbreak{}FH.\allowbreak{}EdgeKind,\allowbreak{}FH.\allowbreak{}LocalRule,\allowbreak{}FH.\allowbreak{}GraphOk,\allowbreak{}FH.\allowbreak{}CapBase,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}NoIso,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}EndH,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}GraphOk,\allowbreak{}FH.\allowbreak{}Full,\allowbreak{}FH.\allowbreak{}Crossing,\allowbreak{}FH.\allowbreak{}baseOf,\allowbreak{}FH.\allowbreak{}capTime,\allowbreak{}FH.\allowbreak{}capLetters,\allowbreak{}FH.\allowbreak{}faceOut,\allowbreak{}FH.\allowbreak{}capOf,\allowbreak{}FH.\allowbreak{}capsOf}
+\end{definition}
+
+\renewcommand{\thetheorem}{B.D7}\begin{definition}[the rank rule]\label{B.D7}
+The ranks of the crossing edges of $(Q,G)$ are the numbers $1,\dots,k$, where $k$ is their number. They increase from face to face in a fixed order of the faces, and on a spatial face with the order of the edges. If $Q$ is on its lattice and all number labels are in $\{-1,0,1\}$, then on a time face they follow a recursive order, described for a finite set of caps with values $v(a)\in\{0,\pm1\}$ distributed over the dyadic tree of the face. For each tile the order is a \emph{paired part} followed by a \emph{residue} in which all values have one sign. The paired part is a succession of zeros and of adjacent pairs of opposite sign. For an elementary tile any such order is allowed. For a tile with four children the paired part is the succession of the paired parts of the children, followed by new pairs taken from the front of the residues of the children. What remains is the new residue, and the order inside each child is kept.
+\lean{FH.\allowbreak{}B.\allowbreak{}RankOk,\allowbreak{}FH.\allowbreak{}Fin.\allowbreak{}CapTree,\allowbreak{}FH.\allowbreak{}Fin.\allowbreak{}Ranked,\allowbreak{}FH.\allowbreak{}W.\allowbreak{}rkF,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}rkK,\allowbreak{}FH.\allowbreak{}K.\allowbreak{}rkK\_\allowbreak{}ok}
+\end{definition}
+
+\renewcommand{\thetheorem}{B.D8}\begin{definition}[exteriors and potentials]\label{B.D8}
+A \emph{history} on $Q$ is a word at $t_0$ and a list of actions. A \emph{marker} is a point of $\Z^2\times\R$; the markers of a graph are its nodes. A \emph{potential} is a family $\Phi_X(h,m)$ of real functions of a history $h$ and a list of markers $m$, indexed by finite sets $X$ of cells. For $\eps_0\le1$ it is \emph{admissible with norm $\eps_0$} if
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $\Phi_X(h,m)$ depends only on the restriction of $h$ to $X$ and on the markers in $X$;
+\item there are $\beta_X$ with $|\Phi_X|\le\beta_X$ and $\sum_{X\ni z}(1+\operatorname{diam}X)^6\beta_X\le\eps_0$ for each cell $z$;
+\item it is invariant under translations by $(a,j)$ with $a\in(2\Z)^2$, $j\in\Z$, under the reflections of the two axes, and under time reversal of those histories for which the reversal is exact;
+\item $\Phi_X(h,m)=0$ if $h$ has a pin in $X$; it is measurable in the times of the actions;
+\item $\Phi_\emptyset=0$, and $\Phi_X=0$ unless $X$ is connected.
+\end{enumerate}
+It is \emph{weakly admissible} if (a), (b), (e) and measurability hold. Conditions (a) to (e) together are called condition (A1).
+
+An \emph{exterior} of $(Q,\lambda)$ is \emph{open}, or it is a history $\bar h$ with a list of markers outside the closed box, with three properties. No unit of $\bar h$ has its site in $Q$ and its time in $(t_0,t_1)$. The word of $\bar h$ at $t_0$ equals $w^-$ on $Q$. For every filling of $Q$ that leads from $w^-$ to $w^+$ on $Q$, the joined list of actions is a valid history. The potential of $Q$ is, for an open exterior, the sum of $\Phi_X(h,m)$ over the $X$ contained in $Q$. For an exterior $(\bar h,\bar m)$ it is the sum over all $X$ that meet $Q$, evaluated at the joined history and at $\bar m$ together with $m$.
+\lean{FH.\allowbreak{}History,\allowbreak{}FH.\allowbreak{}AgreeOn,\allowbreak{}FH.\allowbreak{}PotOkM,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}PotOkM,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}Weak,\allowbreak{}FH.\allowbreak{}ExtM,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}ExtOk,\allowbreak{}FH.\allowbreak{}ExtFits,\allowbreak{}FH.\allowbreak{}PhiOnM}
+\end{definition}
+
+\renewcommand{\thetheorem}{B.D9}\begin{definition}[kernels]\label{B.D9}
+Fix $Q$, a record $\lambda$, a graph $G$, a pin rate $g\ge0$, a field $b\in\R^3$, a potential and an exterior. A \emph{free event} is an allowed move of a horizontal or a vertical bond of $Q$, or an allowed pin at a site of $Q$. For $n$ free events $f_i$ at times $t_0<t_1'<\dots<t_n'<t_1$ let $h$ be the history that starts from $w^-$ and performs, in order of time, the free events and the prescribed units. The prescribed units are all actions of $\lambda$ that are no caps and all physical nodes of $G$ in $Q$. The weight is $0$ if a letter does not match or if the final word differs from $w^+$ on $Q$. Otherwise it is
+\[ \prod_i\alpha(f_i)\,\exp\Bigl\{\tau\mu\,{\rm occ}(h)+b\cdot X(h)+\Phi_Q(h)\Bigr\},\qquad \alpha=\begin{cases}\tau/2&\text{(move)}\\ \sqrt2\,g\tau&\text{(pin).}\end{cases} \]
+Here ${\rm occ}(h)=\int_{t_0}^{t_1}\sum_{x\in Q}n(h_x(t))\,dt$, the first two components of $X$ are the total displacements of occupation by the free moves in the two directions, and $X_3={\rm occ}(h)-\nu|Q|$. For a functional $f\ge0$ of the free events, $Z_G(f)$ is
+\[ g^{\#\{v\in Q:\,\varsigma_v\ne0\}}\,\exp\Bigl\{\sum_{e\text{ full}}n_e\,b\cdot({\rm head}(e)-{\rm tail}(e))\Bigr\}\sum_n\sum_{f_1,\dots,f_n}\int_{t_0<t'_1<\dots<t'_n<t_1}{\rm weight}\cdot f\;dt' . \]
+The \emph{unmarked cap-filled kernel} $Z_\circ(\lambda)$ is the same sum with $f=1$, where the prescribed units are all actions of $\lambda$ including its caps, there is no graph, and there are no markers from $Q$. The arguments $g,b,\Phi$ and the exterior are written only when they matter.
+\lean{FH.\allowbreak{}weight,\allowbreak{}FH.\allowbreak{}current,\allowbreak{}FH.\allowbreak{}presG,\allowbreak{}FH.\allowbreak{}edgeX,\allowbreak{}FH.\allowbreak{}nSrc,\allowbreak{}FH.\allowbreak{}kernelF,\allowbreak{}FH.\allowbreak{}ZG,\allowbreak{}FH.\allowbreak{}Zo,\allowbreak{}FH.\allowbreak{}Zcirc}
+\end{definition}
+
+\renewcommand{\thetheorem}{B.D10}\begin{definition}[flags and weighted kernels]\label{B.D10}
+Let $h$ be a history in $Q$ with wall $\lambda$ and graph $G$, and $R$ a box in $Q$. The \emph{induced record} on $R$ has the words of $h$ at the two time faces, one half-action for each free move that crosses the spatial boundary of $R$ in the open time interval, and the caps ${\rm caps}_R(G)$.
+
+A \emph{flag} $F$ has a centre $x$, a scale $r>0$, a coefficient $\rho$, a mode, a law on phases, and a choice between the side $u=r$ and a side $u$ uniform in $[r,2r]$. Let $p_F(h)$ be the probability that the induced record on a random candidate at $x$ is admitted, where phase, side and shift are independent and the shift is uniform in $[-u/8,u/8]^3$. The value of the flag is
+\[ \mathbf 1\{p_F<\tfrac12\}\ \text{(half-test)},\qquad (1-p_F)^{\lceil T_r^2\rceil}\ \text{(trials)},\qquad \max\bigl(\mathbf 1\{p_F<\tfrac12\},(1-p_F)^{\lceil T_r^2\rceil}\bigr)\ \text{(both)}. \] In the last mode the value is thus $1$ if $p_F<\frac12$, and $(1-p_F)^{\lceil T_r^2\rceil}$ if not.
+A family of flags is \emph{allowed} at $(r_0,s,Q)$ if $r_0\le r_F\le s/K$ and $0\le\rho_F\le1+s^{-\delta}$, each $x_F$ has depth at least $16r_F$ in $Q$, the balls $Q^{(3)}_{16r_F}(x_F)$ are pairwise disjoint, and each law of phases has total mass one. The weighted kernel, for an additional factor $f$, is
+\[ \mathcal Z_{G,F}(\lambda;f)=\exp\Bigl\{-\sum_{e\text{ full}}\Lambda_e+\sum_{F}\rho_Fr_F^{3/2}\Bigr\}\,Z_G\Bigl(f\prod_F{\rm value}(F)\Bigr). \]
+A record is \emph{unrestricted} if all its actions are half-actions in $Q$ at positive distance from the time faces and at depth at most $16$ from some face.
+\lean{FH.\allowbreak{}MHist,\allowbreak{}FH.\allowbreak{}halves,\allowbreak{}FH.\allowbreak{}candRec,\allowbreak{}FH.\allowbreak{}Flag,\allowbreak{}FH.\allowbreak{}Flag.\allowbreak{}avg,\allowbreak{}FH.\allowbreak{}Flag.\allowbreak{}padm,\allowbreak{}FH.\allowbreak{}Flag.\allowbreak{}prob,\allowbreak{}FH.\allowbreak{}FlagsOk,\allowbreak{}FH.\allowbreak{}Zw,\allowbreak{}FH.\allowbreak{}Unrestr}
+\end{definition}
+
+\renewcommand{\thetheorem}{B.r2}\begin{remark}[on trials]\label{B.r2}
+The value $(1-p)^{m}$ is the probability that $m$ independent trials all fail. The trial lists are integrated out in the definition, so no trial list appears as a random variable below. The value in the mode called ``both'' is the larger one of the values of a half-test and of trials with the same centre and scale.
+\lean{FH.\allowbreak{}Flag.\allowbreak{}prob}
+\end{remark}
+
+\renewcommand{\thetheorem}{B.D11}\begin{definition}[pins and small fields]\label{B.D11}
+Tests use the parameter $H$. The pin rate is $g(H_{\rm act})$ with
+\begin{align}
+(1-s^{-\delta})H\le H_{\rm act}\le H ,\tag{B9}\\
+|b|\le\min\bigl(s^{-\gamma},\,s^{-\delta}a_s(H)\bigr).\tag{B10}
+\end{align}
+\lean{FH.\allowbreak{}B9,\allowbreak{}FH.\allowbreak{}B10}
+\end{definition}
+
+\subsection{Counting and geometry}
+
+\renewcommand{\thetheorem}{B.a}\begin{lemma}[sum of fluxes]\label{B.a}
+Let $Q$ be on its lattice and let the foot of every action of $\lambda$ lie on its face. For every level $j$,
+\begin{equation*}
+\sum_{P\text{ of level }j}F_P=m_Q(\lambda).\tag{B11}
+\end{equation*}
+\lean{FH.\allowbreak{}Fin.\allowbreak{}B11}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}Fin.\allowbreak{}B11}
+On its lattice the tiles of level $j$ partition each face, with half-open tiles, so every site of a time face and every foot lies in exactly one tile. The two terms $\mp\nu|P|$ sum to $\mp\nu L_1L_2$ on the two time faces and cancel. The occupations sum to $N_Q(w^+)-N_Q(w^-)$. Each action is subtracted once.
+\end{leanproof}
+
+\nolean{The next lemma counts the edges drawn for a marked component of the expansion of Part A. Its notation (letters $l$ with set $X_l$, degree and source, failed sites, footprint, $d_{\rm tot}$, $T_f$ and $k_Z$) is that of Part A, and time is measured in units of $\tau$.}
+
+\renewcommand{\thetheorem}{B.2}\begin{lemma}[edges of a marked component]\label{B.2}
+Let $\omega$ be a valid history of Part A on $J$ slabs with periodic time, with increasing vertex times in $(0,J)$ and with footprint contained in $Z$. Suppose that the matrix element of each letter $l_k$ between the labels before and after its vertex is not zero. Fix one of two conventions: levels are $\lceil u\rceil$ and the label of slab $j$ is read at time $j$, or levels are $\lfloor u\rfloor$ and the label of slab $j$ is read at time $j+1$, taken modulo $J$. Give a success its letter as proxy and a failed label the proxy $e$. Let $n$ be the occupation of the proxy, and let $n^a=n+D$ be the doubled up count minus $2$, with $D=0$ on a success. For a vertex $k$ with set $X_k$ and source $\varsigma_k$, and with $\Delta$ denoting the change at the vertex, draw
+\begin{itemize}[nosep]
+\item $\max(1,|\Delta n_x-\varsigma_k|)$ spokes at each $x\in X_k$;
+\item $f_k+|X_k|-1$ spatial edges, where $f_k$ is the least total size of an integer flow on the bonds inside $X_k$ with divergence $\Delta n^a_x-\varsigma_k$ at each $x\in X_k$;
+\end{itemize}
+and for each site $x$ and slab $j$ in which the label read is failed draw $\max(1,|D|)$ vertical edges. Then the number of edges is at most $k_Z(\omega)$. The proof bounds it by $18\,(d_{\rm tot}+T_f)\le k_Z(\omega)$.
+\lean{FH.\allowbreak{}R6.\allowbreak{}heads\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}PB.\allowbreak{}mkB,\allowbreak{}FH.\allowbreak{}PB.\allowbreak{}cfg,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}lvl,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}Dfl,\allowbreak{}FH.\allowbreak{}PA.\allowbreak{}flw,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}kZ,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}Tfail,\allowbreak{}FH.\allowbreak{}AR.\allowbreak{}dtot}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}R6.\allowbreak{}heads\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}flow\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}lev\_\allowbreak{}card,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}lev\_\allowbreak{}const,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}nu\_\allowbreak{}rng,\allowbreak{}FH.\allowbreak{}R6.\allowbreak{}n\_\allowbreak{}rng}
+Let $\delta_k$ be the degree of $l_k$. A letter with a nonzero matrix element changes the doubled up counts by the divergence of a flow inside $X_k$ of total size at most $\delta_k$, up to its source, and $|X_k|\le\delta_k+1$. This is proved for a product of hops by adding the flows of the factors; operators that preserve the up count of every site do not change the flow. A pin has $X_k=\{x\}$ and flow $0$.
+
+\emph{Spokes.} Occupations of proxies lie in $\{0,1,2\}$, so $|\Delta n_x|\le2$. A letter without source has at most $2|X_k|\le2(\delta_k+1)\le4\delta_k$ spokes. A pin has one site, source $\pm1$ and degree $2$, hence at most $3\le4\delta_k$ spokes. \emph{Spatial edges.} There are at most $\delta_k+|X_k|-1\le2\delta_k$. \emph{Vertical edges.} One has $-2\le n^a\le6$, so $\max(1,|D|)\le6$. Consider a pair $(x,j)$ whose label is read as failed. Either some vertex touching $x$ has the level belonging to the slab $j$, or $x$ is failed during the whole slab. Each vertex accounts for at most $|X_k|$ pairs of the first kind. The pairs of the second kind number at most $T_f$. Since $|X_k|\le2\delta_k$, there are at most $6(T_f+2d_{\rm tot})$ vertical edges. The sum is at most $4d_{\rm tot}+2d_{\rm tot}+12d_{\rm tot}+6T_f\le18(d_{\rm tot}+T_f)$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{B.3}\begin{lemma}[ends, bases and slots]\label{B.3}
+Let $Q$ satisfy $t_1-t_0>1$, and let $t_0,t_1$ have distance more than $\eta$ from $\Z$. In (1) to (3) a present end is related to its original end as in Definition B.D6.
+\begin{enumerate}[nosep,label=(\arabic*)]
+\item Let $v$ be an end inside $Q$ with base $j$. Then $t_0+\eta<j$ and $j+\eta<t_1$. For $1\le\ell\le M_s$ the time (B3) is larger than $t_0+\eta/2$ and smaller than $t_1-\eta/2$.
+\item Let both original times lie in $[J,J+1]$ with $J\in\Z$, and let the original times of stations be integers. Let $v$ be the inner end and $w$ the other end. If $w$ has time at least $t_1$, then the base of $v$ is $\lfloor t_1\rfloor$. If $w$ has time at most $t_0$, then it is $\lceil t_0\rceil$.
+\item Two pairs $(j,\ell)\ne(j',\ell')$ with $1\le\ell,\ell'\le M_s$ give times (B3) at distance at least $\eta/(2(M_s+1))$.
+\item The rank rule of Definition B.D7 gives distinct ranks in $\{1,\dots,M_s\}$ whenever there are at most $M_s$ crossing edges.
+\item For a rank rule as in (4), let $G$ be a graph for $Q$ in which every cap is within $\eta/2$ of its base, and let the caps of $\lambda$ be ${\rm caps}_Q(G)$ up to order, at most $M_s$ in number. Then every cap of $\lambda$ has depth at most $8$ from its face.
+\end{enumerate}
+\lean{FH.\allowbreak{}B.\allowbreak{}B\_\allowbreak{}3\_\allowbreak{}2,\allowbreak{}FH.\allowbreak{}R7.\allowbreak{}base\_\allowbreak{}one,\allowbreak{}FH.\allowbreak{}B.\allowbreak{}B\_\allowbreak{}3\_\allowbreak{}4,\allowbreak{}FH.\allowbreak{}W.\allowbreak{}rankOk\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}W.\allowbreak{}capsNear\_\allowbreak{}of}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}B.\allowbreak{}B\_\allowbreak{}3\_\allowbreak{}2,\allowbreak{}FH.\allowbreak{}R7.\allowbreak{}base\_\allowbreak{}one,\allowbreak{}FH.\allowbreak{}B.\allowbreak{}B\_\allowbreak{}3\_\allowbreak{}4,\allowbreak{}FH.\allowbreak{}W.\allowbreak{}rankOk\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}W.\allowbreak{}capsNear\_\allowbreak{}of}
+(1) For a station the base is its time, which is an integer in $[t_0,t_1]$, hence at distance more than $\eta$ from both ends. For a cap the time is within $\eta/2$ of the base; if the base were outside $(t_0,t_1)$, the end point between would be within $\eta/2$ of an integer. For another physical node, floor or ceiling lies in $(t_0,t_1)$ because $t_1-t_0>1$, and it is taken by the rule. In all cases the base is an integer in $(t_0,t_1)$, and integers are farther than $\eta$ from $t_0$ and $t_1$. The shift in (B3) is smaller than $\eta/2$.
+
+(2) Suppose $w$ is at or above $t_1$. Its original time is at most $J+1$, and if $w$ is a cap its base is $J$ or $J+1$. Since $t_1$ is not within $\eta$ of an integer, $J<t_1<J+1$, so $\lfloor t_1\rfloor=J$. The base of $v$ is an integer in $\{J,J+1\}$ below $t_1$ by (1), hence it is $J$. The other case is the mirror image.
+
+(3) For equal bases the times differ by $\eta|\ell-\ell'|/(2(M_s+1))$. For different bases they differ by at least $1-\eta$.
+
+(4) The ranks are a bijection onto $\{1,\dots,k\}$ with $k\le M_s$.
+
+(5) The two present ends are at distance at most one lattice step in space and at most $4$ in time. The cap has the site of the inner end, and its time is within $2$ of the time of that end. The outer end lies beyond the face, so the depth of the cap is at most $8$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{B.4}\begin{lemma}[order of the caps]\label{B.4}
+\begin{enumerate}[nosep,label=(\arabic*)]
+\item For every finite family of caps with values in $\{0,\pm1\}$, distributed without repetition over a dyadic tree, an order as in Definition B.D7 exists.
+\item In such an order, restricted to the caps of any tile of the tree, every initial sum and every final sum of values has modulus at most $|{\rm net}|+1$. Here ${\rm net}$ is the sum over all caps of that tile.
+\item Let $Q$ be on its lattice, let $n_e\in\{0,\pm1\}$ for all edges of $G$, and let all crossing edges through a given time face have inner ends with one common base. Then for every tile of that face of level at most $J$ and every $\theta$, the caps of the tile before $\theta$, and those from $\theta$ on, have $|\sum\Delta n|\le|{\rm net}|+1$.
+\end{enumerate}
+\lean{FH.\allowbreak{}Fin.\allowbreak{}exists\_\allowbreak{}ranked,\allowbreak{}FH.\allowbreak{}Fin.\allowbreak{}B\_\allowbreak{}4,\allowbreak{}FH.\allowbreak{}R7.\allowbreak{}B4\_\allowbreak{}core,\allowbreak{}FH.\allowbreak{}B.\allowbreak{}B\_\allowbreak{}4\_\allowbreak{}time}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}Fin.\allowbreak{}exists\_\allowbreak{}ranked,\allowbreak{}FH.\allowbreak{}Fin.\allowbreak{}B\_\allowbreak{}4,\allowbreak{}FH.\allowbreak{}B.\allowbreak{}B\_\allowbreak{}4\_\allowbreak{}time,\allowbreak{}FH.\allowbreak{}R7.\allowbreak{}B4\_\allowbreak{}core}
+(1) By recursion over the tree. In an elementary tile put the zeros first, then alternate positive and negative caps as long as both are present. What is left has one sign. At a tile with children, the residues of the children have one sign each. Pair the positive ones with the negative ones from the front. The caps which are left have one sign.
+
+(2) By induction over the tree the order at any tile induces on each descendant the order of that descendant: the paired parts and the residues of a child are placed in their order, and the new pairs take an initial segment of each residue. So it is enough to treat the whole tile. In the paired part a partial sum is $0$ or $\pm1$, and the whole paired part has sum $0$. In the residue all values have one sign, so partial sums move monotonically from $0$ to ${\rm net}$. A final sum is ${\rm net}$ minus an initial sum; in the paired part it is ${\rm net}$ up to $\pm1$, and in the residue it lies between $0$ and ${\rm net}$.
+
+(3) With one base, the times (B3) are strictly monotone in the rank, increasing or decreasing according to the convention. Hence the caps before $\theta$ form an initial or a final segment of the order.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{B.5}\begin{lemma}[pins and work]\label{B.5}
+\begin{enumerate}[nosep,label=(\arabic*)]
+\item Let all actions of $\lambda$ have sites in $Q$. If a history has nonzero weight in $Z_\circ(\lambda)$, then the signs of its free pins sum to $m_Q(\lambda)$, there are at least $|m_Q(\lambda)|$ of them, and $\pi_Q(\lambda)=0$.
+\item Let $G$ be a graph for $Q$, let the caps of $\lambda$ be ${\rm caps}_Q(G)$ up to order, and let $\lambda$ have no added actions and all sites in $Q$. If a history has nonzero weight in $Z_G$, then the number of free pins plus the number of nodes in $Q$ with $\varsigma\ne0$ is at least $|m_Q(\lambda)|$.
+\item Let $\varphi(x,\cdot)$ be absolutely continuous on $[t_0,t_1]$ for each $x\in Q$ with integrable derivative $\dot\varphi$. Along a history from $w$ to $v$ whose actions have sites in $Q$ and times in $[t_0,t_1]$,
+\begin{multline*}
+\sum_{x\in Q}\bigl[(n(v_x)-\nu)\varphi(x,t_1)-(n(w_x)-\nu)\varphi(x,t_0)\bigr]\\
+=\sum_{x\in Q}\int_{t_0}^{t_1}(n(h_x(t))-\nu)\,\dot\varphi(x,t)\,dt+\sum_{\text{units }(x,t)}\Delta n\;\varphi(x,t).
+\end{multline*}
+\end{enumerate}
+\lean{FH.\allowbreak{}Fin.\allowbreak{}B\_\allowbreak{}5\_\allowbreak{}1,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}pins\_\allowbreak{}ge,\allowbreak{}FH.\allowbreak{}B.\allowbreak{}path\_\allowbreak{}parts}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}Fin.\allowbreak{}B\_\allowbreak{}5\_\allowbreak{}1,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}node\_\allowbreak{}bal,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}pins\_\allowbreak{}ge,\allowbreak{}FH.\allowbreak{}B.\allowbreak{}path\_\allowbreak{}parts}
+(1) The difference of the end occupations is the sum of all increments. Moves have total increment $0$ and parity $0$. A pin has increment $\pm1$ and parity $0$. Subtract the prescribed units.
+
+(2) Sum (B2) over the nodes in $Q$. Full edges cancel. So the increments of the nodes sum to the sources plus the labels of the crossing edges, read at the inner end. The latter are the increments of the caps. In $Z_G$ the prescribed units are the nodes instead of the caps. Hence the free pins and the sources together have the sum $m_Q(\lambda)$. Each contributes at most $1$ in modulus.
+
+(3) At each site apply the fundamental theorem of calculus between consecutive units and sum. The jumps give the last sum.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{B.7}\begin{lemma}[cutting along seams]\label{B.7}
+Let boxes $B_i\subset Q$, $i\in I$, have disjoint interiors, volumes that sum to $|Q|$, and cover $Q$ except for finitely many times. For a box $B$ let $\partial_cB$ be the set of boundary cells: the cells over the sites of $B$ next to the spatial boundary, and those over all sites of $B$ in the first and the last unit time steps. Let $\Phi$ be admissible with norm $\eps_0$.
+\begin{enumerate}[nosep,label=(\arabic*)]
+\item Let $h$ be a history on $Q$ and $h_i$ histories on $B_i$ which agree with $h$ on every support strictly inside $B_i$. Let the exterior of $Q$ not change $h$ on supports strictly inside $Q$ and have no markers in such supports. With no markers from inside,
+\[ \Bigl|\Phi_Q(h)-\sum_i\Phi_{B_i}(h_i)\Bigr|\le2\eps_0\sum_i|\partial_cB_i| , \]
+where $\Phi_{B_i}$ is taken with the open exterior.
+\item Let $0\le g\le1$, $|b|\le1$, let $\lambda$ be unrestricted, take any exterior of $(Q,\lambda)$, and let $i_0\in I$. Let $\varphi\ge0$ be a measurable functional of the half-actions which the free events induce on $B_{i_0}$. Let $S$ be a set of sites such that every free event of $Q$ that lies in no $B_i$, apart from finitely many times, is one of the events based in $S$. There are at most $528|S|$ of these. Let $A(S)$ be their number. Then, with the kernels $Z_{\circ,B_i}$ taken with the open exterior,
+\begin{multline*}
+Z_\circ(\lambda;\varphi)\le\exp\Bigl\{2\eps_0\sum_i|\partial_cB_i|+2\tau A(S)(t_1-t_0)\Bigr\}\prod_{i\ne i_0}16^{|B_i|_{\rm sites}}\sup_{\lambda'}Z_{\circ,B_i}(\lambda')\\
+\times\sum_k\sum_{f_1,\dots,f_k}\int\varphi\,\prod_{l}\alpha(f_l)e^{b\cdot X(f_l)}\sum_{w,w'}Z_{\circ,B_{i_0}}(\lambda_{i_0})\,dt .
+\end{multline*}
+The last integral is over the events $f_l$ which cross the spatial boundary of $B_{i_0}$, $\lambda_{i_0}$ has the end words $w,w'$, the actions of $\lambda$ in $B_{i_0}$ and the half-actions of the $f_l$, and the suprema are over unrestricted records.
+\end{enumerate}
+\lean{FH.\allowbreak{}HX.\allowbreak{}Cu.\allowbreak{}Dv,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Cu.\allowbreak{}phi\_\allowbreak{}cut,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Cu.\allowbreak{}cut\_\allowbreak{}int,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Cu.\allowbreak{}SS,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Cu.\allowbreak{}coreF,\allowbreak{}FH.\allowbreak{}BR.\allowbreak{}bdC,\allowbreak{}FH.\allowbreak{}BR.\allowbreak{}evs\_\allowbreak{}card}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}HX.\allowbreak{}Cu.\allowbreak{}phi\_\allowbreak{}cut,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Cu.\allowbreak{}cut\_\allowbreak{}int}
+(1) Let $X$ be a connected support without boundary cells of any $B_i$. If it meets one $B_i$ it lies strictly inside $B_i$, since a connected set that leaves $B_i$ contains a boundary cell. Then its term occurs in $\Phi_Q$ and in $\Phi_{B_i}$ with the same value, because $\Phi_X$ reads $h$ only on $X$. All other supports contain a cell of some $\partial_cB_i$. By the norm their terms sum to at most $\eps_0\sum_i|\partial_cB_i|$ in $\Phi_Q$, and to at most the same amount in $\sum_i\Phi_{B_i}$.
+
+(2) Split the free events of $Q$ into those in the boxes $B_i$ and the crossing ones. A crossing event gives half-actions in the boxes it touches. Amplitudes, the slope factor and the field factor are products over the pieces. The potential is a product up to the factor of (1). For given crossing events sum over the words on the internal time faces. There are $4^{|B_i|_{\rm sites}}$ words at each of the two ends of $B_i$, which gives $16^{|B_i|_{\rm sites}}$ after each kernel with $i\ne i_0$ is replaced by its supremum. The crossing events which do not touch $B_{i_0}$ enter only through their rate, which is at most $2\tau$ each. Their integral is at most $\exp\{2\tau A(S)(t_1-t_0)\}$. The integral over the remaining crossing events, those that cross the boundary of $B_{i_0}$, is kept, since $\varphi$ depends on them.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{B.r3}\begin{remark}[other forms of the cut]\label{B.r3}
+Two variants of Lemma~B.7(2) are proved in the same way and used in later Parts. In both, $\lambda$ may be any record whose actions lie in $Q$, and the suprema run over any classes of records that contain the restricted ones. In the second variant the functional may also depend on the words at the two time faces of $B_{i_0}$. Part (1) is also proved for potentials without markers.
+\lean{FH.\allowbreak{}HX.\allowbreak{}Cu.\allowbreak{}KQ.\allowbreak{}cut\_\allowbreak{}int,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Cu.\allowbreak{}J9.\allowbreak{}cut\_\allowbreak{}int,\allowbreak{}FH.\allowbreak{}QG.\allowbreak{}phi\_\allowbreak{}cutQ}
+\end{remark}
+
+\subsection{Domination by free events}
+
+\renewcommand{\thetheorem}{B.8}\begin{lemma}[crude upper bounds]\label{B.8}
+Let $0\le\eps_0\le1$, $|\mu|\le C_\mu\eps_0$ and $t_1-t_0\ge1$. Put $c_V=2\tau|C_\mu|+7$.
+\begin{enumerate}[nosep,label=(\arabic*)]
+\item Let $0\le\nu\le2$, $g\ge0$, $|b|\le1$, let $\Phi$ be admissible with norm $\eps_0$, $G$ a graph for $Q$ and $0\le f\le1$. Let $L\in\R$ be such that $g^{N}\le e^{-L}$ for every history of nonzero weight, where $N$ is the number of its free pins plus the number of sources in $Q$. Then for every exterior and every record
+\[ Z_G(f)\le\exp\Bigl\{(c_V+1056\tau)|Q|+\sum_{e\text{ full}}n_e\,b\cdot({\rm head}(e)-{\rm tail}(e))-L\Bigr\}, \]
+and the sum over the full edges is at most $24$ times their number.
+\item Let $b=0$, let $\Phi$ be weakly admissible with norm $\eps_0$, let every full edge have charge at least $24$ and let some full edge have charge at least $\Lambda-1$. Then, with $L$ as in (1) and without flags,
+\[ \mathcal Z_{G}(\lambda)\le\exp\bigl\{(c_V+1056\tau)|Q|+25-\Lambda-L\bigr\}. \]
+\end{enumerate}
+\lean{FH.\allowbreak{}B.\allowbreak{}Stand,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}ZG\_\allowbreak{}leF,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}edgeX\_\allowbreak{}leF,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}edge\_\allowbreak{}price}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}BR.\allowbreak{}weight\_\allowbreak{}leF,\allowbreak{}FH.\allowbreak{}BR.\allowbreak{}occ\_\allowbreak{}bounds,\allowbreak{}FH.\allowbreak{}BR.\allowbreak{}totRate\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}BR.\allowbreak{}cells\_\allowbreak{}card,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}phi\_\allowbreak{}boundF,\allowbreak{}FH.\allowbreak{}BR.\allowbreak{}kernelF\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}edgeX\_\allowbreak{}leF,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}ZG\_\allowbreak{}leF,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}one\_\allowbreak{}edge,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}edge\_\allowbreak{}price}
+A box of duration at least $1$ meets at most $3|Q|$ cells. Each term of $\Phi_Q$ contains such a cell, so $|\Phi_Q|\le3\eps_0|Q|\le3|Q|$. The occupation is between $0$ and $2|Q|$. So the slope factor is at most $e^{2\tau|C_\mu||Q|}$, and the third component of the field contributes at most $4|Q|$, since $|b|\le1$ and $0\le\nu\le2$. This gives the constant $c_V$. A free move displaces the occupation by at most one, up to a factor $e^{|b|}\le4$; so each free event has a rate at most $2\tau$ times $g$ to the number of its pins. The weight of a history is therefore at most $g^{N}e^{c_V|Q|}$ times the density of a Poisson process of free events. There are at most $528$ events per site, so the total rate of the process is at most $1056\tau$ per site and unit of time. Its total mass is at most $e^{1056\tau|Q|}$. This proves (1). The ends of a full edge are within a bounded distance of each other, and the bound $24$ per edge follows.
+
+(2) Each full edge other than the distinguished one has charge at least $24$ and pays its own field factor. The distinguished edge pays $24-(\Lambda-1)$. For $b=0$ the bound $\Phi_Q\le3\eps_0|Q|$ uses only the norm, (a) and (e).
+\end{leanproof}
+
+\renewcommand{\thetheorem}{B.r4}\begin{remark}[the form used in Part F]\label{B.r4}
+There is a constant $C$ such that for $D\ge1$, $\Lambda\ge\Lambda_0$ and $|b|\le1$ the weighted kernel of every witness of Part F, without its observable, satisfies $\log\mathcal Z+H_{\rm act}|m|\le CD^3$, where the second term is present only for admitted walls. The rewards of the flags are included: the reserved balls are disjoint, so $\sum\rho_Fr_F^{3/2}\le|Q|$. No gain $-\Lambda k$ for $k$ full edges is stated there.
+\lean{FH.\allowbreak{}U.\allowbreak{}Need\_\allowbreak{}B\_\allowbreak{}8,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}B\_\allowbreak{}8\_\allowbreak{}proof,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}reward\_\allowbreak{}le}
+\end{remark}
+
+\subsection{Rejoining and packing}
+
+\nolean{We now describe one step of the clearing argument. Inside a parent box $Q$ we look at a smaller cube $V$ on which the induced record is admitted. The kernel of $V$ with its part of the graph and of the flags is compared with the unmarked kernel of $V$. Then $V$ is filled again. The parent keeps a new graph in which the part inside $V$ is replaced by caps.}
+
+\renewcommand{\thetheorem}{B.b}\begin{definition}[recut graph]\label{B.b}
+Let $V\subset Q$ be boxes and $G$ a graph for $Q$. The \emph{recut graph} $G_V$ contains the edges of $G$, with the same indices, changed as follows. A crossing edge of $V$ gets the cap of Definition B.D6 as its new inner end; the outer end is unchanged. One additional station outside $Q$, at the site $(x_1(Q)-1,x_2(Q))$ and time $0$, is called the parking station. A full edge of $V$ becomes a loop at the parking station, with labels $0$ and a fixed charge, which is at most every charge of $G$. Every node of $G$ in $V$ is replaced by a copy of the parking station. After the edges of $G$ the graph $G_V$ has further loops of the same kind, at the parking station and its copies, so that every node has an edge.
+\lean{FH.\allowbreak{}RiskF.\allowbreak{}Surgery,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}Surgery.\allowbreak{}graph,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}idle}
+\end{definition}
+
+\renewcommand{\thetheorem}{B.c}\begin{lemma}[the recut graph is a graph]\label{B.c}
+Let $V\subset Q$ and let $G$ be a graph for $Q$. Assume that for every crossing edge of $V$ its cap is in $V$, within $\eta/2$ of its base and at depth at most $8$ from its face, and that caps of different edges have different times. Then $G_V$ is a graph for $Q$. The number of full edges of $G$ in $Q$ is the number of full edges of $G_V$ in $Q$ plus the number of full edges of $G$ in $V$. For $|b|\le1$, the sum of $n_e\,b\cdot({\rm head}-{\rm tail})-\Lambda_e$ over the full edges of $G$ in $Q$ is at most the same sum for $G_V$ in $Q$, plus the same sum for $G$ in $V$, plus $48$ times the number of caps.
+\lean{FH.\allowbreak{}RiskF.\allowbreak{}Surgery.\allowbreak{}Valid,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}Surgery.\allowbreak{}graph\_\allowbreak{}ok,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}Surgery.\allowbreak{}full\_\allowbreak{}count,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}Surgery.\allowbreak{}net\_\allowbreak{}fee}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}RiskF.\allowbreak{}Surgery.\allowbreak{}graph\_\allowbreak{}ok,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}Surgery.\allowbreak{}rule,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}Surgery.\allowbreak{}full\_\allowbreak{}count,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}Surgery.\allowbreak{}net\_\allowbreak{}fee,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}Surgery.\allowbreak{}of\_\allowbreak{}adm}
+The cap keeps the site and has a base which is again the original integer or the floor or the ceiling of the original time, so the relation to the original end is preserved. The cap is constructed with the increments that the edge brings into it, so (B2) holds at the cap. At an outer node no edge changed, so (B2) is unchanged there. At the parking station and its copies all labels vanish. They are outside $Q$, so their loops are not full in $Q$. An edge which is full in $Q$ is full in $V$, crossing for $V$, or outside $V$, which gives the count. A crossing edge keeps its charge, and moving its inner end changes its field factor by at most $2\cdot24$ in the exponent.
+
+When the induced record on $V$ is admitted, the assumptions on the caps hold: there are at most $M_u$ of them by test 1, their times are distinct by the rank rule, which applies since there are at most $M_u$ of them, and Lemma~B.3 gives the rest.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{B.6}\begin{lemma}[rejoining]\label{B.6}
+Let $Q$ be a box with an unrestricted wall $\lambda$ and an exterior, and $V\subset Q$ a candidate box of Definition~B.D4. No action of $\lambda$ has its site in $V$ and its time in $(t_0(V),t_1(V)]$. No node of $G$ over a site of $V$ has the time $t_1(V)$. Let $G$ and $V$ be as in Lemma~B.c, $\Phi$ weakly admissible, $|b|\le1$, $g\ge0$. Let the flags of $Q$ be split as follows: some are omitted, the others are \emph{inner} flags $F_i$, all of whose candidates lie in $V$ with room, and \emph{outer} flags $F_o$, all of whose candidates have the same nodes and events near $V$ whether or not $V$ is refilled. Let $\varrho$ be an upper bound for the total reward of the omitted flags, and let $e$ be an optional extra inner flag. Put $k=|\partial_cV|+\#{\rm caps}_V(G)$. Assume that for some $q\in[0,\infty)$ and every admitted record $\lambda'$ on $V$ with caps ${\rm caps}_V(G)$,
+\begin{equation*}
+\mathcal Z^{V}_{G,F_i}(\lambda';e)\le q\,e^{-c(\varrho+6)}\,Z_{\circ,V}(\lambda'),\qquad\text{open exterior,}\tag{B20}
+\end{equation*}
+where $c(\cdot)$ is the cost of one exit,
+\[ c(\varrho')=\varrho'+6k+48\,\#{\rm caps}_V(G). \] Suppose also that $\lambda$ has only half-actions, and that the ranks of $V$ depend measurably on the placement and only on the crossing edges. Then
+\[ \mathcal Z^{Q}_{G,F}\bigl(\lambda;\,e\cdot\mathbf 1\{\text{the record on }V\text{ is admitted}\}\bigr)\le q\,\mathcal Z^{Q}_{G_V,F_o}(\lambda). \]
+\lean{FH.\allowbreak{}RiskF.\allowbreak{}Contract,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}Allocate,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}Surgery.\allowbreak{}cost,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}route\_\allowbreak{}marked,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}replace\_\allowbreak{}marked,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}cut\_\allowbreak{}cost}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}RiskF.\allowbreak{}Mix,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}Relay,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}cut\_\allowbreak{}cost,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}delta\_\allowbreak{}before,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}delta\_\allowbreak{}after,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}old,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}new\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}new,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}route\_\allowbreak{}marked,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}replace\_\allowbreak{}marked,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}remote\_\allowbreak{}watch,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}Template.\allowbreak{}inner\_\allowbreak{}flag}
+\emph{The exterior list.} Every list of free events of $Q$ is split into the list $I$ of the events inside $V$ and the list $L$ of the other ones, including the moves across the boundary of $V$. Fix $L$. Discard the null set where an event has the time $t_1(V)$ or the time of a node of $G$ or $G_V$. If no $I$ gives a nonzero contribution, there is nothing to prove. Otherwise choose one filling with a nonzero contribution. Its record $\lambda'$ on $V$ is admitted. The half-actions of $\lambda'$ are determined by $L$. The word at $t_0(V)$ on the sites of $V$ is determined by $w^-$ and the events of $L$ before $t_0(V)$. The word at $t_1(V)$ is determined by $w^+$ and the events of $L$ after $t_1(V)$, since every allowed move and pin can be undone. So all fillings with a nonzero contribution have the same record $\lambda'$.
+
+\emph{The parent before the exit.} For fixed $L$ the history is the exterior part together with a filling of $V$ by $I$ and the nodes of $G$ in $V$. All amplitudes and the slope factor split. For the potential, let $X$ be a support that contains no boundary cell of $V$, no cell of a cap and no cell at the parking station. If $X$ lies in $V$ its term is the one in the open potential of $V$. Otherwise it does not see the filling, and we put its term in a common factor. The remaining supports contain one of at most $k+1$ cells. This gives
+\[ \Bigl|\Phi_Q(\text{joined})-\Phi_V(\text{filling})-\Phi_{\rm common}\Bigr|\le3k+3 . \]
+The same estimate holds with the new filling and with $G_V$ in place of $G$, with the same $\Phi_{\rm common}$.
+
+\emph{The flags.} A candidate of an outer flag has the same induced record for all fillings of $V$, and for $G$ and $G_V$ alike. A candidate of an inner flag has the record that it has in the kernel of $V$. The value of an omitted flag is at most $1$.
+
+\emph{Conclusion.} Integrate over $I$ for fixed $L$. By the comparison of potentials and by Lemma~B.c, the parent weight before the exit is at most the common factor, times the exponential of $\varrho+3k+48\,\#{\rm caps}_V(G)+3$, times the integrand of $\mathcal Z^V_{G,F_i}(\lambda';e)$. By (B20) this is at most $q$ times the common factor times $e^{-3k-3}Z_{\circ,V}(\lambda')$. In $Z_{\circ,V}(\lambda')$ the prescribed units are the caps. These are the nodes of $G_V$ in $V$. So the product of the common factor and the integrand of $Z_{\circ,V}(\lambda')$ is at most $e^{3k+3}$ times the parent weight with $G_V$, by the second comparison of potentials. Integrate over $L$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{B.9}\begin{lemma}[omitted flags]\label{B.9}
+Under the assumptions of Definition~B.d, let the flags of $Q$ be allowed at $(r_0,D,Q)$ with $r_0\ge1$, let $V$ be a cube of side $u\ge1024$, and suppose that every flag $F$ for which $V$ meets $Q^{(3)}_{8r_F}(x_F)$ has $r_F\le u$. Call such a flag \emph{hot} if not both $r_F\le u/K$ and $Q^{(3)}_{16r_F}(x_F)\subset V$. Then
+\[ \sum_{F\text{ hot}}\rho_Fr_F^{3/2}\le S\,u^2,\qquad S=16\cdot1228800\,K . \]
+\lean{FH.\allowbreak{}RiskF.\allowbreak{}hot,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}shield,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}burn\_\allowbreak{}marked}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}RiskF.\allowbreak{}near\_\allowbreak{}slab,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}burn\_\allowbreak{}marked}
+Divide the hot flags into dyadic classes $R<r_F\le2R$. If the reserved ball of a flag is not contained in $V$, although $V$ meets the ball of half its radius, then the reserved ball lies in the union of six slabs of width proportional to $R$ about the faces of $V$, extended by a multiple of $u$ in the tangential directions. If $r_F>u/K$, then $u<2KR$, and the same holds with slabs of width proportional to $KR$. In both cases the slabs of width proportional to $KR$ suffice. They have volume at most a constant times $Ku^2R$. The reserved balls are disjoint and have volume at least $(32R)^3$. So a class has at most a constant times $Ku^2/R^2$ members, with rewards at most $2(2R)^{3/2}$ each. The sum over the classes is geometric with ratio $2^{-1/2}$, and $R\ge\frac12$.
+\end{leanproof}
+
+\subsection{Clearing}
+
+\nolean{Theorem B.10 removes all full edges and all flags that are deep inside a cube, at a price per edge and with a gain per flag. Its inputs are an estimate for one flag at every intermediate side and a lower bound at the smallest side.}
+
+\renewcommand{\thetheorem}{B.d}\begin{definition}[input of the clearing]\label{B.d}
+Let $D\ge1$ be a side, $g=g(H_{\rm act})$, $\Phi$ a potential, $\mathcal D_f\ge1$, $\Lambda$ and $r_0$ numbers, and $C_4,C_\mu$ constants. Let the constants be valid in the sense of Definition~J.a. We assume the following.
+\begin{enumerate}[nosep,label=(\roman*)]
+\item $\Phi$ is weakly admissible with norm $\eps_0$, $0\le\eps_0\le1$, $|\mu|\le C_\mu\eps_0$, and (B9) holds at $s=D$.
+\item $\mathcal D_f^4\le\Lambda$, \ $\exp\{2(\Lambda-1)^2\}\le r_0$, \ $\mathsf B\le u_0:=3\mathcal D_f/(2K)$, \ $\tfrac32\mathcal D_f\le D/K$.
+\item For all $u\ge u_0$: $u\ge1024$, \ $(L+503)u^{2+3\sigma}\le u^{2+49\sigma}$ with $L=2S+1200$, and $\bigl(2(c_V+1056\tau)+C_4+L+600\bigr)u^{3+7\sigma}\le\frac1{16}u^4$.
+\item \emph{Regular sides.} Let $\frac32\mathcal D_f\le u\le D$, let $V$ be a cube of side $u$ with an admitted record $\lambda$ whose caps are ${\rm caps}_V(G)$, with an exterior and a graph $G$ for $V$ in which all charges are at least $\Lambda$, and with a family of flags allowed at $(r_0,u,V)$. Let $e$ be a flag whose law of phases has mass one, with $\mathsf B\le r_e$, $Kr_e\le u\le2K^2r_e$ and centre of depth at least $d\,u$. Then at $b=0$
+\begin{equation*}
+\mathcal Z_{G,F}(\lambda;e)\le\exp\bigl\{-\tfrac12u^{-\delta}T_u+\tfrac1{50}\bigr\}Z_\circ(\lambda).\tag{B17}
+\end{equation*}
+\item \emph{The smallest side.} For every cube $V$ of side $u=\frac32\mathcal D_f$ and every admitted record $\lambda$ on it with caps of depth at most $8$, at $b=0$ and with open exterior,
+\begin{equation*}
+Z_\circ(\lambda)\ge\exp\bigl\{-C_4u^{3+7\sigma}-H_{\rm act}|m_V(\lambda)|\bigr\}.\tag{T}
+\end{equation*}
+\end{enumerate}
+\lean{FH.\allowbreak{}RiskC.\allowbreak{}Fund,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}Regular,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}Terminal,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}Trigger,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}Budget,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}provision,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}loss}
+\end{definition}
+
+\renewcommand{\thetheorem}{B.10}\begin{theorem}[clearing]\label{B.10}
+Let (i) to (v) of Definition B.d hold. Let $Q$ be a cube of side $D$ with an exterior and an admitted record $\lambda$ that has only half-actions. Let $G$ be a graph for $Q$ in which every edge is full and every node has depth at least $D/6$. Let $F$ be a family of flags allowed at $(r_0,D,Q)$ whose centres have depth at least $D/6$. Then at $b=0$
+\begin{equation*}
+Z_G\Bigl(\prod_F{\rm value}(F)\Bigr)\le\exp\Bigl\{\Lambda\,k-\sum_Fr_F^{3/2}\Bigr\}\,Z_\circ(\lambda),\tag{B19}
+\end{equation*}
+where $k$ is the number of edges of $G$. Ranks of caps are given by the rule of Definition~B.D7. The charges and the coefficients of $G$ and $F$ do not enter.
+\lean{FH.\allowbreak{}RiskC.\allowbreak{}compare,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}ClearAt,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}rawKernel,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}demand}
+\end{theorem}
+
+\nolean{The proof goes by induction on the number of full edges plus the number of flags. A flag, or a full edge, is removed by climbing a ladder of scales. At each scale either most placements at that scale are not admitted, and we go to the next scale, or there are many admitted placements, and one of them is used for an exit as in Lemma B.6.}
+
+\begin{leanproof}{FH.\allowbreak{}RiskC.\allowbreak{}reset,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}trial\_\allowbreak{}split,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}mean\_\allowbreak{}trial,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}average,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}avoid,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}Room.\allowbreak{}inner\_\allowbreak{}exit,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}exit\_\allowbreak{}bound,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}regular\_\allowbreak{}exit,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}terminal\_\allowbreak{}exit,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}cost\_\allowbreak{}test,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}low\_\allowbreak{}amp,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}term\_\allowbreak{}cash,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}Room.\allowbreak{}one\_\allowbreak{}step,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}gap\_\allowbreak{}loss,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}Room.\allowbreak{}eligible,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}unit\_\allowbreak{}step,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}Rigid.\allowbreak{}target,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}Room.\allowbreak{}top\_\allowbreak{}exit,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}Room.\allowbreak{}ladder,\allowbreak{}FH.\allowbreak{}RiskF.\allowbreak{}separate\_\allowbreak{}flag,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}pay\_\allowbreak{}toll,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}Room.\allowbreak{}remove\_\allowbreak{}flag,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}Room.\allowbreak{}remove\_\allowbreak{}edge,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}Room.\allowbreak{}clear\_\allowbreak{}all,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}station\_\allowbreak{}bound,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}inactive,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}Room.\allowbreak{}settle,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}rigid\_\allowbreak{}start,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}compare}
+\emph{Reduction.} Give every edge the charge $\Lambda$ and every flag the coefficient $1$. Then the claim is $\mathcal Z_{G,F}(\lambda)\le Z_\circ(\lambda)$. Consider all pairs $(G',F')$ that arise by recutting and by omitting flags. In these every node is in $Q$ or is the parking station, no edge crosses the boundary of $Q$, and all charges are at least $\Lambda$. The end of a full edge stays within a bounded distance of its original end. So the original end of every full edge has depth at least $dD+2$, because $dD+4\le D/6$. The \emph{level} is the number of full edges plus the number of flags. We prove by induction on the level that
+\[ \mathcal Z_{G',F'}(\lambda)\le e^2Z_\circ(\lambda), \]
+and that the factor $e^2$ is absent when the level is positive or $G'$ is empty.
+
+\emph{Level zero.} All nodes are at the parking station. No free event sees them. They enter only as markers of the potential, which changes it by at most $2$.
+
+\emph{One scale.} For a point $x$ and a side $u$ let $e_{x,u}$ be the half-test at $x$ with side exactly $u$, one fixed phase and coefficient $0$. For every history the value of any flag $f$ is at most
+\[ {\rm value}(e_{x,u})+2\,{\rm value}(f)\,p_{e_{x,u}} , \]
+since either $p_{e_{x,u}}<\frac12$ or $2p_{e_{x,u}}\ge1$. Integrate. The second term is twice the mean over the placements $V$ at $x$ of the kernel with factor ${\rm value}(f)\mathbf 1\{\text{record on }V\text{ admitted}\}$. The shifts for which $t_1(V)$ is the time of a node are a null set and are left out.
+
+\emph{An exit at side $u$.} Let $\frac32\mathcal D_f\le u\le D/K$. Suppose that one of two cases holds.
+\begin{itemize}[nosep]
+\item[(a)] $f$ is a flag at $x$ with $Kr_f=u$ and $r_f\ge\max(1024,\mathsf B)$;
+\item[(b)] there is no extra flag, $u=\frac32\mathcal D_f$, and every placement at $x$ of any side at least $1024$ contains a full edge.
+\end{itemize}
+Suppose also that $x$ is in no reserved ball of the remaining flags, and that $x$ has depth at least $dD$. Let the induction hypothesis hold up to level $n$. Suppose finally that one of two conditions of progress holds: the graph and the remaining flags, without $f$, have level at most $n$; or they have level at most $n+1$ and every placement at $x$ of any side at least $1024$ contains a full edge. Let $V$ be a placement at $x$ on which the record is admitted. Then each flag near $V$ has scale at most $u$. Omit the hot flags. By Lemma~B.9 this costs at most $Su^2$. The other flags are inner or outer flags in the sense of Lemma~B.6. The number $k$ in Lemma~B.6 is at most a constant times $u^2$ plus the number of caps, and by test 2 the latter is at most $u^{2+3\sigma}$. So the cost of the exit is at most $(S+500)u^{2+3\sigma}$, up to the additive term $6$.
+
+In case (a) apply (B17) on $V$. Since $50\sigma<1-2\gamma$ we have $u^{2+49\sigma}\le u^{-\delta}T_u$. By the second condition of (iii), half of $u^{2+49\sigma}$ is at least $\frac12(2S+1703)u^{2+3\sigma}$. So the exponent in (B17) pays the cost and leaves at least $u^2$. So (B20) holds with $q=e^{-u^2}$.
+
+In case (b) the cube $V$ contains a full edge, with charge at least $\Lambda$. No inner flags remain, because their scales would lie between $r_0$ and $u/K$, and $r_0>u$. By Lemma~B.8(2) and Lemma~B.5(2) the kernel of $V$ is at most
+\[ \exp\bigl\{(c_V+1056\tau)|V|+25-\Lambda-H_{\rm act}|m_V|\bigr\}. \]
+The term $H_{\rm act}|m_V|$ cancels against the one in (T). The terms of order $u^{3}$ and $u^{3+7\sigma}$ and the cost of the exit are at most $\frac1{16}u^4$ by (iii), and $\frac1{16}u^4\le\mathcal D_f^4\le\Lambda$. Again (B20) holds with $q=e^{-u^2}$.
+
+After the exit the parent has the graph $G'_V$ and the outer flags. The number of full edges does not increase, and it is smaller if $V$ contains a full edge. By the condition of progress the level is at most $n$. So the induction hypothesis applies to the parent, and the exit is at most $e^{-u^2}e^2Z_\circ(\lambda)$.
+
+\emph{The ladder.} Let $f$ be a flag at $x$ of scale $r$ with $u_0\le r\le D/K$, let $u=Kr$, and let $x$ and the remaining flags be as above. If $D>2K^2r$, then $\frac32\mathcal D_f\le u\le D/K$, case (a) applies, and
+\[ \mathcal Z(f)\le\mathcal Z(e_{x,u})+2e^{-u^2}e^2Z_\circ(\lambda). \]
+The half-test $e_{x,u}$ is a flag of scale $u$, so the step can be repeated with $u$ in place of $r$. If $D\le2K^2r$, then $Kr\le D\le2K^2r$, and (B17) applies to $Q$ itself with $f$ as the extra flag. Here the caps of $\lambda$ and those of $G'$ are both absent. This gives $\mathcal Z(f)\le e^{-D^2}e^2Z_\circ(\lambda)$. The ladder ends after finitely many steps. Since $\exp\{-\frac12u^2\}+2e^{-u^2}\le\exp\{-\frac12r^2\}$ when $2r\le u$ and $u\ge1024$, we get by downward induction on the scale
+\[ \mathcal Z(f)\le\exp\{-\tfrac12r^2\}\,e^2Z_\circ(\lambda). \]
+
+\emph{Removing a flag.} Let $f$ be one of the flags of $(G',F')$, with scale $r\ge r_0$. Use it as the extra flag. Its reserved ball is disjoint from the others, so $x$ is in none of them. The rest has a smaller level, so the first condition of progress holds. The reward of $f$ is at most $2r^{3/2}$, and $2r^{3/2}-\frac12r^2+2\le0$ for $r\ge1024$. So $\mathcal Z_{G',F'}(\lambda)\le Z_\circ(\lambda)$.
+
+\emph{Removing an edge.} Suppose there are no flags and some full edge. Let $x$ be the position of one of its ends. It has depth at least $dD$, and every placement at $x$ of side at least $1024$ contains the edge. So the second condition of progress holds at every side. The first step uses (b) with $u=\frac32\mathcal D_f$ and leads to the half-test $e_{x,u}$, to which the ladder applies. As above, now with $128$ in place of $r$, this gives $\mathcal Z_{G'}(\lambda)\le e^{-128^2/2}e^2Z_\circ(\lambda)\le Z_\circ(\lambda)$.
+
+\emph{End.} In the theorem all edges are full, so at level zero $G$ has no edges. Every node has an edge, so $G$ is empty and no factor $e^2$ occurs. At positive level it was absorbed.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{B.r5}\begin{remark}[what is not claimed]\label{B.r5}
+Theorem~B.10 is stated at field $b=0$, for walls without caps, for graphs without crossing edges, and with depth $D/6$ for all nodes and all flags. The estimate (T) is needed at one side only.
+\lean{FH.\allowbreak{}RiskC.\allowbreak{}ClearAt,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}Terminal}
+\end{remark}
+
+\nolean{A more general form with a measure on configurations and with crossing edges is not verified and is not used.}
+
+\subsection{Clearing at the stages of the prefix}
+
+\nolean{The potentials to which Theorem B.10 is applied are the partial sums of the prefix of Part C, at scale $R_j$. The next two theorems are the forms used there. The local inputs are those of Definition~G.0g: the assertions F, P and L at the reference potential of each side, and Theorem D.4. They are supplied by the induction of Part J.}
+
+\renewcommand{\thetheorem}{B.e}\begin{definition}[stage bounds]\label{B.e}
+Let $\Phi^{[j]}$ be the prefix before stage $j$ at pin rate $g$ and field $0$, and $H=H_{\rm act}=\log(1/g)$, with $H=\infty$ for $g=0$. The bound $(\mathrm{LC}^{\le}_j)$ at rate $g$ says: for every cube $Q$ of side $s\in[R_j,2R_j]$, every admitted record with only half-actions, every exterior, every graph for $Q$ with full edges only and nodes of depth at least $s/6$, and all allowed flags at $(r_0,s,Q)$ with centres of depth at least $s/6$,
+\begin{equation*}
+Z_G\Bigl(\prod_F{\rm value}(F)\Bigr)\le\exp\Bigl\{(\Lambda+1)k-\sum_Fr_F^{3/2}\Bigr\}Z_\circ(\lambda)\qquad\text{with potential }\Phi^{[j]} .\tag{B31}
+\end{equation*}
+The bound $(\mathrm{LC}_j)$ is $(\mathrm{LC}^{\le}_j)$ together with the lower bound $Z_\circ(\lambda)\ge\exp\{-C_{\rm low}s^3\}\,g^{|m_Q(\lambda)|}$ for the same $Q$, $\lambda$ and exteriors, called (B32). Here $0^0=1$. These are the bounds (C12) and (C13) of Part~C for cubes in the plane, with $C_{\rm cl}=\Lambda+1$ and $c_{\rm cl}=1$.
+\lean{FHGR.\allowbreak{}U.\allowbreak{}LCa,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}LC}
+\end{definition}
+
+\renewcommand{\thetheorem}{B.h}\begin{theorem}[clearing at the stages, rate zero]\label{B.h}
+Fix constants that are admissible in the sense of Definition~J.d, with the value of $\tau$ of the model. For every $s_0$ there are thresholds such that the following holds for all parameters $(\eps,\Lambda,\mathcal D_f,r_0,R_0)$ which respect them. Let $D\ge1$, let $\mu$ be in the interval of slopes at $D$, let $m$ be a subgradient of the limiting pressure at $\mu$, and let $i<J(D)$. If the local inputs of Definition~G.0g hold up to $2R_i$ at $(\mu,m)$ with this $s_0$, and $\Phi^{[i]}$ is admissible with norm $\eps_0$, then $(\mathrm{LC}^{\le}_i)$ holds at $g=0$. There is a constant $C_{\rm low}>0$, chosen before the admissible constants, such that under the same local inputs $(\mathrm{LC}_i)$ holds at $g=0$.
+\lean{FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}B10T,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}cleared\_\allowbreak{}b10,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}LC0S,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}cleared\_\allowbreak{}lc0,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}Inp,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}both}
+\end{theorem}
+\begin{leanproof}{FH.\allowbreak{}RiskC.\allowbreak{}weak\_\allowbreak{}of,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}stages\_\allowbreak{}tail,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}zero\_\allowbreak{}regular,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}zero\_\allowbreak{}terminal,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}threshold,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}prepare,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}zero\_\allowbreak{}current,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}cleared\_\allowbreak{}b10,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}lc0\_\allowbreak{}of,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}cleared\_\allowbreak{}lc0}
+Apply Theorem~B.10 with $D$ replaced by the side of $Q$ and $\Lambda$ by $\Lambda+1$. We check Definition~B.d. The parameters are chosen in the order $\mathcal D_f$, $\Lambda$, $r_0$, $R_0$. The thresholds for $\mathcal D_f$ give (iii) and $\mathsf B\le u_0$. The conditions on $\Lambda$ and $r_0$ are part of the standing choice. The threshold for $R_0$ gives $\frac32\mathcal D_f\le R_0/K$.
+
+(iv) Assertion F at side $u$ is the bound with exponent $-u^{-\delta}T_u$ for the reference potential at side $u$, which is the prefix before stage $J(u)$. The sum of the stages between this one and $\Phi^{[i]}$ has a tail bound: it changes the potential of a cube of side $u$ by at most $1/100$. The proof is an induction over $i$: the bounds $(\mathrm{LC})$ at the stages before $i$ give, by Proposition C.10, a bound on each of these stages that is smaller than any power of its scale, and the sum of these bounds is small on a cube of side $u$. The change enters numerator and denominator, hence the term $1/50$ in (B17).
+
+(v) is Theorem D.4 at the side $\frac32\mathcal D_f$, applied to $\Phi^{[i]}$. For $g=0$ admitted records have $m=0$, and no term $H_{\rm act}|m|$ occurs.
+
+The lower bound (B32) comes from assertion L (Definition~F.c), which is part of the local inputs. At $g=0$ it says $\log Z_\circ(\lambda)\ge p|Q|-C_{\rm adm}T_s$ for the reference potential, and the tail bound transfers it to $\Phi^{[i]}$. If $C_p$ is a bound for $|p|$, then $C_{\rm low}=8C_p+2$ is enough for large $R_0$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{B.f}\begin{theorem}[clearing at the stages, positive rate]\label{B.f}
+Fix constants that are admissible in the sense of Definition~J.d, with the value of $\tau$ of the model, and $s_0$, $C_{\rm low}$, $C'$. There are thresholds such that for all parameters which respect them the following holds. Let $\mu$ and $m$ be as in Theorem~B.h at the integer period $d$, let $g$ satisfy the window (G11) of Part G at $d$, and let $j<J(d)$. Assume $(\mathrm{LC}_i)$ at rate $g$ and at rate $0$ for all $i<j$. Assume the conclusions (Fa), (La) and (Ta) of Lemma~G.7, with the constants $C_{\rm low}$ and $C'$, for $\Phi^{[j]}$ at rate $g$ and field $0$ at all sides $u$ with $s_0\le u\le2R_j$. Then $(\mathrm{LC}^{\le}_j)$ holds at rate $g$.
+\lean{FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}ClearS,\allowbreak{}FHGR.\allowbreak{}U.\allowbreak{}Loc7,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}both,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}positive\_\allowbreak{}stage}
+\end{theorem}
+\begin{leanproof}{FH.\allowbreak{}RiskC.\allowbreak{}weak\_\allowbreak{}stage,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}rate\_\allowbreak{}regular,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}rate\_\allowbreak{}terminal,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}size\_\allowbreak{}from\_\allowbreak{}stage,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}threshold,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}prepare,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}compare,\allowbreak{}FH.\allowbreak{}RiskC.\allowbreak{}positive\_\allowbreak{}stage}
+Again use Theorem~B.10. At a positive rate the potential $\Phi^{[j]}$ need not have all symmetries of Definition~B.D8. The bounds $(\mathrm{LC}_i)$ for $i<j$ give its norm, and it reads histories locally, is measurable and has connected supports. So it is weakly admissible. The assumed conclusions contain (B17) at the actual rate, with exponent $-\frac12u^{-\delta}T_u$, and a lower bound at the side $\frac32\mathcal D_f$ of the form (T). The condition $j<J(d)$ makes $d$ as large as required by a threshold for $R_0$.
+\end{leanproof}
+
+\subsection{Filling a static shell}
+
+\renewcommand{\thetheorem}{B.12}\begin{lemma}[static shell in the screened range]\label{B.12}
+Let the constants be admissible with $\mathsf B\ge8192$. There are $C>0$ and $s_*$ with the following property. Let the parameters have the same fixed constants, $0\le\eps_0\le1$, $|\mu|\le C_{\rm st}\eps_0$, and let $\Phi$ be admissible with norm $\eps_0$. Let $Q$ be a cube of side $s\ge s_*$, $0<H\le s^{\xi_1}$ and $H_{\rm act}\le H$. Let $\lambda$ be well formed without added actions, with caps of depth at most $8$, and let it pass tests 1 to 4 at $(Q,H)$. Take any exterior of $(Q,\lambda)$. Let $Q'$ be the box obtained from $Q$ by removing one layer of elementary tiles at each of the six faces, and let $w,w'$ be words whose parity on every elementary time tile of $Q'$ is even. Then at $b=0$ and $g=g(H_{\rm act})$
+\begin{equation*}
+\log Z_{\circ,Q}(\lambda)\ge\log Z^{\rm open}_{\circ,Q'}(w,w')-C\Bigl[s^{2+3\sigma}\bigl(H_{\rm act}+s^{4\sigma}+\log s\bigr)+s^{2+\sigma}+s^2\Bigr],\tag{B24}
+\end{equation*}
+where the record on $Q'$ has the end words $w,w'$ and no actions. For the constants of the closing theorem the condition $\mathsf B\ge8192$ holds.
+\lean{FH.\allowbreak{}S8.\allowbreak{}b12,\allowbreak{}FH.\allowbreak{}S8.\allowbreak{}item,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}X.\allowbreak{}Need\_\allowbreak{}B\_\allowbreak{}12,\allowbreak{}FH.\allowbreak{}br12,\allowbreak{}FH.\allowbreak{}EvenT}
+\end{lemma}
+\begin{leanproof}{FH.\allowbreak{}S8.\allowbreak{}schedule,\allowbreak{}FH.\allowbreak{}S8.\allowbreak{}margin,\allowbreak{}FH.\allowbreak{}S8.\allowbreak{}inset,\allowbreak{}FH.\allowbreak{}S8.\allowbreak{}even,\allowbreak{}FH.\allowbreak{}S8.\allowbreak{}prep,\allowbreak{}FH.\allowbreak{}S8.\allowbreak{}sweep,\allowbreak{}FH.\allowbreak{}S8.\allowbreak{}finish,\allowbreak{}FH.\allowbreak{}S8.\allowbreak{}prog,\allowbreak{}FH.\allowbreak{}S8.\allowbreak{}arith,\allowbreak{}FH.\allowbreak{}S8.\allowbreak{}slab,\allowbreak{}FH.\allowbreak{}S8.\allowbreak{}Rows.\allowbreak{}seams,\allowbreak{}FH.\allowbreak{}S8.\allowbreak{}joinG,\allowbreak{}FH.\allowbreak{}S8.\allowbreak{}glueG,\allowbreak{}FH.\allowbreak{}S8.\allowbreak{}join0,\allowbreak{}FH.\allowbreak{}S8.\allowbreak{}Frame.\allowbreak{}lower,\allowbreak{}FH.\allowbreak{}S8.\allowbreak{}markers,\allowbreak{}FH.\allowbreak{}S8.\allowbreak{}restore,\allowbreak{}FH.\allowbreak{}S8.\allowbreak{}b12}
+\emph{Geometry.} An elementary tile has width between $\mathsf B$ and $2\mathsf B$. The rounding of the planes is at most of order $256$ in total. Since $\mathsf B\ge8192$, the layer between $Q$ and $Q'$ has width between $16$ and $3\mathsf B$ at each face. The faces $t_0(Q')$ and $t_1(Q')$ are elementary time planes. Half-actions sit in the boundary rows and caps have depth at most $8$, so $Q'$ contains no action of $\lambda$. Divide $Q\setminus Q'$ into a lower time layer, an upper time layer and four spatial strips. Each of these six pieces has at most $4s^2$ sites, spatial sides at least $2$, duration at least $1$ and volume at most $12\mathsf B s^2$.
+
+\emph{Matching words.} At $t_0(Q')$ and $t_1(Q')$ choose words that equal $w$ and $w'$ on $Q'$. On each strip change the letter of one site so that the net parity of the strip vanishes. This is possible for the lower layer as well, by a site outside $Q'$. The word $w$ is even on the elementary time tiles, hence on $Q'$, and so is $w'$. The net parity of $Q$ is zero by test 1. It is additive over the pieces, so the net parity of the upper layer vanishes too.
+
+\emph{One piece.} In a piece $B$ with $n$ prescribed actions let the site of the next action need a certain letter. With one neighbour as helper and with pins, this letter can be produced by at most five free events. This is a finite check on pairs of letters. After the last action the word has to be changed into the final word. Treat the sites one at a time in the order of decreasing distance from a root, each with a neighbour closer to the root as helper. This takes at most five events per site. At the root the letter is right up to a pin, because the parities agree. So there is a programme with at most $5n+5|B|_{\rm sites}$ events, all of which may be pins. At most five of them are in a gap between prescribed times, except in the last gap.
+
+Integrate over the times of the programme in each gap. A gap of length $\ell$ with $j$ events contributes $\ell^j/j!$ times the amplitudes. By test 3 the first and last gaps are at least $q_s$ long. By test 4 the logarithms of the short gaps sum to at most $s^{2+\sigma}$, and restricting the clock to the actions of $B$ only makes gaps longer. By test 2, $n\le s^{2+3\sigma}$. A pin has amplitude $\sqrt2\,\tau e^{-H_{\rm act}}$. Potential and slope cost at most a constant times $|B|\le12\mathsf Bs^2$. Therefore the logarithm of the kernel of $B$ with open exterior is at least
+\[ -C\bigl[s^{2+3\sigma}(H_{\rm act}+s^{4\sigma})+s^{2+\sigma}+s^2\bigr]. \]
+
+\emph{Gluing.} Restrict the integral for $Q$ to histories without crossing events between the pieces and with the chosen words on the internal faces. By Lemma~B.7(1) the potential splits up to $2\eps_0\sum|\partial_cB_i|\le C s^2$. The kernel of $Q'$ is not changed. This proves (B24) without markers in the exterior. A marker of the exterior is outside the closed box. It is seen only by supports that contain a boundary cell of $Q$, so it changes the potential by at most $144s^2$.
+\end{leanproof}
+
+\subsection{Trials in the screened range}
+
+\renewcommand{\thetheorem}{B.13}\begin{theorem}[fully screened bound]\label{B.13}
+Let the constants be admissible with $\mathsf B\ge8192$, and let the rank rule be that of Definition~B.D7. There are $\Lambda_0,D_0$ with the following property. Let the parameters have the same fixed constants, $0\le\eps_0\le1$, $|\mu|\le C_{\rm st}\eps_0$, $|\nu-1|^2\le C_{\rm st}\eps_0$, and let $\Phi$ be admissible with norm $\eps_0$. Let $Q$ be a cube of side $D\ge D_0$, $H>0$, $H_{\rm act}$ as in (B9) at $s=D$, and $|b|\le1$. Let $\lambda$ be admitted at $(Q,H)$, with an exterior, and let $G$ be a graph for $Q$ with ${\rm caps}_Q(G)$ equal to the caps of $\lambda$ up to order. Let all charges be at least $\Lambda-D^{-\delta}$ with $\Lambda\ge\Lambda_0$, and let $F$ be allowed at $(r_0,D,Q)$ with $r_0\ge1$. Let $e$ be a flag in any mode, with a law of phases of mass one and scale $r$, such that
+\[ r\ge\frac D{2K^2},\qquad H\le r^{\xi_1},\qquad x_e\text{ has depth at least }1.3r+17\text{ in }Q. \]
+Then
+\begin{equation*}
+\mathcal Z_{G,F}(\lambda;e)\le\exp\{-D^{-\delta}T_D\}\,Z_\circ(\lambda).\tag{B26}
+\end{equation*}
+For the constants of the closing theorem the condition $\mathsf B\ge8192$ holds.
+\lean{FH.\allowbreak{}BP.\allowbreak{}b13,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}item,\allowbreak{}FH.\allowbreak{}U.\allowbreak{}X.\allowbreak{}B13F}
+\end{theorem}
+
+\nolean{The exponents $T_D$ and $D^3$ are comparable only on a small part of the range. The proof shows more than (B26): the numerator is smaller than $\exp(-CD^3)$ for every fixed $C$, and the denominator is at least $\exp(-C_1D^3)$ for one fixed $C_1$.}
+
+\begin{leanproof}{FH.\allowbreak{}BP.\allowbreak{}vacuum\_\allowbreak{}lower,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}band,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}reflect\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}integrated,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}cancel\_\allowbreak{}cost,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}tilt\_\allowbreak{}lower,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}floor\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}price\_\allowbreak{}ge,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}fee\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}slots\_\allowbreak{}size,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}times\_\allowbreak{}slots,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}spike\_\allowbreak{}int,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}damped,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}mult\_\allowbreak{}simplex,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}free\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}kernel\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}light\_\allowbreak{}dom,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}weighted,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}burden\_\allowbreak{}counts,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}counts,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}gap\_\allowbreak{}total,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}parity\_\allowbreak{}ok,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}clean,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}admitted\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}cost\_\allowbreak{}bound,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}few\_\allowbreak{}cost,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}clear\_\allowbreak{}shift,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}placed,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}often,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}trial\_\allowbreak{}ev,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}numerator,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}target\_\allowbreak{}price,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}b13\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}BP.\allowbreak{}b13}
+\emph{Step 1, the denominator.} In the box $Q'$ of Lemma~B.12 take $w=w'=e$ everywhere. The history without events has weight at least $e^{-24D^3}$, since it has occupation $0$ and $|\Phi|\le3|Q'|$. The side $D$ is screened, because $H\le r^{\xi_1}\le D^{\xi_1}$. The caps of $\lambda$ have depth at most $8$ by Lemma~B.3(5). By Lemma~B.12 the kernel $Z_\circ(\lambda)$ at $b=0$ is at least $\exp\{-24D^3-C\cdot[\dots]\}$, and the bracket in (B24) is of lower order than $D^3$: $H_{\rm act}\le D^{\xi_1}$ and $\xi_1+3\sigma<1$. So it is at least $e^{-30D^3}$ for $D$ large.
+
+For a field with $|b|\le1$ use $2e^{t}\le e^{x}+e^{2t}e^{-x}$ with $x=b\cdot X(h)$. This gives for all $t\in\R$
+\[ 2e^tZ_\circ(\lambda;0)\le Z_\circ(\lambda;b)+e^{2t}Z_\circ(\lambda;-b). \]
+By Lemma~B.8(1) the last kernel is at most $e^{BD^3}$ with a constant $B$. Choose $t$ with $e^t=Z_\circ(\lambda;0)e^{-BD^3}$. Then $Z_\circ(\lambda;b)\ge Z_\circ(\lambda;0)^2e^{-BD^3}$. So there is $C_1$ with $Z_\circ(\lambda;b)\ge e^{-C_1D^3}$.
+
+\emph{Step 2, a moment bound.} Let $q=D^{-12}$. All caps that the candidates in $Q$ of any side up to $D$ can have, for all ranks and both conventions, have times in one list $\mathcal S$ with at most $300D^7$ entries. For free events at times $t'_1<\dots<t'_n$ let
+\[ \beta_i=\max\Bigl\{\log^+\frac q{t'_i-t'_{i-1}},\ \max_{c\in\mathcal S}\log^+\frac q{|t'_i-c|}\Bigr\},\qquad t'_0=t_0,\qquad E=n+\tfrac12\sum_i\beta_i . \]
+We need the integral of $e^{E}$ against the Poisson density of Lemma~B.8. For $l>0$ and any $a<b'$,
+\[ \int_a^{b'}e^{-l(x-a)}e^{\beta(x)/2}\,dx\le\frac1l+2q+4q|\mathcal S| , \]
+because $\int\bigl((q/|x-c|)^{1/2}-1\bigr)_+dx\le4q$. Iterate over the events. Let $\varrho\le1056\tau\cdot4D^2$ be the total rate of the free events. Take $l=(16\cdot1056\cdot4\,\tau+1)D^2$. For $D$ large, $(2+4|\mathcal S|)ql\le1$, and $\varrho\,e\,(1/l+2q+4q|\mathcal S|)\le\frac12$. The sum over $n$ is then geometric, and the integral of $e^E$ is at most $e^{lD+1}$.
+
+The full edges have charge at least $\Lambda-1\ge25$. They pay for their field factors, at most $24$ each, and leave a factor $e^{-1}$ each. The rewards are at most $|Q|$, since the reserved balls are disjoint. Let $k$ be the number of full edges. The result is as follows. If a functional $f$ with $0\le f\le1$ satisfies $f\le e^{-A}$ on all histories of nonzero weight with $k+E\le A$, then
+\begin{equation*}
+\mathcal Z_{G,F}(\lambda;f)\le e^{C_2D^3-A} ,\tag{B27}
+\end{equation*}
+with $C_2$ independent of $A$. For the other histories one uses $1\le e^{k+E-A}$. Take $A=C_3D^3$ with $C_3$ large.
+
+\emph{Step 3, most candidates are admitted.} It remains to show, for every fixed $C_3$ and all large $D$: if $k+E\le C_3D^3$ then $p_e\ge\frac12$. Fix a phase and a side $u\in[r,2r]$; or $u=r$. By Lemma~B.1(1) every candidate $R$ is a cube with room in $Q$. It contains no action of $\lambda$. An edge that crosses its boundary is full in $Q$. We consider four conditions on the shift.
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $t_0(R)$ and $t_1(R)$ are at distance more than $\eta$ from $\Z$. This fails with mean at most $\frac18$ by Lemma~B.1(3).
+\item $t_1(R)$ is not the time of a node. This fails with mean $0$.
+\item Every free event and every entry of $\mathcal S$ is at distance at least $q$ from every elementary time plane of $R$. There are at most $(C_3+300)D^7$ such times and at most $2u$ planes. By Lemma~B.1(2) this fails with mean at most $\frac18$ for $D$ large.
+\item $\mathcal N:=\#\{\text{crossing edges}\}+\sum_{i\text{ crossing}}(1+2\beta_i)\le u^{2+\sigma}$. Here $i$ runs over the free moves across the boundary of $R$. By Lemma~B.1(5) the mean of $\mathcal N$ is at most $4C_3D^3\cdot24576/u$. Since $u\ge D/(2K^2)$ this is at most a constant times $u^2$. By Markov's inequality (d) fails with mean at most a constant times $u^{-\sigma}$, which is at most $\frac18$ for $D$ large.
+\end{enumerate}
+So all four hold with mean at least $\frac12$. Assume they hold. We check that the record on $R$ is admitted. The side $u$ is screened at $H$ because $H\le r^{\xi_1}$, so only tests 1 to 4 are asked.
+
+The number of caps is at most $u^{2+\sigma}\le M_u$. So ranks are in range and the caps are given by the slots (B3). By Lemma~B.3 the record is well formed. For the parity, follow the parity of the sites of $R$ along the path from $t_0(R)$ to $t_1(R)$. It changes by the half-actions and by the nodes of $G$ in $R$. By (B2) the latter sum to the parities of the crossing edges, which are those of the caps. So $\pi_R=0$. Since $H<\infty$ there is no condition on $m_R$. This is test 1.
+
+There are at most $\mathcal N$ actions, and each has its foot in one elementary tile. So $\sum K_P\le u^{2+\sigma}\le u^{2+3\sigma}$. This is test 2.
+
+The time of every half-action is that of a free event, and the time of every cap is in $\mathcal S$. By (c) all of them are at distance at least $q$ from the planes, and $q_u\le q$ for $D$ large. Almost surely no event has a time in $\mathcal S$. The caps are distinct in time by Lemma~B.3(3). The condition on partial sums is Lemma~B.4. This is test 3.
+
+Two caps have distance at least $\eta/(2(M_u+1))\ge q$, so a gap between caps contributes nothing to test 4. A gap between two half-actions contributes at most the $\beta_i$ of the later one, since its predecessor among the free events is at least as close. A gap between a half-action and a cap contributes at most the $\beta_i$ of the half-action. Each half-action bounds at most two gaps. So the sum in test 4 is at most $2\sum\beta_i\le\mathcal N\le u^{2+\sigma}$.
+
+\emph{Step 4, conclusion.} When $p_e\ge\frac12$, the value of $e$ is $0$ in the half-test mode. In the two other modes it is at most $2^{-\lceil T_r^2\rceil}$. Since $\gamma<\frac12$ we have $T_r\ge r^{3-2\gamma}\ge r^2$, so $T_r^2\ge r^4\ge(D/2K^2)^4$. This exceeds every fixed multiple of $D^3$ for $D$ large. So the hypothesis of (B27) holds, and the numerator is at most $e^{(C_2-C_3)D^3}$. With $C_3=C_2+C_1+1$ and Step 1 the quotient is at most $e^{-D^3}$. Finally $D^{-\delta}T_D\le D^3$.
+\end{leanproof}
+
+\subsection{The bound on the torus}
+
+\renewcommand{\thetheorem}{B.g}\begin{definition}[torus kernels]\label{B.g}
+Let $d,J$ be positive integers, and $\mathbb T$ the torus $(\Z/d)^2\times\R/J$ with volume $V=d^2J$. A \emph{torus history} is a $d$-periodic word and a list of free events at times in $(0,J)$ with sites in one period, such that the word at time $J$ equals the initial word. A graph on the torus has nodes in one period; each end of each edge has an integer winding vector, such that the shifted ends are related to original ends as in Definition~B.D6. Sites of nodes and labels satisfy (B2) at every node. All other conditions of Definition~B.D6 on labels, edge kinds, sources, caps and node times hold as well: different physical nodes at one site have different times, exactly one edge end lies at each cap, and every node has an edge. The torus kernel is
+\[ Z^{\mathbb T}_G(f)=g^{\#\{v:\varsigma_v\ne0\}}\exp\Bigl\{\sum_en_e\,b\cdot({\rm head}_0(e)-{\rm tail}_0(e))\Bigr\}\sum_w\sum_n\sum_{f_1,\dots,f_n}\int{\rm weight}\cdot f\,dt', \]
+with the original end points in the exponent. The weight has the same amplitudes as before, the field and slope factors, the potential summed over supports modulo periods as in Part G (only nonempty supports $X$ with $4\operatorname{diam}X<\min(d,J)$ are kept), and one additional factor $1+sw_i$ for each free event, where $s$ is the skew component of the field and $w_i$ depends on the move. The value of a flag is defined by the induced records in a local copy of the graph.
+
+The volume conditions are: $0\le g\le1$, $|\mu|\le2$, $|\nu|\le6$, all components of the field have total norm at most $\frac14$, and the potential has a norm at most $1$ in the sense of Definition~B.D8(b), and is measurable.
+\lean{FHG.\allowbreak{}weightT,\allowbreak{}FHG.\allowbreak{}edgeXT,\allowbreak{}FHG.\allowbreak{}ZT,\allowbreak{}P84T.\allowbreak{}Fold,\allowbreak{}P84T.\allowbreak{}Names,\allowbreak{}P84T.\allowbreak{}probe,\allowbreak{}P84T.\allowbreak{}Range}
+\end{definition}
+
+\renewcommand{\thetheorem}{B.i}\begin{theorem}[Theorem B.13 on the torus]\label{B.i}
+Let the list of constants of Definition~G.0b be admissible with $\mathsf B\ge8192$, and let $C\in\R$. There is $d_*$ such that the following holds for all parameters with the same fixed constants. Let $d\ge d_*$ and $J$ be even with $d\le J\le C_pd$. Let $g$ satisfy the window (G11) of Part G at $d$,
+\[ w_d\le g\le2d^{-\gamma},\qquad w_d=\exp(-d^{\kappa_s}), \]
+let the volume conditions of Definition B.g hold, and let $\Lambda\ge1$. Let $G$ be a graph on the torus with $k$ edges, and $e$ a flag in any mode with a law of phases of mass one, centre in the period and scale $r$ with
+\[ \frac d{8K}\le r\le\frac d8 . \]
+Tests use $H=\log(1/g)$. Then
+\begin{equation*}
+e^{-(\Lambda+1)k}\,Z^{\mathbb T}_G({\rm value}(e))\le e^{-CV}.\tag{B29}
+\end{equation*}
+For a half-test $e$ with side exactly $r$ and a fixed phase, the same bound holds with the values of any further flags in the integrand.
+\lean{P84B.\allowbreak{}torus,\allowbreak{}FHG.\allowbreak{}TorOk,\allowbreak{}FHGR.\allowbreak{}G11,\allowbreak{}FHGR.\allowbreak{}Hof,\allowbreak{}FH.\allowbreak{}P84R.\allowbreak{}Dom,\allowbreak{}P84T.\allowbreak{}screen\_\allowbreak{}of\_\allowbreak{}bare\_\allowbreak{}at}
+\end{theorem}
+\begin{leanproof}{P84B.\allowbreak{}yard,\allowbreak{}P84B.\allowbreak{}Fits.\allowbreak{}place,\allowbreak{}P84B.\allowbreak{}Fits.\allowbreak{}deep,\allowbreak{}P84B.\allowbreak{}shift\_\allowbreak{}exists,\allowbreak{}P84B.\allowbreak{}seat,\allowbreak{}P84B.\allowbreak{}Seat.\allowbreak{}word,\allowbreak{}P84B.\allowbreak{}Seat.\allowbreak{}halves,\allowbreak{}P84B.\allowbreak{}sound,\allowbreak{}P84B.\allowbreak{}flag\_\allowbreak{}read,\allowbreak{}P84B.\allowbreak{}full\_\allowbreak{}edges,\allowbreak{}P84B.\allowbreak{}mix\_\allowbreak{}exists,\allowbreak{}P84B.\allowbreak{}ring,\allowbreak{}P84B.\allowbreak{}ring\_\allowbreak{}size,\allowbreak{}P84B.\allowbreak{}bill\_\allowbreak{}cmp,\allowbreak{}P84B.\allowbreak{}quiet,\allowbreak{}P84B.\allowbreak{}weight\_\allowbreak{}rates,\allowbreak{}P84B.\allowbreak{}fold\_\allowbreak{}edge,\allowbreak{}P84B.\allowbreak{}damp,\allowbreak{}P84B.\allowbreak{}moment,\allowbreak{}P84B.\allowbreak{}clocks,\allowbreak{}P84B.\allowbreak{}screens,\allowbreak{}P84B.\allowbreak{}torus,\allowbreak{}P84T.\allowbreak{}screen\_\allowbreak{}of\_\allowbreak{}bare\_\allowbreak{}at}
+\emph{Localisation.} Let $V_0$ be the candidate of side $2.8r$ at $x_e$ for a fixed phase, with a small shift in time by an amount in $[0,1]$. For $r$ large it is a cube in which $x_e$ has depth at least $1.3r+17$. It lies in the ball of radius $1.4r+400$ about $x_e$. Since $8r\le d\le J$, it embeds in the torus. The shift is chosen such that $t_1(V_0)$ avoids the countably many times of nodes and their periods.
+
+Every torus history splits into the events inside $V_0$ and the others. Read in $V_0$, it is a local history with a wall that has only half-actions, together with a local graph, made of the copies of the edges of $G$ that come near $V_0$. All candidates of $e$ lie in $V_0$ with room, and the induced record on each candidate is the same for the torus history and for the local history. Hence so is the value of $e$. The number of full edges of the local graph is at most $k$.
+
+\emph{Few events.} Let $u=2.8r$ and $q=u^{-12}$. Take the list $\mathcal S$ of Step 2 of the proof of Theorem~B.13 for $V_0$, add $t_0(V_0)$, and shift by $-J,0,J$. This gives a list $\mathcal S'$ with at most $1000u^7$ entries. Let $E$ be the quantity of that Step for all events of the torus, with $t'_0=0$ and with $\mathcal S'$. The same quantity for the local history is at most $E$. Indeed the predecessor of an event on the torus is at least as close as its predecessor in $V_0$, unless the seam at time $0$ or the face $t_0(V_0)$ lies between them; the entry for $t_0(V_0)$ in $\mathcal S'$ covers these cases. So $k+E\le C'u^3$ implies the hypothesis of Step 3 for the local history. In that Step only the local history, the validity of the path and the depth of $x_e$ were used; the wall $\lambda$ need not be admitted. We obtain ${\rm value}(e)\le e^{-C'u^3}$ for all large $r$. By (G11) and $\kappa_s<\xi_1$, $H\le d^{\kappa_s}\le r^{\xi_1}$ for $d$ large, so all sides are screened.
+
+\emph{The moment bound.} On the torus the amplitudes, the field and the skew factors together are bounded by a Poisson density with a rate larger by a fixed factor, times $e^{C''V}$. There is no wall and there are no caps. The sum over initial words gives at most $4^{d^2}\le e^{2V}$. As in Step 2, the integral of $e^{E}$ is at most $e^{C''V}$ for $d$ large. The field factor of an edge is at most $e$. So, if $f\le e^{-A}$ whenever $k+E\le A$, then
+\[ Z^{\mathbb T}_G(f)\le\exp\{2k+C''V-A\}. \]
+Since $V\le C_pd^3\le C_p(8K)^3r^3$, we can choose $C'$ such that $A=C'u^3\ge(|C|+C'')V$. The factor $e^{2k}$ is paid by $e^{-(\Lambda+1)k}$, since $\Lambda\ge1$. This is (B29). Values of flags are at most $1$, so further flags can be added.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{B.r6}\begin{remark}[use in Part G]\label{B.r6}
+In Part G Theorem~B.i is applied to the prefix of Part C at the period $d$, with one half-test at the largest scale. The volume conditions are verified there from the bounds on the prefix.
+\lean{P84B.\allowbreak{}need\_\allowbreak{}screen}
+\end{remark}
+
+\nolean{The following statements that one might expect in this place are not stated as separate results, because the final theorem does not need them or because they appear inside other Parts: a bound for the joint failure of several flags without independence, a partition of the reserved balls by boxes, joining by reflection across a seam, an exchange lemma for blanks on admitted walls, and the clocks of moving cuts. We make no claim about them here.}

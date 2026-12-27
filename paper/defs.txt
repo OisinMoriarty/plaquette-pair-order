@@ -1,0 +1,119 @@
+abbrev Op (M : Type) := Matrix (Finset M) (Finset M) ℂ
+
+def before (rk : M → ℕ) (m : M) (S : Finset M) : ℕ := (S.filter (fun k => rk k < rk m)).card
+
+def ann (rk : M → ℕ) (m : M) : Op M := fun T S =>
+  if m ∈ S ∧ T = S.erase m then (-1) ^ before rk m S else 0
+
+def cre (rk : M → ℕ) (m : M) : Op M := (ann rk m)ᴴ
+
+abbrev I1 := Fin 4 × Bool
+
+def rkI1 (i : I1) : ℕ := 2 * i.1.val + if i.2 then 0 else 1
+
+def rkM {P I : Type} (rP : P → ℕ) (rI : I → ℕ) (m : P × I) : ℕ := 16 * rP m.1 + rI m.2
+
+structure Lay (P I : Type) where
+  rk : P × I → ℕ
+  emb : I1 → I
+
+def cc (x : P) (j : Fin 4) (s : Bool) : Op (P × I) := ann l.rk (x, l.emb (j, s))
+
+def nn (x : P) (j : Fin 4) (s : Bool) : Op (P × I) := (cc l x j s)ᴴ * cc l x j s
+
+def NN (x : P) (s : Bool) : Op (P × I) := ∑ j, nn l x j s
+
+def Ntot (x : P) : Op (P × I) := NN l x true + NN l x false
+
+def hraw (x : P) : Op (P × I) :=
+  - ∑ j : Fin 4, ∑ s : Bool, ((cc l x j s)ᴴ * cc l x (j+1) s + (cc l x (j+1) s)ᴴ * cc l x j s)
+  + (2:ℂ) • ∑ j : Fin 4, nn l x j true * nn l x j false
+
+def TT (r : ℝ) (i j : Fin 4) : ℝ :=
+  1/4 + r / Real.sqrt 8 * ((if j = i + 2 then 1 else 0) - (if j = i then 1 else 0))
+
+def WW (r : ℝ) (x y : P) : Op (P × I) :=
+  - ∑ s : Bool, ∑ i : Fin 4, ∑ j : Fin 4,
+      ((TT r i j : ℝ) : ℂ) • ((cc l x i s)ᴴ * cc l y j s + (cc l y j s)ᴴ * cc l x i s)
+
+def DD (x : P) : Op (P × I) :=
+  ∑ j : Fin 4, ((-1:ℂ) ^ j.val) • (cc l x j true * cc l x (j+1) false - cc l x j false * cc l x (j+1) true)
+
+abbrev Tor := ZMod L × ZMod L
+
+def rTor (x : Tor L) : ℕ := x.1.val * L + x.2.val
+
+def lay1 : Lay (Tor L) I1 := ⟨rkM (rTor L) rkI1, id⟩
+
+def step (b : Bool) (x : Tor L) : Tor L := if b then (x.1 + 1, x.2) else (x.1, x.2 + 1)
+
+def Hel (L : ℕ) [NeZero L] (r ε : ℝ) : Op (Tor L × I1) :=
+  ∑ x, hraw (lay1 L) x + (ε : ℂ) • ∑ x, ∑ b : Bool, WW (lay1 L) r x (step L b x)
+
+abbrev Vec (M : Type) := Finset M → ℂ
+
+def cnt (s : Bool) (S : Finset (P × I1)) : ℕ := (S.filter (fun m => m.2.2 = s)).card
+
+def sector (P : Type) [Fintype P] [DecidableEq P] (u d : ℕ) : Submodule ℂ (Vec (P × I1)) where
+  carrier := {v | ∀ S, v S ≠ 0 → cnt true S = u ∧ cnt false S = d}
+  -- closed under 0, + and scalars (proofs omitted)
+
+def eig {M : Type} [Fintype M] [DecidableEq M] (H : Op M) (V : Submodule ℂ (Vec M)) (E : ℝ) : Submodule ℂ (Vec M) where
+  carrier := {v | v ∈ V ∧ H *ᵥ v = (E:ℂ) • v}
+  -- closed under 0, + and scalars (proofs omitted)
+
+def Lowest {M : Type} [Fintype M] [DecidableEq M] (H : Op M) (V : Submodule ℂ (Vec M)) (E : ℝ) : Prop :=
+  IsLeast {E : ℝ | ∃ v ∈ eig H V E, v ≠ 0} E
+
+structure ONB {M : Type} [Fintype M] [DecidableEq M] (G : Submodule ℂ (Vec M)) (n : ℕ) (b : Fin n → Vec M) : Prop where
+  ortho : ∀ i j, star (b i) ⬝ᵥ b j = if i = j then 1 else 0
+  span : Submodule.span ℂ (Set.range b) = G
+
+def expect {M : Type} [Fintype M] [DecidableEq M] {n : ℕ} (b : Fin n → Vec M) (A : Op M) : ℂ :=
+  (∑ i, star (b i) ⬝ᵥ (A *ᵥ b i)) / n
+
+def IsGround (L : ℕ) [NeZero L] (r ε : ℝ) (n : ℕ) (b : Fin n → Vec (Tor L × I1)) : Prop :=
+  ∃ E, Lowest (Hel L r ε) (sector (Tor L) (3*L^2/2) (3*L^2/2)) E ∧
+    ONB (eig (Hel L r ε) (sector (Tor L) (3*L^2/2) (3*L^2/2)) E) n b
+
+def lU : Lay Unit I1 := ⟨rkM (fun _ => 0) rkI1, id⟩
+
+def l2 : Lay (Fin 2) I1 := ⟨rkM Fin.val rkI1, id⟩
+
+def nsec (n : ℕ) : Submodule ℂ (Vec (Unit × I1)) where
+  carrier := {v | ∀ S, v S ≠ 0 → S.card = n}
+  -- closed under 0, + and scalars (proofs omitted)
+
+structure Loc where
+  E2 : ℝ
+  E4 : ℝ
+  φ : Bool → Finset (Unit × I1) → ℝ
+
+def Loc.v (d : Loc) (a : Bool) : Vec (Unit × I1) := fun S => (d.φ a S : ℂ)
+
+def Loc.μat (d : Loc) : ℝ := (d.E4 - d.E2) / 2
+
+structure Loc.OK (d : Loc) : Prop where
+  low2 : Lowest (hraw lU ()) (nsec 2) d.E2
+  low4 : Lowest (hraw lU ()) (nsec 4) d.E4
+  mem2 : d.v false ∈ eig (hraw lU ()) (nsec 2) d.E2
+  mem4 : d.v true ∈ eig (hraw lU ()) (nsec 4) d.E4
+  unit : ∀ a, ∑ S, d.φ a S ^ 2 = 1
+
+def hh (l : Lay P I) (d : Loc) (x : P) : Op (P × I) :=
+  hraw l x - (d.E2 : ℂ) • 1 - (d.μat : ℂ) • (Ntot l x - (2:ℂ) • 1)
+
+def at' (l : Lay P I) (x : P) (S : Finset (P × I)) : Finset (Unit × I1) :=
+  Finset.univ.filter (fun m => (x, l.emb m.2) ∈ S)
+
+def two (d : Loc) (a b : Bool) : Vec (Fin 2 × I1) := fun S => d.v a (at' l2 0 S) * d.v b (at' l2 1 S)
+
+def SecOrd (d : Loc) (r : ℝ) (a' b' a b : Bool) (v : ℝ) : Prop :=
+  ∃ z : Vec (Fin 2 × I1), (hh l2 d 0 + hh l2 d 1) *ᵥ z = WW l2 r 0 1 *ᵥ two d a b ∧
+    (v : ℂ) = - (star (WW l2 r 0 1 *ᵥ two d a' b') ⬝ᵥ z)
+
+def IsV (d : Loc) (r V : ℝ) : Prop := ∃ v22 v44 v24 v42,
+  SecOrd d r false false false false v22 ∧ SecOrd d r true true true true v44 ∧
+  SecOrd d r false true false true v24 ∧ SecOrd d r true false true false v42 ∧ V = v22 + v44 - v24 - v42
+
+def IsRoot (r : ℝ) : Prop := 1/1200 < r ∧ r < 1/1000 ∧ ∃ d : Loc, d.OK ∧ IsV d r 0

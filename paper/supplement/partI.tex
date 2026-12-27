@@ -1,0 +1,713 @@
+\renewcommand{\thesection}{I}\section{Back to the electrons: order at every displacement}\label{sec:I}
+
+\nolean{Part H ends with two facts about one layer of electrons: a bound on the trace of two copies coupled by a weak crossed current, and a canonical energy within a constant over $N$ of the unrestricted minimum. This part turns them into pair order. The argument has three stages. First, the two facts empty all nonzero modes of small momentum (I.5). Second, filling the failed plaquettes gives a state of the pure XY model with small energy excess, and reflection positivity then forces mass into a small disk of momenta (I.6 to I.11). The mass in the disk must therefore sit in the zero mode. Third, the zero mode is read as pair order: at bounded displacements by a scalar inequality (I.12), and at large displacements by a compactness argument (I.15).}
+
+\subsection*{Notation and the input from Part H}
+
+\renewcommand{\thetheorem}{I.0a}\begin{definition}[one-layer notation]\label{I.0a}
+Let $L$ be even and $N=L^2$. The plaquettes are the points of $\Z_L^2$, with unit vectors $e_1,e_2$. A \emph{link} is a pair (site $x$, direction $j$), joining $x$ to $x+e_j$. There are $2N$ links. Momenta $p$ run over $(2\pi/L)\Z_L^2$ with coordinates in $(-\pi,\pi]$, and $|p|_\infty$ is the larger absolute value of the two coordinates. For a displacement $y$, $|y|_\infty$ is the maximum norm of its representative with coordinates in $(-L/2,L/2]$.
+
+The \emph{local data} are those of Lemma~A.1: the root $r$, the two real unit vectors $\ket2,\ket4$ of one plaquette, the pair matrix element $d_*$ with $2.71<d_*\le8$, the exchange constant $J_*<0$, $a_*=2|J_*|$ and the gap constant $g>0$. On plaquette $x$ put
+\[
+ b_x=\ket2\bra4,\qquad p_x=\ket2\bra2+\ket4\bra4,\qquad q_x=1-p_x,\qquad b_p=\frac1N\sum_xe^{-ip\cdot x}b_x .
+\]
+For a set $X$ of plaquettes, $P_X=\prod_{x\in X}p_x$ and $Q_X=1-P_X$. A plaquette \emph{fails} on the range of $q_x$.
+
+$H_\mu$ is the twice rotated one-layer Hamiltonian of Part A in exchange units, with slope $\mu$, and $Q=(N_\up+N_\dn)/2-N$. Explicitly, with $U$ the product of the two rotations,
+\[
+ H_\mu=\frac1{a_*\eps^2}\Big[U\big(H^{\rm el}-NE_2-2\mu_{\rm at}Q\big)U^\dagger-\eps^2(2Nv_0+4fQ)\Big]-\mu Q .
+\]
+The \emph{canonical sector} consists of the vectors with $2N_\up=2N_\dn=3L^2$. $E^{\rm c}_\mu$ is the lowest energy of $H_\mu$ in this sector, $\mathcal G$ is the space of all vectors $v$ of the sector with $H_\mu v=E^{\rm c}_\mu v$, and $\widetilde\rho$ is the normalised projection onto $\mathcal G$. The state $\rho_L$ is the normalised projection onto the whole lowest eigenspace of $H^{\rm el}$ in the sector. A \emph{momentum vector} is a unit vector that is an eigenvector of every translation of the plaquettes.
+\lean{FH.\allowbreak{}HI.\allowbreak{}Local.\allowbreak{}Good,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}bp,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Hmu,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Hhat,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Urot,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}GG,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}IsRhoT,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}IsRhoL,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}IsNormProj,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}IsMom,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}pinf,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}dinf}
+\end{definition}
+
+\renewcommand{\thetheorem}{I.0b}\begin{definition}[spins and masses]\label{I.0b}
+The spin space has two states per site, $\ket2$ and $\ket4$. There $b_x=\ket2\bra4$ on site $x$, $S^1_x=\frac12(b_x+b_x^\dagger)$, $S^2_x=\frac i2(b_x-b_x^\dagger)$ and $S^3_x=b_x^\dagger b_x-\frac12$. For any operators $b_x$ let
+\[
+ \mathrm{Ex}(b)=-\frac12\sum_{\text{links }(x,x')}\big(b_x^\dagger b_{x'}+b_{x'}^\dagger b_x\big).
+\]
+$H_X=\mathrm{Ex}(b)$ on spins, $E_X=\min H_X$, and $e_X(\mu)=\min\big(H_X-\mu\sum_xb_x^\dagger b_x\big)$.
+
+A state is a positive matrix of trace one, and $\omega(A)=\Tr\,\omega A$. For a state $\omega$, on electrons or on spins, and $u>0$ put
+\[
+ M_0(\omega)=\omega(b_0^\dagger b_0),\quad
+ M^\circ_u(\omega)=\sum_{0<|p|_\infty\le u}\omega(b_p^\dagger b_p),\quad
+ M_u(\omega)=\sum_{|p|_\infty\le u}\omega(b_p^\dagger b_p),
+\]
+where in $M_0$ the index $0$ is the momentum.
+\lean{FH.\allowbreak{}HI.\allowbreak{}Exch,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}HX,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}EX,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}eX,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}s1,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}s2,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}s3,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}IsState,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}ex,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}mZero,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}mPunct,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}mDisk}
+\end{definition}
+
+\renewcommand{\thetheorem}{I.0c}\begin{definition}[the input from Part H]\label{I.0c}
+Let $h_N=N^{-3/4}$. On two layers let $J_j=\sum_{e\parallel j}J_e$, where for the link $e$ from $z$ to $z'=z+e_j$
+\[
+ J_e=i(A_e-A_e^\dagger),\qquad A_e=b_{1z}^\dagger b_{2z'}+b_{2z}^\dagger b_{1z'} .
+\]
+Fix constants $C_T,C_{\rm tr},c,C_\beta$. The \emph{input holds} at $(\eps,\mu,L)$ if $|\mu|\le1$ and the following two statements are true.
+
+(Thermal bound.) There is $\beta=2\tau Lk$ with an integer $k\ge1$ and $cN^3\le\beta\le C_\beta N^3$ such that, for $j=1,2$,
+\[
+ \frac1\beta\log\frac{\Tr\exp\{-\beta(H_\mu\otimes1+1\otimes H_\mu-h_NJ_j)\}}{(\Tr e^{-\beta H_\mu})^2}\le C_TNh_N^2 .
+\]
+
+(Trial bound.) $0\le E^{\rm c}_\mu-\min H_\mu\le C_{\rm tr}/N$.
+
+The \emph{input hypothesis} with constants $(C_T,C_{\rm tr},c,C_\beta,\eps_H)$ is: for every $0<\eps<\eps_H$ there is $\Lambda$ such that for every even $L\ge\Lambda$ there is a slope $\mu$ at which the input holds.
+\lean{FH.\allowbreak{}HI.\allowbreak{}HInput,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}InputAt,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}HT1at,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}H1at,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}TrialAt,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Allowed,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}BHigh,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Jj,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}hN}
+\end{definition}
+
+The five constants are chosen before $\eps$ and do not depend on $L$ or $\mu$. The slope may depend on $\eps$ and $L$, and the same slope serves both bounds. Parts~B to~H supply the hypothesis with $C_T,C_{\rm tr}\ge0$, $c>0$ and $\eps_H>0$. \lean{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}R3G.\allowbreak{}left\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}HInput}
+
+\subsection*{I.1 to I.3: one layer, filling, and rare failures}
+
+Call an operator $A$ \emph{even on $X$} if it commutes with the total fermion parity and with every $c_{y,m}$ and $c_{y,m}^\dagger$ for $y\notin X$. \lean{FH.\allowbreak{}HR.\allowbreak{}EvenOn\textquotesingle{}}
+
+\renewcommand{\thetheorem}{I.1}\begin{lemma}[one-layer form]\label{I.1}
+There are $C_1\ge0$ and $\eps_1>0$ such that for $0<\eps<\eps_1$, even $L\ge4$ and every real $\mu$
+\[
+ H_\mu=c_L+\sum_xa_x+\mathrm{Ex}(b)-\mu Q+\sum_iD_i+\sum_iV_i ,
+\]
+with a real number $c_L$ and finite sums. All $a_x,D_i,V_i$ are Hermitian and commute with $Q$, and:
+\begin{itemize}
+\item $a_x$ is even on $\{x\}$, $a_x=q_xa_xq_x$, and $a_x\ge g\eps^{-2}q_x$ as forms;
+\item $D_i$ is even on a set $X_i$, $D_i=Q_{X_i}D_iQ_{X_i}$, and $\sum_{i:\,x\in X_i}|X_i|^2\|D_i\|\le C_1/\eps$ for every $x$;
+\item $V_i$ is even on a nonempty set $X_i'$, and $\sum_{i:\,x\in X_i'}|X_i'|^2\|V_i\|\le C_1\eps$ for every $x$.
+\end{itemize}
+\lean{FH.\allowbreak{}HR.\allowbreak{}I\_\allowbreak{}1\textquotesingle{}}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}HX.\allowbreak{}I\_\allowbreak{}1\_\allowbreak{}proof,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}SW,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}hx\_\allowbreak{}p,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}hx\_\allowbreak{}gap,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}PWP,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}PA2P\_\allowbreak{}ne,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}PA2P\_\allowbreak{}eq,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}ph\_\allowbreak{}sum}
+Let $\kappa=(a_*\eps^2)^{-1}$. The expansion of the two rotations in Part A gives, for one layer, the unperturbed plaquette terms $h_x$, a first-order part, a second-order part $\eps^2\sum_{e,e'}A_{e,e'}$, and a remainder. The remainder is a sum of even Hermitian charge-conserving terms $V_X$ on nonempty sets with $\sum_{X\ni x}2^{|X|}\|V_X\|\le C\eps^3$. The rotations remove the parts of the first two orders that connect the range of $P_X$ to that of $Q_X$.
+
+\emph{Order zero.} After the subtractions in $H_\mu$, $h_x$ vanishes on the range of $p_x$ and is at least $0.018\,q_x$. So $a_x=\kappa h_x$ satisfies the first item, with $g=0.018/a_*$.
+
+\emph{First order.} Let $W_e$ be the hopping on the link $e$ with end set $X$. It changes the parity of each end, so $P_XW_eP_X=0$. What remains after the rotation is $Q_XW_eQ_X$. Multiplied by $\kappa\eps$ it is a term $D_i$ of norm at most $C/\eps$.
+
+\emph{Second order.} Two different links give $P_XA_{e,e'}P_X=0$, again by parity of a single plaquette. For $e=e'$ with ends $x,x'$,
+\[
+ P_XA_{e,e}P_X=\varphi_eP_X+J_*\big(b_x^\dagger b_{x'}+b_{x'}^\dagger b_x\big),\qquad
+ \sum_e\varphi_e=2Nv_0+4fQ .
+\]
+The sum of the $\varphi_e$ cancels the subtraction in the definition of $H_\mu$. Since $\kappa\eps^2\cdot2J_*=-1$, the exchange terms add up to $\mathrm{Ex}(b)$. The parts sandwiched between $Q_X$, together with $-\kappa\eps^2Q_X\varphi_eQ_X$, are of size $O(1)$ and are counted among the $D_i$. Only links that touch contribute, so $|X|\le4$ and each site lies in a bounded number of sets.
+
+\emph{Remainder.} Put $V_i=\kappa V_X$. Since $|X|^2\le2\cdot2^{|X|}$, the third item follows with constant $2C/a_*$. Adding the finitely many contributions gives $C_1$, which depends only on the local data.
+\end{leanproof}
+
+\nolean{The support condition in this lemma asks for commutation with both the annihilation and the creation operators outside the set. Commutation with the annihilation operators alone would not be enough for the bracket estimate in I.5.}
+
+\renewcommand{\thetheorem}{I.2a}\begin{definition}[the filled state]\label{I.2a}
+Let $\omega$ be a state of one layer of electrons. The \emph{filled state} $\omega^{\rm fill}$ is the spin matrix obtained by summing over all sets $F$ of failed plaquettes: on $F$ insert $q_x$ and put the spin in $\ket2$, and off $F$ use the matrix units of $\ket2,\ket4$. Equivalently, for one-site operators $O_x$ on the spin space,
+\[
+ \omega^{\rm fill}\Big(\prod_xO_x\Big)=\omega\Big(\prod_x\varphi_x(O_x)\Big),\qquad
+ \varphi(O)=\bra2O\ket2\,q+\widehat O,
+\]
+where $\widehat O$ acts as $O$ on the span of $\ket2,\ket4$ and as $0$ on its complement.
+\lean{FH.\allowbreak{}HI.\allowbreak{}fill,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}fill\_\allowbreak{}dual}
+\end{definition}
+
+\renewcommand{\thetheorem}{I.2}\begin{lemma}[properties of filling]\label{I.2}
+Let $L$ be even and let $\omega$ be a state of one layer.
+\begin{enumerate}
+\item $\omega^{\rm fill}$ is a state. If $\omega$ is translation invariant, so is $\omega^{\rm fill}$.
+\item $\omega^{\rm fill}(b_x^\dagger b_y)=\omega(b_x^\dagger b_y)$ for all $x,y$, also for $x=y$. Hence $\omega^{\rm fill}(b_p^\dagger b_p)=\omega(b_p^\dagger b_p)$ for all $p$, and $\omega^{\rm fill}(H_X)=\omega(\mathrm{Ex}(b))$.
+\item $\big|\omega^{\rm fill}(\sum_xb_x^\dagger b_x)-\omega(Q)\big|\le3\sum_x\omega(q_x)$.
+\end{enumerate}
+\lean{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}2}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}HR.\allowbreak{}I\_\allowbreak{}2\_\allowbreak{}proof,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}fill\_\allowbreak{}dual,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}fill\_\allowbreak{}kraus,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}fill\_\allowbreak{}state,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}fill\_\allowbreak{}cov,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}dual2,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}n\_\allowbreak{}diff,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}n\_\allowbreak{}form}
+The map $\varphi$ has an explicit Kraus form on one site: one operator maps the span of $\ket2,\ket4$ to the spin space, and the others send each failed basis state to $\ket2$. Taking products over the sites shows that $\omega^{\rm fill}(A^\dagger A)$ is a sum of nonnegative terms, and $\varphi(1)=1$ gives trace one. Translations commute with the construction.
+
+Since $\bra2b\ket2=0$, $\varphi(b)=\ket2\bra4$ and $\varphi(b^\dagger)=\ket4\bra2$. Also $\varphi(b^\dagger b)=\ket4\bra4$. With the product formula this is (2). The bilinear operators in $b_p^\dagger b_p$ and $\mathrm{Ex}(b)$ involve only such pairs.
+
+Let $n_x$ be half the number of electrons on $x$ minus one, so $Q=\sum_xn_x$. On the range of $p_x$ it equals $b_x^\dagger b_x$. So $n_x-b_x^\dagger b_x=q_xn_xq_x$, and $|n_x|\le3$. This is (3).
+\end{leanproof}
+
+\renewcommand{\thetheorem}{I.3}\begin{lemma}[failures are rare and the filled energy is nearly minimal]\label{I.3}
+Let $C_1\ge0$, $\eps_1>0$ be as in Lemma~I.1 and $C_{\rm tr}\ge0$. There are $C_3\ge0$ and $\eps_3>0$ such that for $0<\eps<\eps_3$ there is $\Lambda$ with the following property. Let $L\ge\Lambda$ be even, $|\mu|\le1$, and let the trial bound hold at $(\eps,\mu,L)$. Let $\omega$ be the vector state of a momentum vector in $\mathcal G$, or $\omega=\widetilde\rho$. Then
+\[
+ \omega(q_x)\le C_3\eps^3\quad\text{for every }x,\qquad
+ \omega^{\rm fill}(H_X)\le E_X+C_3\eps N .
+\]
+\lean{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}3,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Canon}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}HR.\allowbreak{}I\_\allowbreak{}3\_\allowbreak{}proof,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}canon\_\allowbreak{}q,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}canon\_\allowbreak{}eig,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}ex\_\allowbreak{}sand,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}QX\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}lft\_\allowbreak{}norm,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}lft\_\allowbreak{}Exch,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}lft\_\allowbreak{}Qop,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}lft\_\allowbreak{}Q0,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}I\_\allowbreak{}6a\_\allowbreak{}of}
+\emph{Upper bound on the minimum.} Let $\psi$ be a unit ground vector of $H_X-\mu\sum b_x^\dagger b_x$. Lift it to the electrons by placing $\ket2$ and $\ket4$ on the plaquettes. No plaquette fails in the lifted vector, so all $a_x$ and $D_i$ vanish on it, $\mathrm{Ex}(b)$ acts as $H_X$ and $Q$ acts as $\sum b_x^\dagger b_x$. Since $\sum_i\|V_i\|\le C_1\eps N$, Lemma~I.1 gives
+\[
+ \min H_\mu\le c_L+e_X(\mu)+C_1\eps N .
+\]
+
+\emph{Lower bound.} In both cases $\omega$ is translation invariant, so $\omega(q_x)=\bar q$ does not depend on $x$. Also $\omega(H_\mu)=E^{\rm c}_\mu$ and $\omega(Q)=N/2$. Because $D_i=Q_{X_i}D_iQ_{X_i}$ and $Q_{X_i}\le\sum_{x\in X_i}q_x$,
+\[
+ \Big|\sum_i\omega(D_i)\Big|\le\sum_i|X_i|\,\|D_i\|\,\bar q\le\frac{C_1}\eps N\bar q .
+\]
+With $\omega(\mathrm{Ex}(b))=\omega^{\rm fill}(H_X)$ this gives
+\[
+ E^{\rm c}_\mu\ge c_L+\Big(\frac g{\eps^2}-\frac{C_1}\eps\Big)N\bar q+\omega^{\rm fill}(H_X)-\frac{\mu N}2-C_1\eps N .
+\]
+
+\emph{Comparison.} Since $\omega^{\rm fill}$ is a state, $e_X(\mu)\le\omega^{\rm fill}(H_X)-\mu\,\omega^{\rm fill}(\sum_xb_x^\dagger b_x)$. By Lemma~I.2(3), $\omega(Q)=N/2$ and $|\mu|\le1$, the last term differs from $-\mu N/2$ by at most $3N\bar q$. Insert the two bounds in the trial bound $E^{\rm c}_\mu\le\min H_\mu+C_{\rm tr}/N$:
+\[
+ \Big(\frac g{\eps^2}-\frac{C_1}\eps-3\Big)\bar q\le2C_1\eps+\frac{C_{\rm tr}}{N^2} .
+\]
+For $\eps<1$ and $\eps<g/(2(C_1+3))$ the bracket is at least $g/(2\eps^2)$, and for $L\ge1/\eps$ one has $N^{-2}\le\eps$. So $\bar q\le\frac2g(2C_1+C_{\rm tr})\eps^3$.
+
+For the energy use Lemma~I.6(a). $H_X$ has a ground vector with exactly $N/2$ occupied sites, hence $e_X(\mu)\le E_X-\mu N/2$. Insert the two bounds again and drop the nonnegative terms from the $a_x$:
+\[
+ \frac{\omega^{\rm fill}(H_X)-E_X}N\le2C_1\eps+\frac{C_{\rm tr}}{N^2}+\frac{C_1}\eps\,\bar q .
+\]
+By the bound on $\bar q$ the right side is at most a constant times $\eps$. The constants are fixed before $\eps$, and $\Lambda=\max(4,\lceil1/\eps\rceil)$.
+\end{leanproof}
+
+\subsection*{I.4 and I.5: two copies empty the nonzero modes}
+
+\renewcommand{\thetheorem}{I.4}\begin{lemma}[the thermal bound as an operator inequality]\label{I.4}
+Let $c>0$. For $\eps>0$, even $L\ge\lceil16/c\rceil+1$ and any $\mu$ at which the thermal bound of Definition~I.0c holds, let $K=H_\mu-\min H_\mu$. Then for $j=1,2$ and every vector $v$ of two layers
+\[
+ \mathrm{Re}\,\ip{v}{(K\otimes1+1\otimes K-h_NJ_j)v}\ge-(C_T+1)Nh_N^2\,\|v\|^2 .
+\]
+\lean{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}4,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}I5at}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}4\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}lower\_\allowbreak{}of\_\allowbreak{}pf,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}pf\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}lower,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}card\_\allowbreak{}fock}
+The trace of $e^{-\beta A}$ is at least $e^{-\beta\min A}$. One layer has dimension $256^N$, so $\Tr e^{-\beta H_\mu}\le256^Ne^{-\beta\min H_\mu}$. Taking logarithms in the thermal bound,
+\[
+ \min(K\otimes1+1\otimes K-h_NJ_j)\ge-C_TNh_N^2-\frac{2N\log256}\beta .
+\]
+Here $\log256\le8$ and $\beta\ge cN^3$. So the last term is at most $16/(cN^2)\le N^{-1}\le N^{-1/2}=Nh_N^2$.
+\end{leanproof}
+
+\nolean{This is where the length of the time axis is used. At inverse temperature of order $N^3$ the entropy of the whole Fock space costs less than the field gains, so the trace inequality controls the lowest eigenvalue itself.}
+
+\renewcommand{\thetheorem}{I.5}\begin{lemma}[nonzero modes are empty]\label{I.5}
+Let $c>0$, $C_T,C_{\rm tr},C_1,C_3\ge0$, and suppose Lemma~I.1 holds with $(C_1,\eps_1)$ and Lemma~I.3 with $(C_3,\eps_3)$. Put
+\[
+ C_5=60\,(200+C_T+8C_{\rm tr}+12C_1+12C_1C_3),\qquad\eps_5=\min(\eps_1,\eps_3,1).
+\]
+For $0<\eps<\eps_5$ there is $\Lambda$ such that for every even $L\ge\Lambda$, every $\mu$ at which the input holds, every $\omega$ as in Lemma~I.3, and every $0<u_0\le\frac12$
+\[
+ M^\circ_{u_0}(\omega)\le C_5\big(u_0^{2/3}+u_0^2\big)+C_5N^{-1/4}\log(2N).
+\]
+\lean{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}5,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}R2rhs}
+\end{lemma}
+
+\nolean{The idea is as follows. Take two copies of a ground vector, and let one copy give a pair of momentum $p$ to the other. This produces a state of total charge and momentum equal to those of the two copies. The crossed current connects it to the original product with an amplitude proportional to $N\sin p_j$ times the squared occupation of the mode. The energy of the transferred state is only of order $1/N$. If the modes near zero but not at zero were occupied, a superposition of such states would lower the energy of the two copies in the field below what Lemma~I.4 allows. The zero mode is not constrained, because $\sin0=0$.}
+
+\begin{leanproof}{FH.\allowbreak{}HR.\allowbreak{}I\_\allowbreak{}5\_\allowbreak{}proof,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}5\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}wedge\_\allowbreak{}proof,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}orth\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}quad\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}I7\_\allowbreak{}identity,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}bracket\_\allowbreak{}bound,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}bb\_\allowbreak{}small,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}wedge\_\allowbreak{}one,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}discr,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}wedge\_\allowbreak{}bound,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}shell\_\allowbreak{}card,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}shell\_\allowbreak{}one,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}shells,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}mom\_\allowbreak{}basis}
+The space $\mathcal G$ has an orthonormal basis of momentum vectors, and $\widetilde\rho$ is the average of their vector states. So let $\omega$ be the state of a momentum vector $\chi\in\mathcal G$. Write $K\chi=e\chi$ with $0\le e\le C_{\rm tr}/N$, and
+\[
+ u_p=b_p^\dagger\chi,\qquad v_p=b_p\chi,\qquad I_p=\|v_p\|^2,\qquad T_p=u_p\otimes v_p+v_p\otimes u_p .
+\]
+
+\emph{Step 1, the trial vector.} Let $W$ be a finite set of momenta and $\sigma_p=\pm1$. Consider $\Psi_x=\chi\otimes\chi+x\sum_{p\in W}\sigma_pT_p$ with real $x$. The vectors $u_p$ and $v_p$ have charges $+1$ and $-1$ relative to $\chi$, and vectors with different $p$ have different momentum. So all $T_p$ are orthogonal to each other and to $\chi\otimes\chi$, and the same holds with $K\otimes1+1\otimes K$ inserted. In particular $\|T_p\|^2=2\|u_p\|^2I_p$. The current $J_j$ moves one unit of charge between the layers, so its only matrix elements in $\Psi_x$ are the cross terms, with
+\[
+ \mathrm{Re}\,\ip{T_p}{J_j\,\chi\otimes\chi}=-2N\sin(p_j)\cdot2\|u_p\|^2I_p .
+\]
+Lemma~I.4 applied to $\Psi_x$ states that a quadratic polynomial in $x$ is nonnegative.
+
+\emph{Step 2, the energy of $T_p$.} For every eigenvector $\chi$ of $K$
+\[
+ \ip{u_p}{Ku_p}+\ip{v_p}{Kv_p}=\ip{\chi}{[b_p,[K,b_p^\dagger]]\chi}+e\big(\|u_p\|^2+\|v_p\|^2\big).
+\]
+Bound the double bracket with Lemma~I.1. In $b_p$ and $b_p^\dagger$ each site carries weight $1/N$. A term on a set $X$ meets at most $|X|$ sites in each bracket, which explains the weights $|X|^2$. The exchange and slope terms contribute $(64+2|\mu|)/N$, the terms $V_i$ contribute $4C_1\eps/N$, and the terms $D_i$ contribute $4(C_1/\eps)\bar q/N$, because each $D_i$ needs a failure. The terms $a_x$ contribute nothing, since $b_xq_x=q_xb_x=0$. By Lemma~I.3 $\bar q\le C_3\eps^3$. So for $\eps<1$ the bracket is at most $C_b/N$ with $C_b=66+4C_1+4C_1C_3$.
+
+\emph{Step 3, one wedge.} Fix $0<u\le\frac12$ and $j$. Let $W$ contain momenta with $u/2<|p|_\infty\le u$, $|p_j|>u/2$ and $I_p\ge4/N$. Since $|\ip\chi{[b_p,b_p^\dagger]\chi}|\le2/N$, $\frac12I_p\le\|u_p\|^2\le\frac32I_p$ on $W$. Choose $\sigma_p$ so that all cross terms have the same sign. With $|\sin p_j|\ge u/4$, and with
+\[
+ I=\sum_{p\in W}I_p,\qquad S=\sum_{p\in W}I_p^2,\qquad k=200+C_T+8C_{\rm tr}+12C_1+12C_1C_3 ,
+\]
+the polynomial of Step 1 reads $\alpha-2xh_NR+x^2\gamma\ge0$, where
+\[
+ R\ge\tfrac12NuS,\qquad\alpha\le3kN^{-1/2},\qquad\gamma\le k\frac{I+S}N+3kN^{-1/2}S .
+\]
+Hence $h_N^2R^2\le\alpha\gamma$. There are at most $u^2N$ momenta in the shell, so $I^2\le u^2NS$. Consider which term of $\gamma$ dominates. If it is $kI/N$, the inequality gives $I^3\le24k^2u^2$. If it is a term with $S$, it gives $I^2\le96k^2N^{-1/2}$. In both cases
+\[
+ I\le3k\,u^{2/3}+10k\,N^{-1/4}.
+\]
+
+\emph{Step 4, sum over shells.} A momentum of the shell lies in the wedge of $j=1$ or of $j=2$. Those with $I_p<4/N$ contribute at most $4u^2$. So the mass of one shell is at most $20k(u^{2/3}+u^2+N^{-1/4})$. Take $u=u_0,u_0/2,u_0/4,\dots$. The geometric sums cost a factor $3$. The smallest nonzero momentum is $2\pi/L$, so at most $3\log(2N)$ shells are not empty. This is the claim with $C_5=3\cdot20k$. The threshold $\Lambda$ is the maximum of those of Lemmas~I.3 and~I.4 and $4$.
+\end{leanproof}
+
+\subsection*{I.6: the pure XY model by reflection positivity}
+
+For a real function $f$ on the torus let $(\mathcal Lf)_x=\sum_{j=1,2}(2f_x-f_{x+e_j}-f_{x-e_j})$. \lean{FH.\allowbreak{}HI.\allowbreak{}lapl}
+
+\renewcommand{\thetheorem}{I.6}\begin{lemma}[Gaussian domination]\label{I.6}
+Let $L\ge4$ be even.
+\begin{enumerate}
+\item[(a)] $H_X$ has a unit ground vector supported on spin configurations with exactly $L^2/2$ sites in $\ket4$.
+\item[(b)] If $\sum_xg_x=0$ and $\mathcal Lf=g$, then for $\alpha=1,2$, as forms,
+\[
+ H_X-\sum_xg_xS^\alpha_x\ \ge\ E_X-\frac12\sum_xg_xf_x .
+\]
+\end{enumerate}
+\lean{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}6}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}HX.\allowbreak{}I\_\allowbreak{}6\_\allowbreak{}proof,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}HH\_\allowbreak{}eq,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}svd,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}polar,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}refl\_\allowbreak{}step,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}tot\_\allowbreak{}eq,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}step,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}cut\_\allowbreak{}edge,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}une\_\allowbreak{}cut,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}gauss\_\allowbreak{}dom,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}half}
+\emph{Form of the field.} Define
+\[
+ H(f)=H_X-\sum_x(\mathcal Lf)_xS^1_x+\tfrac12\sum_x(\mathcal Lf)_xf_x .
+\]
+Summation by parts turns this into a sum over links of
+\[
+ -S^1_xS^1_{x'}-S^2_xS^2_{x'}-(f_x-f_{x'})(S^1_x-S^1_{x'})+\tfrac12(f_x-f_{x'})^2 .
+\]
+Part (b) for $\alpha=1$ is the statement $\mathcal E(f):=\min H(f)\ge E_X$. The case $\alpha=2$ follows by rotating all spins about axis 3.
+
+\emph{Reflection.} Cut the torus into two halves by two parallel seams that pass through links. Every link lies in one half or joins a site to its mirror image. Rotate one half so that the terms across the seams become $-\sum_iA_i\otimes B_i$ plus one-sided terms, with real coefficients. Regard a vector on the two halves as a matrix $C$. By the singular value decomposition $|C|$ and $|C^\dagger|$ are defined with the same norm as $C$. Let $f^-$ and $f^+$ be $f$ with one half replaced by the mirror image of the other. The trace inequality for the cross terms shows that the energy of $|C^\dagger|$ in the field $f^-$ and the energy of $|C|$ in the field $f^+$ have an average that is at most the energy of $C$ in the field $f$. So
+\[
+ \tfrac12\big(\mathcal E(f^-)+\mathcal E(f^+)\big)\le\mathcal E(f).
+\]
+
+\emph{Descent.} Among the finitely many functions with values in the range of $f$, choose those with least $\mathcal E$, and among them one with the fewest links on which it is not constant. Suppose it is not constant on some link. Some pair of seams cuts this link. The numbers $n(\cdot)$ of nonconstant links satisfy $n(f^-)+n(f^+)<2n(f)$, because links across the seams become constant. By the reflection inequality both $f^\pm$ also have least $\mathcal E$, which contradicts the choice. So the minimiser is constant, and there $\mathcal E=E_X$. This proves (b).
+
+\emph{Half filling.} Apply the reflection step to a ground vector of $H_X$ with a definite number of occupied sites. The reflected state $|C^\dagger|$ is again a ground vector. Because of the definite total, $CC^\dagger$ commutes with the number $k$ of occupied sites of one half. The matrix $|C^\dagger|$ commutes with everything that commutes with $CC^\dagger$, so it connects only half configurations with equal $k$. The rotation exchanges $\ket2$ and $\ket4$ on the other half, so there $L^2/2-k$ sites are occupied. The total is $L^2/2$. This is (a).
+\end{leanproof}
+
+\nolean{Because the minimum is taken over a finite set of fields, the proof needs no continuity or coercivity of the energy in the field.}
+
+\subsection*{I.7 and I.8: an infrared inequality for nearly minimal states}
+
+\renewcommand{\thetheorem}{I.7a}\begin{definition}[symmetric states and spin quantities]\label{I.7a}
+A spin state $\sigma$ is \emph{symmetric} if it is invariant under translations and under the eight elements of the square group acting on sites, has nonzero entries only between configurations with equally many sites in $\ket4$, has real entries, and is invariant under exchanging $\ket2$ and $\ket4$ on all sites at once. Its \emph{excess} is $\mathrm{exc}(\sigma)=(\sigma(H_X)-E_X)/N$. For a momentum $q$ and a displacement $y=(y_1,y_2)$ with $y^\perp=(-y_2,y_1)$ put
+\[
+ \gamma(q)=\tfrac12(\cos q_1+\cos q_2),\qquad d(q)=4(1-\gamma(q)),\qquad
+ Z_y(q)=\tfrac12\big(\cos q\cdot y+\cos q\cdot y^\perp\big),
+\]
+\[
+ v(q)=\sum_r\cos(q\cdot r)\,\mathrm{Re}\,\sigma(S^1_0S^1_r),\qquad e_\sigma=-\sigma(H_X)/N,\qquad z_\sigma=\mathrm{Re}\,\sigma(S^3_0S^3_{e_1}) .
+\]
+A \emph{real mode} of momentum $q$ is $\sqrt{2/N}\cos q\cdot x$ or $\sqrt{2/N}\sin q\cdot x$ if $q\ne-q$, and $N^{-1/2}\cos q\cdot x$ if $q=-q$. For a function $f$ let $O_f=\sum_xf_xS^1_x$.
+\lean{FH.\allowbreak{}HI.\allowbreak{}Symm,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}exc,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}gam,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}dq,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Zy,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}perp,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}vq,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}IsMode,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Of,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}7}
+\end{definition}
+
+\renewcommand{\thetheorem}{I.7}\begin{lemma}[identities for symmetric states]\label{I.7}
+Let $L\ge4$ be even and let $\sigma$ be symmetric with excess at most $\delta$. Then
+\begin{enumerate}
+\item $\frac4N\sum_qv(q)=1$ and $\frac4N\sum_q\gamma(q)v(q)=e_\sigma$;
+\item $\sigma(b_q^\dagger b_q)=\frac2Nv(q)$ for every $q$;
+\item for every real mode $f$ of momentum $q$, $\sigma(O_f^2)=v(q)$ and $\sigma([O_f,[H_X,O_f]])=e_\sigma-4z_\sigma\gamma(q)$;
+\item $\frac12-\delta\le e_\sigma\le1$ and $|4z_\sigma|\le e_\sigma+2\delta$;
+\item $2\,\mathrm{Re}\,\sigma(b_0^\dagger b_y)=\frac4N\sum_qZ_y(q)v(q)$ for every $y\ne0$, where the indices $0$ and $y$ are sites.
+\end{enumerate}
+The expectations in (2) and (3) are understood as real parts.
+\lean{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}7}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}HX.\allowbreak{}I\_\allowbreak{}7\_\allowbreak{}proof,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}inv\_\allowbreak{}G,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}exbb,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}ex11,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}ex22,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}mode\_\allowbreak{}corr,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}dbl,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}EX\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}rot\_\allowbreak{}edge,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}pari\_\allowbreak{}e}
+Let $G(r)=\mathrm{Re}\,\sigma(S^1_0S^1_r)$. Since $\sigma$ has entries only at equal occupation, $\sigma(S^2_0S^2_r)=\sigma(S^1_0S^1_r)$. So $\mathrm{Re}\,\sigma(b_0^\dagger b_r)=2G(r)$ for $r\ne0$, while $G(0)=\frac14$ and $\sigma(b_0^\dagger b_0)=\frac12$ by the exchange symmetry. Fourier inversion gives $\sum_q\cos(q\cdot a)v(q)=NG(a)$. With $a=0$, with $a=e_1,e_2$ and $e_\sigma=4G(e_1)$, and with $a=y,y^\perp$, this proves (1), (2) and (5). The square symmetry enters through $G(y)=G(y^\perp)$.
+
+For (3), the autocorrelation of a real mode is $\sum_xf_xf_{x+r}=\cos q\cdot r$. One link term has the double bracket
+\[
+ [O_f,[-S^1_xS^1_{x'}-S^2_xS^2_{x'},O_f]]=(f_x^2+f_{x'}^2)S^2_xS^2_{x'}-2f_xf_{x'}S^3_xS^3_{x'} .
+\]
+Summing over links gives the formula.
+
+For (4), the product state with all spins along axis 1 gives $E_X\le-N/2$, hence $e_\sigma\ge\frac12-\delta$. The bound $e_\sigma\le1$ is $|G|\le\frac14$. Rotate the spins by a quarter turn about axis 1, either all in the same sense or in opposite senses on the two sublattices. This replaces $S^2S^2$ by $\pm S^3S^3$ on every link. So $E_X\le-2N(G(e_1)\pm z_\sigma)$. Since $-E_X/N\le e_\sigma+\delta$, $\pm4z_\sigma\le e_\sigma+2\delta$.
+\end{leanproof}
+
+For a function $G$ of the momentum and a number $s$ put
+\[
+ \mathcal S(G,s)=\frac1N\sum_{q:\,|\gamma(q)|<1}\frac{G(q)\,(1+s\gamma(q))}{\sqrt{1-\gamma(q)^2}} .
+\]
+\lean{FH.\allowbreak{}HI.\allowbreak{}scal}
+
+\renewcommand{\thetheorem}{I.8}\begin{lemma}[infrared inequality]\label{I.8}
+Let $L$ be even, $N\ge10^7$, and let $\sigma$ be symmetric with excess at most $\delta$, $0<\delta\le10^{-26}$. Let $0\le G\le2$ be a function with $G(-q)=G(q)$, $G(0)=0$ and
+\[
+ \frac{10^6\,\delta\,G(q)}{2d(q)}\le10^{-6}\qquad(q\ne0).
+\]
+Let $B\le1$ and $s=\frac12\big(1-4z_\sigma/(e_\sigma+2\delta)\big)$. Then $0\le s\le1$, and
+\[
+ \mathcal S(G,s)\le B\quad\Longrightarrow\quad\frac4N\sum_qG(q)v(q)\le B\sqrt{e_\sigma}+4\cdot10^{-5}.
+\]
+\lean{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}8}
+\end{lemma}
+
+\nolean{For an exact ground state this is the usual infrared bound. A small energy excess per site is far from a small total excess, so the usual argument does not apply. Instead all modes are measured weakly at once. The outcomes are used as fields in Gaussian domination, and the measurement raises the energy only a little.}
+
+\begin{leanproof}{FH.\allowbreak{}HX.\allowbreak{}I\_\allowbreak{}8\_\allowbreak{}proof,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}I\_\allowbreak{}8\_\allowbreak{}core,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}meas,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}disturb,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}field1,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}hf\_\allowbreak{}orth,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}mode\_\allowbreak{}v,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}mode\_\allowbreak{}F,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}sum\_\allowbreak{}dinv,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}gam\_\allowbreak{}sh}
+\emph{Step 1, modes.} Use the orthonormal basis $f_q(x)=N^{-1/2}(\cos q\cdot x+\sin q\cdot x)$, indexed by all momenta. Each $f_q$ satisfies $\mathcal Lf_q=d(q)f_q$ and has the autocorrelation $\cos q\cdot r$. So Lemma~I.7(3) holds for $O_q=O_{f_q}$. The $O_q$ commute. Work in the basis in which all $S^1_x$ are diagonal.
+
+\emph{Step 2, measurement.} Let $J$ be a set of nonzero momenta, $c_q$ real and $\lambda_q>0$. Measure every $O_q$, $q\in J$, with a Gaussian error of variance $1/\lambda_q$, and call the outcome $y_q$. Apply Lemma~I.6(b) to the state after the outcome, with the field $\sum_qc_qy_qf_q$. Here $\frac12\sum gf=\frac12\sum_qc_q^2y_q^2/d(q)$. Now average over the outcomes. The mean of $y_qO_q$ is $\sigma(O_q^2)=v(q)$ and the mean of $y_q^2$ is $v(q)+1/\lambda_q$. Therefore
+\[
+ E_X+\sum_{q\in J}\Big(c_qv(q)-\frac{c_q^2}{2d(q)}\Big(v(q)+\frac1{\lambda_q}\Big)\Big)\le\sigma'(H_X),
+\]
+where $\sigma'$ is the state after the measurement when the outcomes are forgotten. Its matrix elements between configurations $s,s'$ are those of $\sigma$ times $e^{-D(s,s')}$, with $D=\frac18\sum_q\lambda_q(O_q(s)-O_q(s'))^2$.
+
+\emph{Step 3, disturbance.} In this basis the off-diagonal part of $H_X$ flips two neighbouring spins, with entries of size at most $\frac14$. For such a flip $D\le A$ as soon as $\frac1N\sum_{q\in J}\lambda_q\le A$. Expand $e^{-D}$ to first order with quadratic error. The linear term is a double bracket. This gives
+\[
+ \sigma'(H_X)\le\sigma(H_X)+\sum_{q\in J}\frac{\lambda_q}8\big(e_\sigma-4z_\sigma\gamma(q)\big)+\frac{NA^2}4 .
+\]
+
+\emph{Step 4, choice of parameters.} Put $\alpha=10^6\delta$, $c_q=\alpha G(q)$, $J=\{G>0\}$ and
+\[
+ F(q)=e_\sigma-4z_\sigma\gamma(q)+2\delta+10^{-12},\qquad\lambda_q=\frac{2c_q}{\sqrt{d(q)F(q)}} .
+\]
+By Lemma~I.7(4) $F\ge10^{-12}$. Since $\frac1N\sum_{q\ne0}d(q)^{-1/2}\le2$, one may take $A=8\cdot10^6\alpha$. The hypothesis on $G$ bounds $\frac{c_q^2}{2d}v$ by $10^{-6}c_qv$. The two terms with $\lambda_q$ balance, and Steps 2 and 3 combine to
+\[
+ (1-10^{-6})\,\alpha\sum_qGv\le N\delta+\frac\alpha2\sum_{q\in J}\frac{G\sqrt F}{\sqrt d}+16\cdot10^{12}N\alpha^2 .
+\]
+
+\emph{Step 5, the scalar average.} Let $r=-4z_\sigma/(e_\sigma+2\delta)\in[-1,1]$, so $s=\frac12(1+r)$. Then $\sqrt F\le\sqrt{e_\sigma+2\delta}\sqrt{1+r\gamma}+10^{-6}$. By the inequality of means $\sqrt{(1+r\gamma)(1+\gamma)}\le1+s\gamma$. With $d=4(1-\gamma)$ this gives, where $|\gamma|<1$,
+\[
+ \frac{2G\sqrt F}{\sqrt d}\le\sqrt{e_\sigma+2\delta}\;\frac{G(1+s\gamma)}{\sqrt{1-\gamma^2}}+\frac{4\cdot10^{-6}}{\sqrt d}.
+\]
+There is one momentum with $\gamma=-1$, and it adds at most $4$ to the sum. Multiply Step 4 by $4/(N\alpha)$:
+\[
+ (1-10^{-6})\frac4N\sum_qGv\le4\cdot10^{-6}+B\sqrt{e_\sigma+2\delta}+8\cdot10^{-6}+\frac4N+64\cdot10^{12}\alpha .
+\]
+For $\delta\le10^{-26}$ and $N\ge10^7$ all errors together are below $4\cdot10^{-5}$.
+\end{leanproof}
+
+\subsection*{I.9 and I.10: two scalar averages and their certificates}
+
+Put $G_9(q)=\max\{\frac38+\frac58\gamma(q),0\}$ and $G_y(q)=\max\{\frac38+\frac58\gamma(q)-Z_y(q),0\}$. \lean{FH.\allowbreak{}HI.\allowbreak{}G9,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Gy}
+
+\renewcommand{\thetheorem}{I.9}\begin{lemma}\label{I.9}
+For even $L>2\cdot10^{10}+6$ and $0\le s\le1$, $\ \mathcal S(G_9,s)\le0.885$.
+\lean{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}9}
+\end{lemma}
+
+\renewcommand{\thetheorem}{I.10}\begin{lemma}\label{I.10}
+For even $L\ge10^{18}$, $y\ne0$ with $1000|y|_\infty\le L$, and $0\le s\le1$, $\ \mathcal S(G_y,s)\le0.9321$.
+\lean{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}10}
+\end{lemma}
+
+\renewcommand{\thetheorem}{I.a}\begin{lemma}[reduction to moments]\label{I.a}
+Write $\langle F\rangle=\frac1N\sum_qF(q)$ and $u_k=\binom{2k}k4^{-k}$, and let $L$ be even.
+\begin{enumerate}
+\item For $m<L$, $\langle\gamma^m\rangle=u_{m/2}^2$ if $m$ is even, and $0$ if $m$ is odd.
+\item Let $K\ge1$, and suppose $0\le G(q)(1+s\gamma(q))\le M$ for all $q$. If
+\[
+ \sum_{k=0}^Ku_k\big\langle G(1+s\gamma)\gamma^{2k}\big\rangle\le A,\quad\text{then}\quad\mathcal S(G,s)\le A+\frac{13M}{\sqrt K} .
+\]
+\end{enumerate}
+\lean{FH.\allowbreak{}HX.\allowbreak{}av\_\allowbreak{}pow,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}scal\_\allowbreak{}split}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}HX.\allowbreak{}av\_\allowbreak{}pow,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}scal\_\allowbreak{}split,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}av\_\allowbreak{}large}
+(1) The average of $\gamma^m$ is the probability that an $m$-step walk on the torus returns to its start. For $m<L$ the walk cannot wrap around the torus, and the value is the one on $\Z^2$. (2) Expand $(1-\gamma^2)^{-1/2}=\sum_ku_k\gamma^{2k}$. For the terms beyond $K$ use that $\langle\gamma^{2k}\rangle$, taken over $|\gamma|<1$, is at most $\frac{32}{3k}$ for every $k\ge1$, even when the walk wraps, together with the decay of $u_k$ like $k^{-1/2}$.
+\end{leanproof}
+
+\begin{leanproof}{FH.\allowbreak{}HX.\allowbreak{}I\_\allowbreak{}9\_\allowbreak{}proof,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}sum9,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}num9,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}cube\_\allowbreak{}tail,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}ua\_\allowbreak{}ge,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}la\_\allowbreak{}le}
+\emph{Proof of Lemma I.9.} The function $G_9$ is at most the polynomial
+\[
+ P(\gamma)=\tfrac1{128}\big(49+75\gamma+10\gamma^2-10\gamma^3+5\gamma^4-\gamma^5\big)
+\]
+on $[-1,1]$. With $w=\frac12(1-\gamma)$ the two inequalities needed are $(1-\gamma)^5\ge0$ and $(w-1)^2(w^3+2w^2+3w+4)\ge0$. Use Lemma~I.a with $K=10^{10}$ and $M=2$. All powers of $\gamma$ that occur are below $L$, so each average is a combination of the $u_k^2$. The combination is largest at $s=1$. The terms $k\le161$ are summed exactly as described below, and their sum is at most $0.8532$. For the others $u_k^2(2k+1)$ decreases in $k$, which bounds $\sum_{k>161}u_k^3$ by $0.7991^3/18$. The total is
+\[
+ 0.8532+\tfrac{134}{128}\cdot\tfrac{0.7991^3}{18}+26\cdot10^{-5}<0.885 .
+\]
+\end{leanproof}
+
+\begin{leanproof}{FH.\allowbreak{}HX.\allowbreak{}I\_\allowbreak{}10\_\allowbreak{}proof,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}scal\_\allowbreak{}zero,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}scal\_\allowbreak{}one,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}av\_\allowbreak{}ZZ,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}av\_\allowbreak{}Z\_\allowbreak{}nonneg,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}numUr,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}num10r,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}U3\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}hc\_\allowbreak{}nonneg,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}pc\_\allowbreak{}nonneg,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}pc\_\allowbreak{}hc,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}sqrt\_\allowbreak{}up,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}sqrt\_\allowbreak{}low,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}av\_\allowbreak{}wc,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}pe\_\allowbreak{}wc}
+\emph{Proof of Lemma I.10.} $\mathcal S(G_y,s)$ is affine in $s$, so $s=0$ and $s=1$ suffice. Write $Z=Z_y$ and use Lemma~I.a with $K=10^{16}$. The averages $\langle\gamma^aZ\rangle$ are nonnegative, being probabilities of return.
+
+\emph{Case $s=0$.} With $w=\frac38+\frac58\gamma-Z$, $\max(w,0)\le(w+0.7)^2/2.8$. Expand the square. The terms linear in $Z$ are negative and are dropped. The term $k=0$ uses $\langle Z^2\rangle=\frac14$ and is at most $0.53691$. For $k\ge1$ use $Z^2\le1$, which gives at most $0.9095\,u_k^3$. Exact summation gives $\sum_{k\le161}u_k^3\le1.366$, and the tail is at most $0.028349$. So the sum over $k\ge1$ of $u_k^3$ is at most $0.394349$, and
+\[
+ 0.53691+0.9095\cdot0.394349+26\cdot10^{-8}<0.9321 .
+\]
+
+\emph{Case $s=1$.} There is an explicit polynomial $h(\gamma,Z)$ with rational coefficients, of degree $8$ in $\gamma$ and $16$ in $Z$, such that for $-1<\gamma\le1$ and $-1\le Z\le1$
+\[
+ h\ge0,\qquad(1-\gamma)h+(1-Z)-\tfrac58(1-\gamma)\ge0 .
+\]
+The two inequalities say exactly that
+\[
+ G_y\le(1-Z)+(1-\gamma)\big(h-\tfrac58\big).
+\]
+Multiply by $(1+\gamma)(1-\gamma^2)^{-1/2}$. The factor $(1-\gamma)(1+\gamma)(1-\gamma^2)^{-1/2}$ is $\sqrt{1-\gamma^2}$. So
+\[
+ \mathcal S(G_y,1)\le\mathcal S(1-Z,1)+\big\langle h\sqrt{1-\gamma^2}\big\rangle-\tfrac58\big\langle\sqrt{1-\gamma^2}\big\rangle .
+\]
+In the first term the expansion gives $\sum_{k\le K}u_k^3$ minus $\sum_ku_k\langle\gamma^{2k}(1+\gamma)Z\rangle$, and only the part $k\le8$ of the subtracted sum is kept. Call it $A_1$. In the second term $\sqrt{1-t}$ is bounded above by an explicit polynomial $T(t)$ of degree $8$. In the third it is bounded below by $(1-t)\sum_{k\le161}u_kt^k$. The numbers are as follows.
+\begin{itemize}
+\item $\sum_{k\le161}u_k^3$ minus $\frac58$ times the average of the lower bound for the root is at most $0.83873$.
+\item $\langle h\,T(\gamma^2)\rangle-A_1\le0.06491$ for every $y\ne0$ with $1000|y|_\infty\le L$.
+\item The tail $\sum_{k>161}u_k^3$ is at most $0.028349$, and the terms beyond $K$ at most $10^{-6}$.
+\end{itemize}
+The total is $0.83873+0.06491+0.028349+10^{-6}=0.93199<0.9321$.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{I.b}\begin{lemma}[what the numerical certificates state]\label{I.b}
+The numerical facts used above are of three kinds.
+\begin{enumerate}
+\item \emph{Sums of the $u_k$.} With $u_k$ replaced by integer bounds on a fixed mesh, the sums over $k\le161$ become inequalities between integers.
+\item \emph{Positivity on the square.} Let $P(\gamma,Z)$ be a polynomial with integer coefficients, all of whose coefficient lists have the same length, with at most $12$ powers of $\gamma$ and coefficients below an explicit bound. If a Boolean test $\mathrm{ck}$, evaluated on $P$ and on a finite binary tree of subdivisions of the square, returns true, then $P(\gamma,Z)\ge0$ for $-1<\gamma\le1$, $-1\le Z\le1$. The test returns true for $2^{24}h$ and for $8\cdot2^{24}$ times the second polynomial of the proof of Lemma~I.10.
+\item \emph{Averages for all displacements.} For $a\le24$, $b\le16$, every $L\ge1000$ and $1000|y|_\infty\le L$,
+\[
+ \langle\gamma^aZ_y^b\rangle=4^{-a-b}\sum_{p,q}n_b(p,q)\,n_a(py_1-qy_2,\,py_2+qy_1),
+\]
+where $n_a(X)$ is the number of $a$-step nearest neighbour walks from $0$ to $X$ in $\Z^2$, given by a product of two binomial coefficients. If $|y_1|+|y_2|>24$, only $p=q=0$ contributes to the average of the polynomial in the second item of the proof, and the value does not depend on $y$.
+\end{enumerate}
+\lean{FH.\allowbreak{}HX.\allowbreak{}ck\_\allowbreak{}sound,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}hc\_\allowbreak{}ck,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}pc\_\allowbreak{}ck,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}num9,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}num10,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}numU,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}av\_\allowbreak{}mom,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}tt\_\allowbreak{}far,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}tt\_\allowbreak{}le}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}HX.\allowbreak{}ck\_\allowbreak{}sound,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}ck\_\allowbreak{}box,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}ck,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}tl2,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}lf\_\allowbreak{}sound,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}dg\_\allowbreak{}sound,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}av\_\allowbreak{}mom,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}cnt\_\allowbreak{}zero,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}disp\_\allowbreak{}sq,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}tt\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}rows,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}av\_\allowbreak{}wc}
+(2) On one box of the subdivision, substitute variables that map the box to the positive quadrant. This is the Bernstein form of $P$ on the box. If all its coefficients are nonnegative, $P\ge0$ there. All coefficients are packed into one integer, as the coefficients of its expansion in powers of $2^{400}$. The size bound on $P$ guarantees that each of them is below $2^{399}$ in absolute value. The test asks that this integer is nonnegative and that all its digits in base $2^{400}$ are at most $2^{399}$. A negative coefficient would give a digit above $2^{399}$ at the lowest place where one occurs. So, starting from the lowest digit, each coefficient equals its digit and is nonnegative. The boxes of the tree are half open and cover $-1<\gamma\le1$, $-1<Z\le1$. The side $Z=-1$ follows by continuity.
+
+(3) Expand $\gamma^a$ and $Z_y^b$ as sums of characters. A term survives only if the total displacement of $a$ unit steps and $b$ steps $\pm y,\pm y^\perp$ vanishes modulo $L$. The conditions on $L$ exclude wrapping. By
+\[
+ (p^2+q^2)\,|y|_2^2\le\big(|py_1-qy_2|+|py_2+qy_1|\big)^2
+\]
+only few $(p,q)$ contribute when $y$ is long, and none except $0$ when $|y_1|+|y_2|>24$. A quarter turn and a sign change reduce $y$ to nonnegative coordinates. The finitely many remaining $y$ are evaluated one row at a time, for $\max(y_1,y_2)=1,\dots,24$. The largest value obtained is at most $0.06491$.
+\end{leanproof}
+
+\nolean{The polynomial $h$ was found outside Lean by linear programming. This search is not trusted and does not enter the proof. What enters is the list of coefficients, the tree, and the evaluation of the Boolean tests by the Lean kernel itself. No compiled code is trusted for these evaluations.}
+
+\subsection*{I.11 and I.12: mass near zero and a pointwise bound}
+
+\renewcommand{\thetheorem}{I.11}\begin{lemma}[seed]\label{I.11}
+Let $L\ge10^{11}$ be even, $0<u_0\le10^{-13}$, and let $\sigma$ be symmetric with excess at most $u_0^3$. Then
+\[
+ M_{u_0}(\sigma)=\sum_{|q|_\infty\le u_0}\sigma(b_q^\dagger b_q)\ge0.0305 .
+\]
+\lean{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}11}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}11\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}dq\_\allowbreak{}disk,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}mass\_\allowbreak{}vq,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}scal\_\allowbreak{}mono,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}square\_\allowbreak{}step}
+Let $\delta=u_0^3$. Let $G=G_9$ for $|q|_\infty>u_0$ and $G=0$ in the disk. Off the disk $d(q)\ge u_0^2/4$, so the condition of Lemma~I.8 holds because $10^6u_0^3$ is small compared with $10^{-6}u_0^2$. Removing the disk only lowers $\mathcal S$. By Lemma~I.9 and Lemma~I.8 with $B=0.885$,
+\[
+ \frac4N\sum_{|q|_\infty>u_0}G_9v\le0.885\sqrt{e_\sigma}+4\cdot10^{-5}.
+\]
+By Lemma~I.7(1), $\frac4N\sum_q(\frac38+\frac58\gamma)v=\frac38+\frac58e_\sigma$. The function $\frac38+\frac58\gamma$ is at most $1$ in the disk and at most $G_9$ outside. By Lemma~I.7(2) the disk contributes at most $2M_{u_0}(\sigma)$. Completing the square in $\sqrt{e_\sigma}$,
+\[
+ 2M_{u_0}(\sigma)\ge\tfrac38+\tfrac58e_\sigma-0.885\sqrt{e_\sigma}-4\cdot10^{-5}\ge\tfrac38-\frac{0.885^2}{5/2}-4\cdot10^{-5}>0.0616 .
+\]
+\end{leanproof}
+
+\renewcommand{\thetheorem}{I.12}\begin{lemma}[pointwise bound]\label{I.12}
+Let $L\ge10^{18}$ be even, let $\sigma$ be symmetric with excess at most $\delta$, and let $y\ne0$ with $1000|y|_\infty\le L$.
+\begin{enumerate}
+\item[(a)] If $0<\delta\le10^{-26}$ and $|y|_\infty\le10^{-6}/\sqrt\delta$, then $\mathrm{Re}\,\sigma(b_0^\dagger b_y)\ge0.0137$.
+\item[(b)] If $0<u_0\le10^{-13}$ and $\delta\le u_0^3$, then $\mathrm{Re}\,\sigma(b_0^\dagger b_y)\ge0.0137-2M^\circ_{u_0}(\sigma)$.
+\end{enumerate}
+\lean{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}12}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}12\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}Gy\_\allowbreak{}range,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}one\_\allowbreak{}sub\_\allowbreak{}Zy,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}dq\_\allowbreak{}quarter,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}dq\_\allowbreak{}disk,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}square\_\allowbreak{}step}
+By Lemma~I.7(1),(5) and $\frac38+\frac58\gamma-Z_y\le G_y$,
+\[
+ 2\,\mathrm{Re}\,\sigma(b_0^\dagger b_y)\ge\tfrac38+\tfrac58e_\sigma-\frac4N\sum_qG_y(q)v(q).
+\]
+Also $0\le G_y\le2$, $G_y\le1-Z_y$ and $G_y(0)=0$.
+
+(a) Let $R=|y|_\infty$. Then $1-Z_y(q)\le\frac12R^2(q_1^2+q_2^2)\le2R^2d(q)$. So the condition of Lemma~I.8 holds, since $\delta R^2\le10^{-12}$. With Lemma~I.10 and $B=0.9321$,
+\[
+ 2\,\mathrm{Re}\,\sigma(b_0^\dagger b_y)\ge\tfrac38-\frac{0.9321^2}{5/2}-4\cdot10^{-5}>0.0274 .
+\]
+
+(b) Apply Lemma~I.8 with excess bound $u_0^3$ to the function equal to $G_y$ for $|q|_\infty>u_0$ and $0$ in the disk. The omitted part is at most $\frac4N\sum2v=4M^\circ_{u_0}(\sigma)$ over $0<|q|_\infty\le u_0$.
+\end{leanproof}
+
+\nolean{Only part (a) is used for the final theorem.}
+
+\subsection*{I.13 and I.14: symmetrisation and readout}
+
+\renewcommand{\thetheorem}{I.13}\begin{lemma}[symmetrisation]\label{I.13}
+Let Lemma~I.3 hold with $(C_3,\eps_3)$, and let $C=3C_3$. For $0<\eps<\eps_3$ there is $\Lambda$ such that for even $L\ge\Lambda$, $|\mu|\le1$ and the trial bound at $(\eps,\mu,L)$ the following holds. Let $\sigma$ be the average of $\widetilde\rho^{\rm\,fill}$ over translations, the square group, rotations about axis 3, complex conjugation and the exchange of $\ket2$ and $\ket4$. Then
+\begin{enumerate}
+\item $\sigma$ is symmetric with excess at most $C\eps$;
+\item for every $u>0$ the three numbers $M_u$, $M^\circ_u$ and $M_0$ differ between $\sigma$ and $\widetilde\rho$ by at most $C\eps^3$ each;
+\item for every $y\ne0$, $\mathrm{Re}\,\sigma(b_0^\dagger b_y)=\frac18\sum_{\mathsf g}\mathrm{Re}\,\widetilde\rho(b_0^\dagger b_{\mathsf gy})$, summed over the eight elements of the square group.
+\end{enumerate}
+\lean{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}13,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}avgS}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}HX13.\allowbreak{}I\_\allowbreak{}13\_\allowbreak{}proof,\allowbreak{}FH.\allowbreak{}HX13.\allowbreak{}r3\_\allowbreak{}symm,\allowbreak{}FH.\allowbreak{}HX13.\allowbreak{}r3\_\allowbreak{}T,\allowbreak{}FH.\allowbreak{}HX13.\allowbreak{}T2\_\allowbreak{}flp,\allowbreak{}FH.\allowbreak{}HX13.\allowbreak{}mass\_\allowbreak{}avg,\allowbreak{}FH.\allowbreak{}HX13.\allowbreak{}en\_\allowbreak{}avg,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}hcov\_\allowbreak{}proof}
+$\widetilde\rho$ is translation invariant, so by Lemma~I.2 $\widetilde\rho^{\rm\,fill}(b_x^\dagger b_{x'})=c(x'-x)$ for some function $c$. The exchange of $\ket2$ and $\ket4$ replaces $b_x$ by $b_x^\dagger$. For $x\ne x'$ the operators commute, so this together with conjugation leaves the real part of $c$ unchanged. For $x=x'$ it replaces $c(0)$ by $1-c(0)$. So the two-point function of $\sigma$ is $\frac12$ at displacement $0$, and the square-group average of $\mathrm{Re}\,c$ elsewhere. This is (3).
+
+$H_X$ involves only $x\ne x'$ and is invariant, so the energy does not change, and Lemma~I.3 gives (1). A mass over a set of momenta that is invariant under the square group changes only through the value at displacement $0$, hence by at most $|\frac12-c(0)|$, for all such sets at once. By Lemma~I.2(3), $\widetilde\rho(Q)=N/2$ and Lemma~I.3, $|\frac12-c(0)|\le3\bar q\le3C_3\eps^3$. This is (2).
+\end{leanproof}
+
+Let $D_x$ be the pair operator of Theorem~0.1. For a state $\rho_L$ write
+\[
+ \mathrm{ord}(\rho_L)=\frac1{N^2}\,\rho_L\Big(\Big|\sum_xD_x\Big|^2\Big),\qquad\mathrm{corr}(\rho_L;y)=\mathrm{Re}\,\rho_L(D_0^\dagger D_y).
+\]
+\lean{FH.\allowbreak{}HI.\allowbreak{}Dt,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}ord1,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}corr}
+
+\renewcommand{\thetheorem}{I.14}\begin{lemma}[readout]\label{I.14}
+There is $C_0\ge0$ depending only on the local data such that the following holds. Let Lemma~I.3 hold with $(C_3,\eps_3)$, and put $C=C_0+200C_3$. For $0<\eps<\min(\eps_3,1)$ there is $\Lambda$ such that for even $L\ge\Lambda$, $|\mu|\le1$ and the trial bound at $(\eps,\mu,L)$:
+\begin{enumerate}
+\item $U\rho_LU^\dagger=\widetilde\rho$, the normalised projection onto $\mathcal G$;
+\item $|\rho_L(D_0^\dagger D_y)-d_*^2\,\widetilde\rho(b_0^\dagger b_y)|\le C\eps$ for every $y\ne0$;
+\item $\mathrm{corr}(\rho_L;0)\ge\frac12d_*^2-C\eps$;
+\item $\mathrm{ord}(\rho_L)\ge d_*^2M_0(\widetilde\rho)-C\eps-64/N$;
+\item $\rho_L(D_0^\dagger D_{\mathsf gy})=\rho_L(D_0^\dagger D_y)$ for every $y$ and every $\mathsf g$ in the square group.
+\end{enumerate}
+\lean{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}14}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}HX13.\allowbreak{}I\_\allowbreak{}14\_\allowbreak{}proof,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}rhoT\_\allowbreak{}of\_\allowbreak{}rhoL,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}rot\_\allowbreak{}D,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Dop\_\allowbreak{}le,\allowbreak{}FH.\allowbreak{}HX13.\allowbreak{}pDp,\allowbreak{}FH.\allowbreak{}HX13.\allowbreak{}ex\_\allowbreak{}Mq,\allowbreak{}FH.\allowbreak{}HX13.\allowbreak{}two\_\allowbreak{}site,\allowbreak{}FH.\allowbreak{}HX13.\allowbreak{}one\_\allowbreak{}site,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}rhoL\_\allowbreak{}square}
+(1) $H_\mu$ differs from a positive multiple of $UH^{\rm el}U^\dagger$ by functions of $Q$, and $Q$ is constant on the sector. The rotation conserves both spin numbers. So $U$ maps the lowest eigenspace of $H^{\rm el}$ in the sector onto $\mathcal G$, for every $\mu$.
+
+(2) \emph{Rotation.} The generators of $U$ are local with bounded incident norms, so $\|UD_xU^\dagger-D_x\|\le C\eps$ uniformly in $x$ and $L$, while $\|D_x\|\le8$. So it suffices to study $\widetilde\rho(D_0^\dagger D_y)$. \emph{Projection.} On one plaquette $p_xD_xp_x=d_*b_x$. For distinct sites, insert $1=p+q$ on both sides of each $D$. All terms except $d_*^2b_0^\dagger b_y$ contain a factor $q_0$ or $q_y$ which can be moved to the outside, since $q_x$ is even and the sites differ. By the weighted Cauchy inequality with weight $\eps$, a bounded operator times $q$ has expectation at most a constant times $\eps+\bar q/\eps$. By Lemma~I.3 $\bar q\le C_3\eps^3$, which is more than enough.
+
+(3) At one site $D^\dagger D=(pDp)^\dagger pDp+(qDp)^\dagger qDp+q\,D^\dagger D+p\,D^\dagger D\,q$, and the second term is nonnegative and is dropped. The terms with an outer $q$ are estimated as before. This gives $\mathrm{Re}\,\rho_L(D_0^\dagger D_0)\ge d_*^2\widetilde\rho(b_0^\dagger b_0)-C\eps$ with site index $0$, and $\widetilde\rho(b_0^\dagger b_0)\ge\frac12-3\bar q$ by Lemma~I.2(3).
+
+(4) Expand $\mathrm{ord}(\rho_L)=\frac1{N^2}\sum_{x,y}\mathrm{Re}\,\rho_L(D_x^\dagger D_y)$. The estimate in (2) holds for every pair $x\ne y$. Drop the $N$ nonnegative terms with $x=y$, use this estimate for the others, and restore the terms $x=y$ of $\frac1{N^2}\sum_{x,y}\mathrm{Re}\,\widetilde\rho(b_x^\dagger b_y)=M_0(\widetilde\rho)$. The last step costs at most $d_*^2/N\le64/N$.
+
+(5) The hopping between plaquettes is the same on every link and symmetric in the internal labels. So permuting the plaquettes by an element of the square group is a symmetry of $H^{\rm el}$. It preserves the sector, hence the whole ground space, and maps $D_x$ to $D_{\mathsf gx}$.
+\end{leanproof}
+
+\subsection*{I.15: large displacements}
+
+\renewcommand{\thetheorem}{I.15}\begin{lemma}[correlations at large distance equal the zero mode]\label{I.15}
+Let $L_k\to\infty$ be a sequence of even numbers, let $\sigma_k$ be translation invariant spin states on the tori of side $L_k$ with $\mathrm{exc}(\sigma_k)\to0$, and suppose that for every $\eta>0$ there is $u>0$ with $M^\circ_u(\sigma_k)\le\eta$ for all large $k$. Let $y_k$ be sites with $|y_k|_\infty\to\infty$. Then
+\[
+ \sigma_k(b_0^\dagger b_{y_k})-M_0(\sigma_k)\to0 .
+\]
+\lean{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}15}
+\end{lemma}
+
+\nolean{There is no relation between $y_k$ and $L_k$, so half periods are included. The proof looks at the neighbourhood of $y_k$ and at the neighbourhood of $0$ as two systems that do not interact directly. It shows that moving the operator near $0$ by one step does not change the correlation. The correlation then equals its average over a large block, and the average sees only the zero mode.}
+
+\begin{leanproof}{FH.\allowbreak{}HX.\allowbreak{}I\_\allowbreak{}15\_\allowbreak{}proof,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Hyp,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}HS,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}fv,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}comb,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}packing,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}flow,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}pos\_\allowbreak{}pre,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Y3a,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Y3b,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Y5\_\allowbreak{}pre,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Y5,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Ap.\allowbreak{}all,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Orb.\allowbreak{}vk\_\allowbreak{}der,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}Orb.\allowbreak{}vk\_\allowbreak{}zero,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}orbit\_\allowbreak{}zero,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}far\_\allowbreak{}zero,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}nbr,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}cz\_\allowbreak{}all,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}four,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}geo,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}step6}
+It is enough to prove the limit along every ultrafilter on the index set. Fix one, write $\lim$ for the limit along it, and let $\mathsf DX=[H_X,X]$ on each torus.
+
+\emph{Step 1, positivity.} Consider sequences $X_k$ of operators with bounded norms, supported within a fixed distance of $y_k$. Then
+\[
+ \lim\sigma_k(\mathsf DX_k)=0,\qquad\lim\mathrm{Re}\,\sigma_k(X_k^\dagger\mathsf DX_k)\ge0 .
+\]
+To see this, place many translates of the support of $X_k$ on the torus so that no link meets two of them. Their number is at least a fixed fraction of $N$. Apply at each of them a channel close to the identity, built from $rX_k$ and $(1-r^2X_k^\dagger X_k)^{1/2}$. The new energy is at least $E_X$. By translation invariance the energy change per channel is at least $-C\,\mathrm{exc}(\sigma_k)$, with $C$ depending only on the size of the support. Expand in $r$ to second order, let $k$ go to its limit, and then let $r\to0$. This gives a quadratic form that is nonnegative for every $X$. Polarisation with the identity gives the first statement, and the first statement simplifies the form to the second.
+
+\emph{Step 2, a measurement near $y_k$ acting on a far link.} Let $e_k=(x_k,x_k')$ be links whose distance from $y_k$ exceeds every fixed bound along the ultrafilter. Let $\alpha\in\{1,2\}$, $A_k=S^\alpha_{x_k}-S^\alpha_{x_k'}$, and let $O_k$ be Hermitian, bounded and supported near $y_k$. Then
+\[
+ \big(\lim\mathrm{Re}\,\sigma_k(A_kO_k)\big)^2\le\tfrac12\lim\mathrm{Re}\,\sigma_k(O_k\mathsf DO_k).
+\]
+Here each of the separated translates carries a measurement with the two operators $(\frac{1\pm rO_k}2)^{1/2}$. The outcome $\pm1$ sets the sign of a field $\pm\lambda A_k$ on the far link of the same translate. The field is the divergence of a flow on links, and Lemma~I.6(b) shows that it costs at most $\frac12\lambda^2$ per translate. The measurement costs $\frac{r^2}4\sigma_k(O_k\mathsf DO_k)-\frac{r^2}8\sigma_k(\mathsf D(O_k^2))$ to leading order, and the second term vanishes in the limit by Step~1. On the other side the correlation with the outcome gains $\lambda r\sigma_k(A_kO_k)$. Optimise over $\lambda$.
+
+\emph{Step 3, a Hilbert space.} Let $\mathcal H$ be the completion of the space of bounded sequences $X=(X_k)$ of operators under the form $\ip XY=\lim\sigma_k(X_k^\dagger Y_k)$. Let $B_k$ be $S^1$ or $S^2$ at $y_k$. Let $\mathsf b(t)$ and $\mathsf d(t)$ be the elements of $\mathcal H$ given by $e^{itH_X}B_ke^{-itH_X}$ and its commutator with $H_X$ on the left. Then $\mathsf b$ is norm bounded and differentiable with $\mathsf b'=i\mathsf d$, uniformly in $k$. For short times the Taylor series approximates $e^{itH_X}B_ke^{-itH_X}$ by operators supported near $y_k$, uniformly in $k$ and together with the commutator. Iterating gives this for all $t$. So by continuity the inequalities of Steps 1 and 2 hold for all pairs in closed subspaces that contain every $(\mathsf b(t),\mathsf d(t))$, and also their integrals over $t$.
+
+\emph{Step 4, no negative frequencies.} For $s>0$ put
+\[
+ \mathsf v_s=\int_\R\frac{\mathsf b(st)}{(t+i)^4}\,dt .
+\]
+Integration by parts shows that the derivative of $s^{-3}\mathsf v_s$ is $s^{-3}$ times the same integral with $\mathsf d$ in place of $\mathsf b$. By Step 1, applied to the integrals, $s^{-6}\|\mathsf v_s\|^2$ is nondecreasing in $s$. But $\|\mathsf v_s\|$ is bounded, so $s^{-6}\|\mathsf v_s\|^2$ tends to $0$ as $s\to\infty$. Hence $\mathsf v_s=0$ for every $s>0$.
+
+\emph{Step 5, the far link decouples.} Let $\mathsf a\in\mathcal H$ be given by $A_k$. Since $A_k$ is far from the support of the approximants of $\mathsf b(t)$, it commutes with them, and $\ip{\mathsf a}{\mathsf b(t)}$ is real. Let $w(t)=(3-t^2)(1+t^2)^{-3}$. Then
+\[
+ \frac d{dt}\big(t\,w(t)\big)=3\,\mathrm{Re}\,(t+i)^{-4},\qquad\int_\R w>0 .
+\]
+Put $\mathsf b_s=\int w(t)\mathsf b(st)\,dt$ and $\phi(s)=\ip{\mathsf a}{\mathsf b_s}$. By the first identity, Step 4 and reality, $\phi'(s)=0$ for $s>0$. By Step 2, $\phi(s)^2\le\frac12\,\mathrm{Re}\ip{\mathsf b_s}{\mathsf d_s}$, where $\mathsf d_s$ is the same average of $\mathsf d$. Integration by parts gives $\|\mathsf d_s\|\le C/s$. So $\phi(s)\to0$ as $s\to\infty$ and therefore $\phi=0$. As $s\to0$, $\phi(s)\to\ip{\mathsf a}{\mathsf b(0)}\int w$. Hence
+\[
+ \lim\sigma_k(A_kB_k)=0 .
+\]
+
+\emph{Step 6, block average.} Apply Step 5 to links near the origin. This is allowed because $|y_k|_\infty\to\infty$. Combining $\alpha=1,2$, $\sigma_k(b_x^\dagger b_{y_k})$ and $\sigma_k(b_{x'}^\dagger b_{y_k})$ have the same limit for neighbouring sites $x,x'$ at fixed distance from $0$, hence for all $x\in\{0,\dots,\ell-1\}^2$ with $\ell$ fixed. On the other hand translation invariance gives
+\[
+ \sigma_k(b_x^\dagger b_y)=\sum_p\sigma_k(b_p^\dagger b_p)\,e^{ip\cdot(y-x)},\qquad\sum_p\sigma_k(b_p^\dagger b_p)\le1 .
+\]
+Average over the block. The geometric sums are at most $4/(\ell|p|_\infty)$ in modulus and at most $1$. So for every $u>0$
+\[
+ \Big|\frac1{\ell^2}\sum_{x\in\{0,\dots,\ell-1\}^2}\sigma_k(b_x^\dagger b_{y_k})-M_0(\sigma_k)\Big|\le\frac4{\ell u}+M^\circ_u(\sigma_k).
+\]
+Given $\eta$, choose $u$ by the hypothesis, then $\ell$ large, and then let $k$ go to its limit.
+\end{leanproof}
+
+\nolean{Step 4 uses only the sign of the quadratic form and the boundedness of the orbit. It replaces the construction of a self-adjoint generator and its spectral measure. The argument is not quantitative: it gives no rate at which the difference tends to zero.}
+
+\subsection*{I.16: order at every displacement}
+
+\renewcommand{\thetheorem}{I.16}\begin{theorem}\label{I.16}
+Let the local data be those of Lemma~A.1, and suppose the input hypothesis of Definition~I.0c holds with constants $C_T\ge0$, $C_{\rm tr}\ge0$, $c>0$, $C_\beta$ and $\eps_H>0$.
+
+\emph{First part.} There is $\eps_*>0$ such that for every $0<\eps<\eps_*$:
+\begin{enumerate}
+\item for every $a<0.21$ there is $\Lambda$ such that $\mathrm{ord}(\rho_L)\ge a$ for every even $L\ge\Lambda$;
+\item for every $a<0.09$ there is $\Lambda$ such that $\mathrm{corr}(\rho_L;y)\ge a$ for every even $L\ge\Lambda$ and every $y\in\Z_L^2$.
+\end{enumerate}
+
+\emph{Second part.} There are an integer $R\ge0$ and $\eps_{**}>0$ such that for every $0<\eps<\eps_{**}$ and every $a<0.21$ there is $\Lambda$ such that $\mathrm{corr}(\rho_L;y)\ge a$ for every even $L\ge\Lambda$ and every $y$ with $|y|_\infty\ge R$.
+\lean{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}16,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}I\_\allowbreak{}16\_\allowbreak{}of\textquotesingle{},\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}16\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}R3G.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1\_\allowbreak{}of\_\allowbreak{}assumed}
+\end{theorem}
+
+In the second part $R$ is chosen before $\eps$. It depends only on the local data and on the constants of the input, not on $\eps$, $a$ or $L$. The threshold $\Lambda$ depends on $\eps$ and $a$ but not on $y$. \lean{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}16}
+
+\nolean{The second part is an extra conclusion. It is not contained in Theorem 0.1, and the final theorem does not state it.}
+
+\nolean{In the next lemma $\eps_0$ is a new threshold for $\eps$, not the parameter $\eps_0$ of Definition~J.b, and $\Lambda$ is a size, not the edge charge.}
+
+\renewcommand{\thetheorem}{I.c}\begin{lemma}[all estimates at one size]\label{I.c}
+Under the hypotheses of Theorem~I.16 there are $C>0$ and $\eps_0>0$ such that for $0<\eps<\eps_0$ and $\theta>0$ there is $\Lambda$ with the following property. For every even $L\ge\Lambda$ there are spin states $\sigma^0$ and $\sigma$, and $M=M_0(\sigma^0)$, such that
+\begin{enumerate}
+\item $|\mathrm{corr}(\rho_L;y)-d_*^2\,\mathrm{Re}\,\sigma^0(b_0^\dagger b_y)|\le C\eps$ for $y\ne0$, and $\mathrm{corr}(\rho_L;0)\ge\frac12d_*^2-C\eps$;
+\item $\mathrm{ord}(\rho_L)\ge d_*^2M-C\eps-\theta$, and $\mathrm{corr}(\rho_L;\cdot)$ is invariant under the square group;
+\item $\sigma^0$ is translation invariant with excess at most $C\eps$, and $M^\circ_u(\sigma^0)\le C(u^{2/3}+u^2)+\theta$ for $0<u\le\frac12$;
+\item $M\ge0.0305-C\eps^3-C(u^{2/3}+u^2)-\theta$ whenever $0<u\le10^{-13}$ and $C\eps\le u^3$;
+\item $\sigma$ is symmetric with excess at most $C\eps$, and for $y\ne0$ $\mathrm{Re}\,\sigma(b_0^\dagger b_y)$ is the average of $\mathrm{Re}\,\sigma^0(b_0^\dagger b_{\mathsf gy})$ over the square group.
+\end{enumerate}
+\lean{FH.\allowbreak{}HI.\allowbreak{}Bundle,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}bundle}
+\end{lemma}
+
+\begin{leanproof}{FH.\allowbreak{}HI.\allowbreak{}bundle,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}disk\_\allowbreak{}split,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}tail\_\allowbreak{}tendsto}
+Take the slope $\mu$ from the input hypothesis, $\sigma^0=\widetilde\rho^{\rm\,fill}$, and $\sigma$ the average of Lemma~I.13. Items (1) and (2) are Lemma~I.14 together with Lemma~I.2(2). Item (3) is Lemma~I.3 and Lemma~I.5. For (4) the excess of $\sigma$ is at most $C\eps\le u^3$, so Lemma~I.11 gives $M_u(\sigma)\ge0.0305$. By Lemma~I.13(2) this holds for $\widetilde\rho$ up to $C\eps^3$. Subtract $M^\circ_u(\widetilde\rho)$, which Lemma~I.5 bounds. Item (5) is Lemma~I.13. The constant $C$ is one plus the sum of the constants of the lemmas used. The terms $64/N$ and $CN^{-1/4}\log(2N)$ are below $\theta$ once $L$ is large. This is the only role of $\theta$.
+\end{leanproof}
+
+\begin{leanproof}{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}16\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}err\_\allowbreak{}tendsto,\allowbreak{}FH.\allowbreak{}HI.\allowbreak{}root\_\allowbreak{}tendsto,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}I\_\allowbreak{}16\_\allowbreak{}of\textquotesingle{}}
+\emph{Proof of Theorem I.16.} Since $d_*>2.71$, $d_*^2>7.344$. Let $C$ be the constant of Lemma~I.c.
+
+\emph{The zero mode.} In Lemma~I.c(4) take $u=(C\eps)^{1/3}$. For $\eps$ below a threshold, $u\le10^{-13}$ and $C\eps^3+C(u^{2/3}+u^2)<10^{-4}$. Hence
+\[
+ M\ge0.0305-0.0001-\theta .
+\]
+
+\emph{Part 1.} Take $\theta=10^{-4}$. Then $M\ge0.0303$. For $C\eps<10^{-4}$
+\[
+ \mathrm{ord}(\rho_L)\ge7.344\cdot0.0303-2\cdot10^{-4}>0.222>0.21 .
+\]
+
+\emph{Large displacements.} Claim: there are $R$ and $\eps_R>0$ such that for $0<\eps<\eps_R$, all large even $L$ and all $|y|_\infty\ge R$, $\mathrm{corr}(\rho_L;y)\ge0.21$. Suppose not. Then for every $k$ there is $0<\eps_k<\frac1{k+1}$ such that violations with $|y|_\infty\ge k$ occur at arbitrarily large even $L$. Choose such an $L_k\ge k$ that also exceeds the threshold of Lemma~I.c for $\eps_k$ and $\theta_k=\frac1{k+1}$, and a violating $y_k$. By Lemma~I.c(3) the states $\sigma^0_k$ have excess at most $C\eps_k\to0$, and
+\[
+ M^\circ_u(\sigma^0_k)\le C(u^{2/3}+u^2)+\theta_k .
+\]
+Here it matters that $C$ does not depend on $\eps$. So all hypotheses of Lemma~I.15 hold. For large $k$, $\mathrm{Re}\,\sigma^0_k(b_0^\dagger b_{y_k})\ge M_0(\sigma^0_k)-10^{-4}\ge0.0302$, and by Lemma~I.c(1)
+\[
+ \mathrm{corr}(\rho_{L_k};y_k)\ge7.344\cdot0.0302-0.001>0.22 .
+\]
+This contradicts the choice of $y_k$. The claim proves the second part of the theorem, with $\eps_{**}=\eps_R$.
+
+\emph{Bounded displacements.} Now $R$ is a fixed number. Let $\eps$ be so small that also $C\eps(R+1)^2<10^{-26}$. Let $y\ne0$ with $|y|_\infty<R$, and $L\ge10^{18}+1000R$. Apply Lemma~I.12(a) to $\sigma$ with $\delta=C\eps$. Its condition $|y|_\infty\le10^{-6}/\sqrt\delta$ holds. So the average over the square group of $\mathrm{Re}\,\sigma^0(b_0^\dagger b_{\mathsf gy})$ is at least $0.0137$. By Lemma~I.c(1) and the invariance in (2), $d_*^2$ times each of the eight terms is at most $\mathrm{corr}(\rho_L;y)+C\eps$. Averaging,
+\[
+ \mathrm{corr}(\rho_L;y)\ge7.344\cdot0.0137-C\eps>0.1006-10^{-4}>0.09 .
+\]
+
+\emph{Zero displacement.} $\mathrm{corr}(\rho_L;0)\ge\frac12\cdot7.344-C\eps>0.09$.
+
+Together with the claim, which gives $0.21$ for $|y|_\infty\ge R$, this proves part 2. The number $\eps_*$ is the minimum of $\eps_0$, the threshold for the zero mode, $\eps_R$ and $10^{-26}/(C(R+1)^2)$.
+
+\emph{Constants.} The lemmas are applied in the order I.1, I.3, I.5, I.13, I.14, I.c. Each constant depends only on earlier ones, and all are chosen before $\eps$. Then $R$ and $\eps_R$ are obtained, and then $\eps_*$. The threshold for $L$ is chosen last and may depend on $\eps$.
+\end{leanproof}
+
+\nolean{In short: the constant $0.21$ is $d_*^2$ times the seed $0.0305$ of Lemma I.11, and the constant $0.09$ is $d_*^2$ times the pointwise value $0.0137$ of Lemma I.12, both rounded down after small losses. The number $0.0137$ applies only to displacements shorter than $R$. The number $R$, and with it $\eps_*$, comes from an argument by contradiction and is not explicit.}
+
+\subsection*{From Theorem I.16 to the electron statement}
+
+\renewcommand{\thetheorem}{I.d}\begin{proposition}[the ground space average is $\rho_L$]\label{I.d}
+Let $L$ be even, and let $\psi_1,\dots,\psi_n$ be an orthonormal basis of the whole lowest eigenspace of the electron Hamiltonian of Theorem~0.1 in the sector with $\lfloor3L^2/2\rfloor$ electrons of each spin. Then the state $\frac1n\sum_i\ket{\psi_i}\bra{\psi_i}$ is $\rho_L$ of Definition~I.0a, after the identification of the two descriptions of Fock space.
+\lean{FH.\allowbreak{}HR.\allowbreak{}rhoL\_\allowbreak{}of\_\allowbreak{}ground}
+\end{proposition}
+
+\begin{leanproof}{FH.\allowbreak{}HR.\allowbreak{}rhoL\_\allowbreak{}of\_\allowbreak{}ground,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}tr\_\allowbreak{}Hel,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}sec\_\allowbreak{}tv,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}secMin\_\allowbreak{}att}
+Theorem~0.1 describes a basis state by the set of occupied modes, and this part by an occupation function on every plaquette. The two are related by a bijection that preserves the order of the modes. It carries the creation and annihilation operators, hence $H^{\rm el}$ and $D_x$, to each other, and it preserves inner products. For even $L$ the number $3L^2/2$ is an integer, so the sectors agree. The lowest eigenvalue in the sector equals the infimum of the energy over unit vectors of the sector.
+\end{leanproof}
+
+\renewcommand{\thetheorem}{I.e}\begin{theorem}[passage to Theorem 0.1]\label{I.e}
+Suppose that every root $r$ in the sense of Theorem~0.1 is the root of some local data as in Lemma~A.1, and that the conclusion of Theorem~I.16 holds for all such local data. Then Theorem~0.1 holds: for every root $r$ there is $\eps_*>0$ such that for every $0<\eps<\eps_*$ and every $\eta>0$ there is $L_0$ such that for every even $L\ge L_0$ and every orthonormal basis of the ground space as in Proposition~I.d, with $\langle\cdot\rangle$ the average over the basis,
+\[
+ \frac1{N^2}\,\mathrm{Re}\,\Big\langle\Big(\sum_xD_x\Big)^\dagger\sum_xD_x\Big\rangle\ge0.21-\eta,
+\]
+and likewise there is $L_0$ such that for all such $L$ and bases
+\[
+ \mathrm{Re}\,\langle D_0^\dagger D_y\rangle\ge0.09-\eta\qquad\text{for all }y\in\Z_L^2 .
+\]
+\lean{FH.\allowbreak{}HR.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1}
+\end{theorem}
+
+\begin{leanproof}{FH.\allowbreak{}HR.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1\_\allowbreak{}of,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}expect\_\allowbreak{}eq,\allowbreak{}FH.\allowbreak{}HR.\allowbreak{}tr\_\allowbreak{}Dop,\allowbreak{}FH.\allowbreak{}HX.\allowbreak{}A1\_\allowbreak{}proof,\allowbreak{}FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}R3G.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1\_\allowbreak{}of\_\allowbreak{}assumed}
+Given a root $r$, take the local data with this root and the number $\eps_*$ of the first part of Theorem~I.16. For $\eta>0$ apply its two statements with $a=0.21-\eta$ and $a=0.09-\eta$. By Proposition~I.d the average over the basis is the state $\rho_L$, and the identification carries $D_x$ to $D_x$. The second part of Theorem~I.16 is not used.
+
+The first hypothesis is proved in Lemma~A.1. The second is Theorem~I.16, whose input hypothesis is supplied by Parts~B to~H, with Lemmas~I.1 to~I.15 as proved above.
+\end{leanproof}

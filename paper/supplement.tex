@@ -1,0 +1,29 @@
+\documentclass[11pt]{article}
+\input{macros}
+\renewcommand{\theHtheorem}{\arabic{section}.\arabic{theorem}}
+\setcounter{tocdepth}{2}\setcounter{secnumdepth}{1}
+\title{Supplement: the full argument}
+\author{Oisin Moriarty}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\nolean{This supplement gives the argument for the theorem of the main paper. It was written from the Lean development, not from an earlier text. Each definition and statement carries the names of the Lean declarations in brackets, and each proof names the declarations whose steps it describes. A margin mark $\circ$ shows a passage with no Lean counterpart. The texts of the proofs are condensed descriptions: they give the mechanism and the main estimates, and leave routine constants to the Lean code. The Lean code is the proof. Where a description and the code differ, the code is right. Where a constant is written $C$, the Lean code has a specific or an existentially quantified constant.}
+
+\nolean{The numbering (A.1, B.D1, and so on) is the one used in the Lean sources. It has gaps, because some numbers belonged to steps that the final proof does not use. Lower-case letters (A.b, C.g) are results that were added when this text was written. The order of the Parts is the order of reading, not the order of proof: the assertions of Parts C to H at one size depend on assertions at smaller sizes, and Part J joins them. The map at the end lists every result with its Lean statement and its Lean proof.}
+\tableofcontents
+\input{supplement/partA}
+\input{supplement/partB}
+\input{supplement/partC}
+\input{supplement/partD}
+\input{supplement/partE}
+\input{supplement/partF}
+\input{supplement/partG}
+\input{supplement/partH}
+\input{supplement/partH2}
+\input{supplement/partI}
+\input{supplement/partJ}
+\renewcommand{\thesection}{Map}
+\section{Map from the supplement to Lean}\label{app:map}
+\nolean{``Exact'' means that the text and the Lean statement have the same content, ``weaker'' that the text says less, and ``restructured'' that the text combines or splits Lean statements. This judgement is a reading, not a theorem. A fuller version, with remarks on each entry, is in \texttt{docs/MAP.md} of the repository.}
+\input{supplement/map}
+\end{document}

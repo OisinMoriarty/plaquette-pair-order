@@ -1,0 +1,12 @@
+# Scope of the theorem
+Every positive claim below is part of the Lean statement (`FH.A.Theorem_0_1`, `FH.A.IsGround`, `FH.A.Hel`, `FH.A.IsRoot`) unless marked *not verified*. The remarks on what is not claimed describe what the statement leaves out.
+
+1. **Even sizes only.** The array is an `L × L` torus of plaquettes. The bounds hold for even `L` at least `L₀`, where `L₀` may depend on `ε` and on the tolerance `η`. Nothing is said for odd `L`, open boundaries or rectangles, and no value of `L₀` is given.
+2. **Fixed, equal electron numbers.** Exactly `3L²/2` electrons of each spin, that is three electrons per plaquette of four sites on average.
+3. **The ground-space average.** The expectation is the average over an orthonormal basis of the whole lowest eigenspace at this filling. It does not depend on the basis (`FH.AR.ground_value_indep`). If the ground space has more than one dimension, the theorem does not say that each ground state has the order. Uniqueness is neither proved nor assumed.
+4. **Real hopping, of one special form.** Inside a plaquette the hopping is -1 and the repulsion is 2. Neighbouring plaquettes are linked by the real matrix `ε T`, `T_ij = 1/4 + (r/√8)(1_{j=i+2} - 1_{j=i})`, which joins every site of one plaquette to every site of the next. `r = r_*` is the unique zero, in (1/1200, 1/1000), of a second-order energy difference between two plaquettes. This is not the Hubbard model with nearest-neighbour hopping on the square lattice. Nothing is claimed for complex hopping, for other `r`, or for other `U`.
+5. **Small hopping, size unknown.** The theorem says that some `ε_* > 0` exists. It gives no value and no lower bound for it. *Not verified:* the constants chosen in the proof suggest a threshold far too small for any numerical or experimental test.
+6. **Order of limits.** `ε` is fixed first, then `L → ∞`. `ε_*` does not depend on `L`.
+7. **What the bounds measure.** `D_x` is the alternating singlet pair operator inside one plaquette. The bounds are `liminf L⁻⁴ ⟨(ΣD_x)†(ΣD_x)⟩ ≥ 0.21` and `liminf min_y Re⟨D_0† D_y⟩ ≥ 0.09`, with `y = 0` included. Pair order between other operators is not stated.
+8. **Zero temperature only.** Nothing is claimed about positive temperature, a superfluid or Meissner response, a gap, or states with broken symmetry.
+9. **What Lean cannot check:** that these definitions describe the physical model a reader has in mind. A person has to read them.

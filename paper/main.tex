@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\input{macros}
+\title{Ground-state pair order in an array of weakly linked\\ repulsive Hubbard plaquettes}
+\author{Oisin Moriarty}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider electrons on a two-dimensional array of four-site plaquettes with on-site repulsion $U=2$ in units of the hopping inside a plaquette, weakly linked by a real hopping matrix that is tuned to one special value, at three electrons per plaquette and equal numbers of up and down spins. We prove that for every fixed, sufficiently small link hopping the average over the ground space has long-range pair order in the limit of large even size: the expectation of the squared total pair operator, divided by the square of the number of plaquettes, is at least $0.21$, and the pair correlation is at least $0.09$ at every displacement. The threshold for the hopping is shown to exist, without a value. \lean{FH.\allowbreak{}Main.\allowbreak{}final}
+\nolean{The statement is a theorem in the proof assistant Lean 4 with no unproved assumption, and it uses only Lean's three standard axioms. The proof was found and formalised by AI systems. This paper gives the statement, its limits, the strategy, and what the formal check does and does not establish. A supplement contains the argument.}
+\end{abstract}
+
+\nolean{\textbf{How to read this paper.} Names in brackets are Lean declarations. Some of them are definitions, and among these some define a statement and are not its proof. Most intermediate theorems have hypotheses, which are discharged later on the way to the final theorem. The map gives the proof of each statement. A margin mark $\circ$ shows a passage with no Lean counterpart: context, credit, explanation, or remarks on the checking itself. These passages are not covered by the formal proof. The Lean code, the frozen statement and the records of the checks are at \url{https://github.com/OisinMoriarty/plaquette-pair-order}, version 1.0.0.}
+
+\section{Introduction}\label{sec:intro}
+\input{sections/intro}
+
+\section{The model and the theorem}\label{sec:model}
+\begin{definition}[Fermions]
+Let $M$ be a finite ordered set of modes. The Fock space has the orthonormal basis $\ket S$, $S\subset M$, and
+$c_m\ket S=(-1)^{\#\{k\in S:\,k<m\}}\ket{S\setminus\{m\}}$ if $m\in S$, and $0$ otherwise. The operator $c_m^\dagger$ is the adjoint. \lean{FH.\allowbreak{}A.\allowbreak{}ann,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}cre}
+\end{definition}
+These operators satisfy the canonical anticommutation relations. \lean{FH.\allowbreak{}A.\allowbreak{}car\_\allowbreak{}same,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}car\_\allowbreak{}ann,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}car\_\allowbreak{}mixed}
+
+\begin{definition}[Array]
+Let $L\ge1$. Plaquettes sit at the points $x$ of the torus $\Z_L^2$. A plaquette has sites $j\in\Z_4$ and spins $\varsigma\in\{\up,\dn\}$. With $n=c^\dagger c$ put
+\[ h_x=-\sum_{j,\varsigma}\big(c^\dagger_{xj\varsigma}c_{x,j+1,\varsigma}+\text{h.c.}\big)+2\sum_jn_{xj\up}n_{xj\dn}, \]
+\[ W_{xy}(r)=-\sum_{\varsigma}\sum_{i,j}T_{ij}(r)\big(c^\dagger_{xi\varsigma}c_{yj\varsigma}+\text{h.c.}\big),\qquad
+T_{ij}(r)=\tfrac14+\tfrac r{\sqrt8}\big(\mathbf 1_{j=i+2}-\mathbf 1_{j=i}\big), \]
+\[ H_L(r,\eps)=\sum_xh_x+\eps\sum_x\big(W_{x,x+e_1}(r)+W_{x,x+e_2}(r)\big). \]
+For $L=2$ the sum links each pair of neighbours twice.
+\lean{FH.\allowbreak{}A.\allowbreak{}hraw,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}TT,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}WW,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}Hel}
+\end{definition}
+
+\begin{definition}[Filling, ground average, pair operator]\label{def:ground}
+The sector has exactly $\lfloor3L^2/2\rfloor$ electrons of each spin; for even $L$ this is $3L^2/2$. Let $E$ be the lowest eigenvalue of $H_L(r,\eps)$ in the sector and $G$ its whole eigenspace there. For an orthonormal basis $\psi_1,\dots,\psi_n$ of $G$ put $\rho_L(A)=\frac1n\sum_i\ip{\psi_i}{A\psi_i}$. The pair operator of a plaquette is
+\[ D_x=\sum_{j=0}^3(-1)^j\big(c_{xj\up}c_{x,j+1,\dn}-c_{xj\dn}c_{x,j+1,\up}\big). \]
+\lean{FH.\allowbreak{}A.\allowbreak{}sector,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}Lowest,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}eig,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}ONB,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}IsGround,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}expect,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}DD}
+\end{definition}
+A ground basis exists for every $L$, $r$ and $\eps$, and it has at least one vector. \lean{FH.\allowbreak{}AR.\allowbreak{}isGround\_\allowbreak{}exists}
+The sum $\sum_i\ip{\psi_i}{A\psi_i}$ is the same for every ground basis, so $\rho_L$ is well defined. \lean{FH.\allowbreak{}AR.\allowbreak{}ground\_\allowbreak{}value\_\allowbreak{}indep}
+
+\begin{definition}[The special link]\label{def:root}
+Let $E_2,E_4$ be the lowest eigenvalues of $h$ on one plaquette with two and four electrons, $\ket2,\ket4$ real unit eigenvectors, $\ket{ab}$ the product vector with the modes of plaquette $0$ before those of plaquette $1$, $\mu=(E_4-E_2)/2$ and $\bar h=h-E_2-\mu(N-2)$. For two plaquettes $0,1$ and $a,b,a',b'\in\{2,4\}$ let $z$ solve $(\bar h_0+\bar h_1)z=W_{01}(r)\ket{ab}$, and put $v_{a'b',ab}(r)=-\ip{W_{01}(r)\,a'b'}{z}$. The number $r$ is a \emph{root} if $\frac1{1200}<r<\frac1{1000}$ and
+\[ V(r)=v_{22,22}+v_{44,44}-v_{24,24}-v_{42,42}=0 . \]
+\lean{FH.\allowbreak{}A.\allowbreak{}Loc.\allowbreak{}OK,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}hh,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}SecOrd,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}IsV,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}IsRoot}
+\end{definition}
+There is exactly one root, denoted $r_*$. \lean{FH.\allowbreak{}S0.\allowbreak{}uniqueRoot}
+It lies between $0.00090682904034$ and $0.00090682904041$. \lean{FH.\allowbreak{}HX.\allowbreak{}A\_\allowbreak{}1\_\allowbreak{}proof}
+\nolean{At the root the density interaction that the link creates between neighbouring plaquettes at second order in $\eps$ vanishes, and an exchange of electron pairs remains.}
+
+\begin{theorem}[Main theorem]\label{thm:main}
+There is exactly one root $r_*$. There is $\eps_*>0$ such that for every fixed $\eps$ with $0<\eps<\eps_*$
+\[ \liminf_{\substack{L\to\infty\\L\text{ even}}}\frac1{L^4}\,\rho_L\Big(\big(\textstyle\sum_xD_x\big)^\dagger\sum_xD_x\Big)\ge0.21,
+\qquad \liminf_{\substack{L\to\infty\\L\text{ even}}}\ \min_{y\in\Z_L^2}\operatorname{Re}\rho_L\big(D_0^\dagger D_y\big)\ge0.09, \]
+where $\rho_L$ is the ground average of $H_L(r_*,\eps)$. \lean{FH.\allowbreak{}Main.\allowbreak{}final}
+\end{theorem}
+
+\subsection{The Lean statement beside its translation}\label{sec:beside}
+\noindent\begin{minipage}[t]{0.55\textwidth}
+\begin{Verbatim}[fontsize=\scriptsize]
+theorem FH.Main.final :
+  (∃! r, FH.A.IsRoot r) ∧
+  (∀ (L : ℕ) [NeZero L] (r ε : ℝ),
+     ∃ n b, 1 ≤ n ∧ FH.A.IsGround L r ε n b) ∧
+  FH.A.Theorem_0_1
+
+def FH.A.Theorem_0_1 : Prop :=
+ ∀ r, IsRoot r →
+  ∃ εs > 0, ∀ ε, 0 < ε → ε < εs →
+  (∀ η > 0, ∃ L₀, ∀ (L : ℕ) [NeZero L],
+     L₀ ≤ L → Even L →
+     ∀ n b, IsGround L r ε n b →
+     0.21 - η ≤ (expect b
+       ((∑ x, DD (lay1 L) x)ᴴ
+         * ∑ x, DD (lay1 L) x)).re
+       / ((L:ℝ)^2)^2) ∧
+  (∀ η > 0, ∃ L₀, ∀ (L : ℕ) [NeZero L],
+     L₀ ≤ L → Even L →
+     ∀ n b, IsGround L r ε n b →
+     ∀ y : Tor L,
+     0.09 - η ≤ (expect b
+       ((DD (lay1 L) 0)ᴴ
+         * DD (lay1 L) y)).re)
+\end{Verbatim}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\small\vspace{2pt}
+There is exactly one root $r_*$;\\
+for all $L\ge1$ and real $r,\eps$ an orthonormal basis $b=(\psi_i)_{i\le n}$ of the ground space exists, with $n\ge1$;\\
+and the following holds.\\[7pt]
+For every root $r$ (so for $r_*$)\\
+there is $\eps_*>0$ such that for all $0<\eps<\eps_*$:\\[3pt]
+(1) for every $\eta>0$ there is $L_0$ such that for all even $L\ge L_0$ and every orthonormal basis $b$ of the ground space
+\[ \frac{1}{L^4}\operatorname{Re}\rho_L\Big(\big(\sum_xD_x\big)^\dagger\sum_xD_x\Big)\ge0.21-\eta ; \]
+(2) for every $\eta>0$ there is $L_0$ such that for all even $L\ge L_0$, every orthonormal basis $b$ of the ground space and \emph{every} $y\in\Z_L^2$
+\[ \operatorname{Re}\rho_L\big(D_0^\dagger D_y\big)\ge0.09-\eta . \]
+Here $\rho_L$ is \texttt{expect b}, \texttt{Tor L} is $\Z_L^2$, \texttt{DD (lay1 L) x} is $D_x$, and the superscript $\dagger$ is the adjoint. \lean{FH.\allowbreak{}Main.\allowbreak{}final,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1}
+\end{minipage}
+
+\medskip\noindent
+\nolean{The bracket \texttt{[NeZero L]} says $L\ne0$. Appendix~\ref{app:defs} quotes every definition that the statement uses.}
+
+\section{What the theorem says and does not say}\label{sec:scope}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Even sizes only.} The bounds are for even $L\ge L_0$, where $L_0$ may depend on $\eps$ and $\eta$. \lean{FH.\allowbreak{}A.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1}
+\nolean{Nothing is claimed for odd $L$, for open boundaries or for other shapes, and no value of $L_0$ is given.}
+
+\item \textbf{Equal, fixed electron numbers.} There are exactly $3L^2/2$ electrons of each spin, three per plaquette on average. \lean{FH.\allowbreak{}A.\allowbreak{}sector,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}IsGround}
+\nolean{Other fillings and unequal spin numbers are not covered.}
+
+\item \textbf{The ground-space average.} The expectation is the average over the whole lowest eigenspace at this filling. \lean{FH.\allowbreak{}A.\allowbreak{}expect,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}IsGround}
+\nolean{If this space has dimension greater than one, the theorem does not say that every ground state has the order. Uniqueness is neither proved nor assumed.}
+
+\item \textbf{One special real link.} The hopping between plaquettes is real, joins every site of one plaquette to every site of the next, and is taken at $r=r_*$, the only zero of $V$ between $\frac1{1200}$ and $\frac1{1000}$. \lean{FH.\allowbreak{}A.\allowbreak{}TT,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}WW,\allowbreak{}FH.\allowbreak{}A.\allowbreak{}IsRoot}
+\nolean{This is not the Hubbard model with nearest-neighbour hopping on the square lattice. Zeros of $V$ outside this interval are not considered. Nothing is claimed for other $r$, for complex hopping, or for a repulsion other than $2$ in units of the hopping inside a plaquette. The proof uses that the hopping is real; see the supplement, Part H.}
+
+\item \textbf{Small hopping, with no value.} The theorem says that some $\eps_*>0$ exists. It does not depend on $L$. \lean{FH.\allowbreak{}A.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1}
+\nolean{No value and no lower bound for $\eps_*$ is proved. Unverified remark: the constants chosen in the proof suggest a threshold far too small for a numerical or experimental test. The theorem is about principle, not about a realistic parameter range.}
+
+\item \textbf{Order of limits.} The hopping is fixed first, then $L\to\infty$. \lean{FH.\allowbreak{}A.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1}
+
+\item \nolean{\textbf{Zero temperature and one observable.} Nothing is claimed about positive temperature, a superfluid or Meissner response, a spectral gap, or states with broken symmetry. ``Pair order'' in this paper means the two displayed bounds and nothing more.}
+\end{enumerate}
+
+\section{Earlier work and credit}\label{sec:prior}
+\input{sections/prior}
+
+\section{Strategy of the proof}\label{sec:strategy}
+\input{sections/strategy}
+
+\section{What has been verified}\label{sec:verified}
+\input{sections/verified}
+
+\section{How the result was obtained}\label{sec:contrib}
+\input{sections/contrib}
+
+\appendix
+\section{The definitions used by the statement}\label{app:defs}
+\nolean{These are the definitions in the file \texttt{FH/A\_Model.lean}, with \texttt{FH/A\_Fock.lean} for the first four, without their comments and the proofs of closure under addition and scalars. Variables that are not bound are \texttt{M P I : Type} (finite where needed), \texttt{l : Lay P I}, and \texttt{L : \ensuremath{\mathbb N}} with $L\ne0$.}
+\VerbatimInput[fontsize=\scriptsize]{defs.txt}
+\section{Where to find each step}\label{app:where}
+\nolean{The map from every result of the supplement to its Lean declaration is the last section of the supplement and the file \texttt{docs/MAP.md} of the repository. All sentences without a Lean counterpart are listed in \texttt{docs/FLAGGED.md}.}
+\begin{center}\footnotesize\begin{tabular}{@{}p{0.13\textwidth}p{0.24\textwidth}p{0.33\textwidth}p{0.24\textwidth}@{}}\toprule Place & Result & Lean statement & Lean proof\\\midrule
+Definition 2.1 & Fermions & \lnm{FH.\allowbreak{}A.\allowbreak{}ann}, \lnm{FH.\allowbreak{}A.\allowbreak{}cre} & definitions\\
+after 2.1 & Anticommutation relations & \lnm{FH.\allowbreak{}A.\allowbreak{}car\_\allowbreak{}same}, \lnm{FH.\allowbreak{}A.\allowbreak{}car\_\allowbreak{}ann}, \lnm{FH.\allowbreak{}A.\allowbreak{}car\_\allowbreak{}mixed} & same\\
+Definition 2.2 & Array & \lnm{FH.\allowbreak{}A.\allowbreak{}hraw}, \lnm{FH.\allowbreak{}A.\allowbreak{}TT}, \lnm{FH.\allowbreak{}A.\allowbreak{}WW}, \lnm{FH.\allowbreak{}A.\allowbreak{}Hel} & definitions\\
+Definition 2.3 & Filling, ground average, pair operator & \lnm{FH.\allowbreak{}A.\allowbreak{}sector}, \lnm{FH.\allowbreak{}A.\allowbreak{}IsGround}, \lnm{FH.\allowbreak{}A.\allowbreak{}expect}, \lnm{FH.\allowbreak{}A.\allowbreak{}DD} & definitions\\
+after 2.3 & A ground basis exists & \lnm{FH.\allowbreak{}AR.\allowbreak{}isGround\_\allowbreak{}exists} & same\\
+after 2.3 & The average does not depend on the basis & \lnm{FH.\allowbreak{}AR.\allowbreak{}ground\_\allowbreak{}value\_\allowbreak{}indep} & same; not used by the theorem\\
+Definition 2.4 & The special link & \lnm{FH.\allowbreak{}A.\allowbreak{}IsRoot} & definition\\
+after 2.4 & One root & \lnm{FH.\allowbreak{}S0.\allowbreak{}uniqueRoot} & same\\
+after 2.4 & Numerical bounds for the root & \lnm{FH.\allowbreak{}A.\allowbreak{}A\_\allowbreak{}1} & \lnm{FH.\allowbreak{}HX.\allowbreak{}A\_\allowbreak{}1\_\allowbreak{}proof}\\
+Theorem 2.5 & Main theorem & \lnm{FH.\allowbreak{}S0.\allowbreak{}uniqueRoot}, \lnm{FH.\allowbreak{}A.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1} & \lnm{FH.\allowbreak{}Main.\allowbreak{}final}\\
+Section 6 & Second statement & \lnm{FixedHopping.\allowbreak{}ROOT} & \lnm{Bridge.\allowbreak{}ROOT\_\allowbreak{}holds}\\
+Section 6 & Disconnected plaquettes & \lnm{Audit.\allowbreak{}Claim} & \lnm{Audit.\allowbreak{}disconnected\_\allowbreak{}false}\\
+Section 6 & Not empty & \lnm{Audit.\allowbreak{}not\_\allowbreak{}vacuous} & same\\
+Section 6 & No larger constant than 64 & \lnm{Audit.\allowbreak{}Claim} & \lnm{Audit.\allowbreak{}large\_\allowbreak{}false}\\
+\bottomrule\end{tabular}\end{center}
+\input{sections/bib}
+\end{document}

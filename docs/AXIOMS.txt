@@ -1,0 +1,42 @@
+AXIOM REPORT AND CHECKS ON THE RELEASED SOURCES
+27 December 2026. Lean 4.24.0, Mathlib v4.24.0 (f897ebcf72cd16f89ab4577d0c826cd14afaafc7).
+
+1. BUILD (computer 1)
+All 4,627 modules of FH/ and the audit files were compiled from the sources in this repository, nothing reused except Mathlib and
+its dependencies. Errors: 0. Uses of `sorry`: 0.
+
+2. OUTPUT OF audit/AxiomReport.lean (computer 1)
+The build fails at this file if any constant uses another axiom or if any module declares an axiom.
+
+4633 modules, 94416 constants, 63635 theorems
+axioms declared in the project: []
+axioms used anywhere in the project: [propext, Classical.choice, Quot.sound]
+unsafe, partial or opaque constants: 95, of which not compiler helpers `_unsafe_rec`: [wrapped._@.FH.K_ML3.900622776._hygCtx._hyg.40,
+ MeasureTheory.wrapped._@.FH.E9M.Analysis.FunctionalSpaces.SobolevInequality.2519355312._hygCtx._hyg.76,
+ MeasureTheory.wrapped._@.FH.E9M.Analysis.FunctionalSpaces.SobolevInequality.3051830255._hygCtx._hyg.2,
+ MeasureTheory.wrapped._@.FH.E9M.Analysis.FunctionalSpaces.SobolevInequality.1730801410._hygCtx._hyg.2,
+ MeasureTheory.wrapped._@.FH.E9M.Analysis.FunctionalSpaces.SobolevInequality.99221531._hygCtx._hyg.76]
+'FH.Main.final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.ROOT_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.disconnected_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.not_vacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The names listed under "unsafe, partial or opaque" are helpers that Lean creates for recursive definitions and irreducible
+definitions. They are not axioms, and no theorem can rest on an unsafe constant.
+
+3. KERNEL REPLAY (computer 1), scripts/replay.sh
+Every constant of every module was sent through Lean's kernel a second time, from the compiled files.
+155 slices, 4633 modules, 94416 constants, 93624 accepted by the kernel, 687 identical copies, 15 copies rechecked,
+90 compiler helpers skipped, 0 missing. All slices passed.
+("Identical copies": helper lemmas that Lean generates in several modules with the same type and value.)
+Before release, on the same development, a forged proof of a false statement was inserted as a test of this method. It was rejected.
+
+4. CLEAN COPY (computer 2)
+An AI agent that had not worked on the project cloned the repository on a second computer and followed README.md.
+`lake build`: exit status 0 in about 63 minutes (10 cores, 16 GB), all 4,627 modules and the 7 audit files built from source, no errors.
+The axiom report and the totals of the kernel replay were the same as above. All slices passed.
+The copy was the commit before the last corrections to the paper, the documents and the header comment of scripts/Replay.lean. The folders
+FH/ and audit/ and the files lakefile.toml, lake-manifest.json and lean-toolchain have not changed since.
+
+5. LIMITS
+Both replays use Lean's own kernel, so they are not a check by an independent kernel. Mathlib itself was not replayed.

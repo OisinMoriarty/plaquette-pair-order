@@ -1,0 +1,368 @@
+\begin{footnotesize}
+\begin{longtable}{@{}p{0.09\textwidth}p{0.2\textwidth}p{0.55\textwidth}p{0.1\textwidth}@{}}
+\toprule No. & Result & Lean & Match\\\midrule\endhead
+\multicolumn{4}{l}{\textbf{Part A. From electrons to marked histories}}\\\midrule
+A.a & Fock space & \lnm{FH.\allowbreak{}A.\allowbreak{}ann} & exact\\
+A.b & anticommutation relations & \lnm{FH.\allowbreak{}A.\allowbreak{}car\_\allowbreak{}same}; \lnm{FH.\allowbreak{}A.\allowbreak{}car\_\allowbreak{}ann}; \lnm{FH.\allowbreak{}A.\allowbreak{}car\_\allowbreak{}mixed} & exact\\
+A.c & electron Hamiltonian and pair operator & \lnm{FH.\allowbreak{}A.\allowbreak{}Hel}; \lnm{FH.\allowbreak{}A.\allowbreak{}DD} & exact\\
+A.d & ground average & \lnm{FH.\allowbreak{}A.\allowbreak{}IsGround}; \lnm{FH.\allowbreak{}A.\allowbreak{}expect} & exact\\
+A.e & existence of the ground average & \lnm{FH.\allowbreak{}AR.\allowbreak{}isGround\_\allowbreak{}exists} & exact\\
+A.f & local data, second-order entries, root & \lnm{FH.\allowbreak{}A.\allowbreak{}IsRoot} & exact\\
+A.1 & local numbers & \lnm{FH.\allowbreak{}A.\allowbreak{}A\_\allowbreak{}1} \emph{proof:} \lnm{FH.\allowbreak{}HX.\allowbreak{}A\_\allowbreak{}1\_\allowbreak{}proof} & exact\\
+A.g & existence and uniqueness of the root & \lnm{FH.\allowbreak{}S0.\allowbreak{}uniqueRoot} & exact\\
+A.h & good local data & \lnm{FH.\allowbreak{}HI.\allowbreak{}Local.\allowbreak{}Good} \emph{proof:} \lnm{FH.\allowbreak{}HX.\allowbreak{}A1\_\allowbreak{}proof} & exact\\
+A.2 & one commutator & \lnm{FH.\allowbreak{}HX.\allowbreak{}Nm\_\allowbreak{}br} & exact\\
+A.3 & cancelling generator & \lnm{FH.\allowbreak{}PB.\allowbreak{}A3}; \lnm{FH.\allowbreak{}HX.\allowbreak{}SX\_\allowbreak{}le} & exact\\
+A.4 & two rotations & \lnm{FH.\allowbreak{}HX.\allowbreak{}SW}; \lnm{FH.\allowbreak{}HX.\allowbreak{}rot\_\allowbreak{}D} & exact\\
+A.i & second order on successes & \lnm{FH.\allowbreak{}HX.\allowbreak{}PA2P\_\allowbreak{}ne}; \lnm{FH.\allowbreak{}HX.\allowbreak{}PA2P\_\allowbreak{}eq} & exact\\
+A.j & symmetries of the rotated Hamiltonian & \lnm{FH.\allowbreak{}P.\allowbreak{}gH\_\allowbreak{}star}; \lnm{FH.\allowbreak{}P.\allowbreak{}gH\_\allowbreak{}RM}; \lnm{FH.\allowbreak{}P.\allowbreak{}cov\_\allowbreak{}gH} & exact\\
+A.k & site basis & \lnm{FH.\allowbreak{}PA.\allowbreak{}SBas} & exact\\
+A.l & existence and use of the site basis & \lnm{FH.\allowbreak{}PB.\allowbreak{}sbas\_\allowbreak{}exists}; \lnm{FH.\allowbreak{}PC.\allowbreak{}en\_\allowbreak{}gap}; \lnm{FH.\allowbreak{}PA.\allowbreak{}q\_\allowbreak{}le}; \lnm{FH.\allowbreak{}PA.\allowbreak{}ZexP\_\allowbreak{}site} & exact\\
+A.m & letters & \lnm{FH.\allowbreak{}PA.\allowbreak{}Lt}; \lnm{FH.\allowbreak{}PA.\allowbreak{}Lt.\allowbreak{}mat} & exact\\
+A.5 & generator as a sum of letters & \lnm{FH.\allowbreak{}PB.\allowbreak{}A16\_\allowbreak{}all}; \lnm{FH.\allowbreak{}PC.\allowbreak{}Og\_\allowbreak{}entry}; \lnm{FH.\allowbreak{}PC.\allowbreak{}sand\_\allowbreak{}of}; \lnm{FH.\allowbreak{}PC.\allowbreak{}X\_\allowbreak{}facts}; \lnm{FH.\allowbreak{}PA.\allowbreak{}dsp\_\allowbreak{}le}; \lnm{FH.\allowbreak{}R6.\allowbreak{}flow\_\allowbreak{}le}; \lnm{FH.\allowbreak{}PC.\allowbreak{}mat\_\allowbreak{}norms} & exact\\
+A.6 & reordering sign & \lnm{FH.\allowbreak{}PB.\allowbreak{}A6S} \emph{proof:} \lnm{FH.\allowbreak{}PC.\allowbreak{}A6S\_\allowbreak{}of} & exact\\
+A.n & marked configurations & \lnm{FH.\allowbreak{}AR.\allowbreak{}Sys}; \lnm{FH.\allowbreak{}AR.\allowbreak{}Valid}; \lnm{FH.\allowbreak{}AR.\allowbreak{}foot} & exact\\
+A.o & weights & \lnm{FH.\allowbreak{}PA.\allowbreak{}swF}; \lnm{FH.\allowbreak{}AR.\allowbreak{}GamZ}; \lnm{FH.\allowbreak{}PA.\allowbreak{}GZ} & exact\\
+A.p & absolute weight & \lnm{FH.\allowbreak{}PA.\allowbreak{}swF\_\allowbreak{}le} & exact\\
+A.7 & exact expansion & \lnm{FH.\allowbreak{}PD.\allowbreak{}A7S3} \emph{proof:} \lnm{FH.\allowbreak{}PE.\allowbreak{}A7S3\_\allowbreak{}all} & exact\\
+A.8 & absolute bound & \lnm{FH.\allowbreak{}PC.\allowbreak{}A8.\allowbreak{}foot\_\allowbreak{}total}; \lnm{FH.\allowbreak{}PC.\allowbreak{}A8.\allowbreak{}rate\_\allowbreak{}le} & exact\\
+A.9 & extra factors & \lnm{FH.\allowbreak{}PC.\allowbreak{}gam\_\allowbreak{}small} & exact\\
+A.q & small activity & \lnm{FH.\allowbreak{}R6.\allowbreak{}GZ\_\allowbreak{}exp} & exact\\
+A.r & finiteness at every hopping & \lnm{FH.\allowbreak{}PB.\allowbreak{}A25S} \emph{proof:} \lnm{FH.\allowbreak{}PC.\allowbreak{}A25S\_\allowbreak{}of} & exact\\
+A.s & starting family & \lnm{FH.\allowbreak{}PB.\allowbreak{}F0B} & exact\\
+A.10 & starting family and exact trace & \lnm{FH.\allowbreak{}PB.\allowbreak{}A10S}; \lnm{FH.\allowbreak{}PB.\allowbreak{}F0B\_\allowbreak{}le}; \lnm{FH.\allowbreak{}C.\allowbreak{}BLe} \emph{proof:} \lnm{FH.\allowbreak{}PE.\allowbreak{}exact\_\allowbreak{}all}; \lnm{FH.\allowbreak{}PB.\allowbreak{}F0B\_\allowbreak{}prob}; \lnm{FH.\allowbreak{}PB.\allowbreak{}F0B\_\allowbreak{}inside}; \lnm{FH.\allowbreak{}PB.\allowbreak{}F0B\_\allowbreak{}diff}; \lnm{FH.\allowbreak{}PB.\allowbreak{}F0B\_\allowbreak{}le}; \lnm{FH.\allowbreak{}R6.\allowbreak{}BLe\_\allowbreak{}exp} & exact\\
+A.11 & spin field & \lnm{FH.\allowbreak{}HY.\allowbreak{}A11} \emph{proof:} \lnm{FH.\allowbreak{}PH.\allowbreak{}A11\_\allowbreak{}of} & exact\\
+\multicolumn{4}{l}{\textbf{Part B. Space-time geometry, walls, tests, pins, clearing}}\\\midrule
+B.D1 & letters, words, parameters & \lnm{FH.\allowbreak{}Letter}; \lnm{FH.\allowbreak{}ordMove}; \lnm{FH.\allowbreak{}pinMove}; \lnm{FH.\allowbreak{}Mobile}; \lnm{FH.\allowbreak{}Params}; \lnm{FH.\allowbreak{}amp}; \lnm{FH.\allowbreak{}TT}; \lnm{FH.\allowbreak{}Screened}; \lnm{FH.\allowbreak{}qAp}; \lnm{FH.\allowbreak{}gOf}; \lnm{FH.\allowbreak{}hfun}; \lnm{FH.\allowbreak{}b₀}; \lnm{FH.\allowbreak{}η} & exact\\
+B.D2 & admissible constants & \lnm{FH.\allowbreak{}Fixd}; \lnm{FH.\allowbreak{}FixOk}; \lnm{FH.\allowbreak{}SameP} & restructured\\
+B.D3 & boxes, tiles & \lnm{FH.\allowbreak{}Box}; \lnm{FH.\allowbreak{}Box.\allowbreak{}OnLattice}; \lnm{FH.\allowbreak{}Box.\allowbreak{}IsCube}; \lnm{FH.\allowbreak{}Box.\allowbreak{}set}; \lnm{FH.\allowbreak{}Q3}; \lnm{FH.\allowbreak{}Box.\allowbreak{}deep}; \lnm{FH.\allowbreak{}Tile}; \lnm{FH.\allowbreak{}Tile.\allowbreak{}sites}; \lnm{FH.\allowbreak{}tplane}; \lnm{FH.\allowbreak{}lastLevel} & exact\\
+B.D4 & candidate placements & \lnm{FH.\allowbreak{}cand}; \lnm{FH.\allowbreak{}rndR}; \lnm{FH.\allowbreak{}Lof}; \lnm{FH.\allowbreak{}cubeS}; \lnm{FH.\allowbreak{}placeE} & exact\\
+B.1 & placements & \lnm{FH.\allowbreak{}BP.\allowbreak{}trial\_\allowbreak{}box}; \lnm{FH.\allowbreak{}BP.\allowbreak{}outside}; \lnm{FH.\allowbreak{}BP.\allowbreak{}excludes}; \lnm{FH.\allowbreak{}BP.\allowbreak{}fresh\_\allowbreak{}shift}; \lnm{FH.\allowbreak{}BP.\allowbreak{}miss\_\allowbreak{}edge}; \lnm{FH.\allowbreak{}BP.\allowbreak{}miss\_\allowbreak{}event} & exact\\
+B.D5 & records and tests & \lnm{FH.\allowbreak{}Action}; \lnm{FH.\allowbreak{}Record}; \lnm{FH.\allowbreak{}Record.\allowbreak{}clock}; \lnm{FH.\allowbreak{}flux}; \lnm{FH.\allowbreak{}KP}; \lnm{FH.\allowbreak{}netCount}; \lnm{FH.\allowbreak{}netParity}; \lnm{FH.\allowbreak{}Ms}; \lnm{FH.\allowbreak{}Bad}; \lnm{FH.\allowbreak{}CapOrd}; \lnm{FH.\allowbreak{}NotExcluded}; \lnm{FH.\allowbreak{}test1}; \lnm{FH.\allowbreak{}test2}; \lnm{FH.\allowbreak{}test3}; \lnm{FH.\allowbreak{}test4}; \lnm{FH.\allowbreak{}test5}; \lnm{FH.\allowbreak{}test6}; \lnm{FH.\allowbreak{}test7}; \lnm{FH.\allowbreak{}tol₀}; \lnm{FH.\allowbreak{}Passes}; \lnm{FH.\allowbreak{}WellFormed}; \lnm{FH.\allowbreak{}Admitted} & exact\\
+B.r1 & on the third test & \lnm{FH.\allowbreak{}CapOrd}; \lnm{FH.\allowbreak{}test3}; \lnm{FH.\allowbreak{}R7.\allowbreak{}B4\_\allowbreak{}core} & exact\\
+B.D6 & graphs and caps & \lnm{FH.\allowbreak{}Node}; \lnm{FH.\allowbreak{}GEdge}; \lnm{FH.\allowbreak{}Graph}; \lnm{FH.\allowbreak{}EdgeKind}; \lnm{FH.\allowbreak{}LocalRule}; \lnm{FH.\allowbreak{}GraphOk}; \lnm{FH.\allowbreak{}CapBase}; \lnm{FH.\allowbreak{}U.\allowbreak{}NoIso}; \lnm{FH.\allowbreak{}U.\allowbreak{}EndH}; \lnm{FH.\allowbreak{}U.\allowbreak{}GraphOk}; \lnm{FH.\allowbreak{}Full}; \lnm{FH.\allowbreak{}Crossing}; \lnm{FH.\allowbreak{}baseOf}; \lnm{FH.\allowbreak{}capTime}; \lnm{FH.\allowbreak{}capLetters}; \lnm{FH.\allowbreak{}faceOut}; \lnm{FH.\allowbreak{}capOf}; \lnm{FH.\allowbreak{}capsOf} & exact\\
+B.D7 & rank rule & \lnm{FH.\allowbreak{}B.\allowbreak{}RankOk}; \lnm{FH.\allowbreak{}Fin.\allowbreak{}CapTree}; \lnm{FH.\allowbreak{}Fin.\allowbreak{}Ranked}; \lnm{FH.\allowbreak{}W.\allowbreak{}rkF}; \lnm{FH.\allowbreak{}K.\allowbreak{}rkK}; \lnm{FH.\allowbreak{}K.\allowbreak{}rkK\_\allowbreak{}ok} & restructured\\
+B.D8 & exteriors and potentials & \lnm{FH.\allowbreak{}History}; \lnm{FH.\allowbreak{}AgreeOn}; \lnm{FH.\allowbreak{}PotOkM}; \lnm{FH.\allowbreak{}U.\allowbreak{}PotOkM}; \lnm{FH.\allowbreak{}RiskC.\allowbreak{}Weak}; \lnm{FH.\allowbreak{}ExtM}; \lnm{FH.\allowbreak{}U.\allowbreak{}ExtOk}; \lnm{FH.\allowbreak{}ExtFits}; \lnm{FH.\allowbreak{}PhiOnM} & exact\\
+B.D9 & kernels & \lnm{FH.\allowbreak{}weight}; \lnm{FH.\allowbreak{}current}; \lnm{FH.\allowbreak{}presG}; \lnm{FH.\allowbreak{}edgeX}; \lnm{FH.\allowbreak{}nSrc}; \lnm{FH.\allowbreak{}kernelF}; \lnm{FH.\allowbreak{}ZG}; \lnm{FH.\allowbreak{}Zo}; \lnm{FH.\allowbreak{}Zcirc} & exact\\
+B.D10 & flags, weighted kernels & \lnm{FH.\allowbreak{}MHist}; \lnm{FH.\allowbreak{}halves}; \lnm{FH.\allowbreak{}candRec}; \lnm{FH.\allowbreak{}Flag}; \lnm{FH.\allowbreak{}Flag.\allowbreak{}avg}; \lnm{FH.\allowbreak{}Flag.\allowbreak{}padm}; \lnm{FH.\allowbreak{}Flag.\allowbreak{}prob}; \lnm{FH.\allowbreak{}FlagsOk}; \lnm{FH.\allowbreak{}Zw}; \lnm{FH.\allowbreak{}Unrestr} & restructured\\
+B.r2 & on trials & \lnm{FH.\allowbreak{}Flag.\allowbreak{}prob} & exact\\
+B.D11 & pins and small fields & \lnm{FH.\allowbreak{}B9}; \lnm{FH.\allowbreak{}B10} & exact\\
+B.a & sum of fluxes (B11) & \lnm{FH.\allowbreak{}Fin.\allowbreak{}B11} & exact\\
+B.2 & edges of a marked component & \lnm{FH.\allowbreak{}R6.\allowbreak{}heads\_\allowbreak{}le} & exact\\
+B.3 & ends, bases and slots & \lnm{FH.\allowbreak{}B.\allowbreak{}B\_\allowbreak{}3\_\allowbreak{}2}; \lnm{FH.\allowbreak{}R7.\allowbreak{}base\_\allowbreak{}one}; \lnm{FH.\allowbreak{}B.\allowbreak{}B\_\allowbreak{}3\_\allowbreak{}4}; \lnm{FH.\allowbreak{}W.\allowbreak{}rankOk\_\allowbreak{}of}; \lnm{FH.\allowbreak{}W.\allowbreak{}capsNear\_\allowbreak{}of} & restructured\\
+B.4 & order of the caps & \lnm{FH.\allowbreak{}Fin.\allowbreak{}exists\_\allowbreak{}ranked}; \lnm{FH.\allowbreak{}Fin.\allowbreak{}B\_\allowbreak{}4}; \lnm{FH.\allowbreak{}R7.\allowbreak{}B4\_\allowbreak{}core} & exact\\
+B.5 & pins and work & \lnm{FH.\allowbreak{}Fin.\allowbreak{}B\_\allowbreak{}5\_\allowbreak{}1}; \lnm{FH.\allowbreak{}U.\allowbreak{}pins\_\allowbreak{}ge}; \lnm{FH.\allowbreak{}B.\allowbreak{}path\_\allowbreak{}parts} & restructured\\
+B.7 & cutting along seams & \lnm{FH.\allowbreak{}HX.\allowbreak{}Cu.\allowbreak{}phi\_\allowbreak{}cut}; \lnm{FH.\allowbreak{}HX.\allowbreak{}Cu.\allowbreak{}cut\_\allowbreak{}int} & restructured\\
+B.r3 & other forms of the cut & \lnm{FH.\allowbreak{}HX.\allowbreak{}Cu.\allowbreak{}KQ.\allowbreak{}cut\_\allowbreak{}int}; \lnm{FH.\allowbreak{}HX.\allowbreak{}Cu.\allowbreak{}J9.\allowbreak{}cut\_\allowbreak{}int}; \lnm{FH.\allowbreak{}QG.\allowbreak{}phi\_\allowbreak{}cutQ} & exact\\
+B.8 & crude upper bounds & \lnm{FH.\allowbreak{}U.\allowbreak{}ZG\_\allowbreak{}leF}; \lnm{FH.\allowbreak{}RiskC.\allowbreak{}edge\_\allowbreak{}price} & restructured\\
+B.r4 & the form used in Part F & \lnm{FH.\allowbreak{}U.\allowbreak{}Need\_\allowbreak{}B\_\allowbreak{}8} \emph{proof:} \lnm{FH.\allowbreak{}U.\allowbreak{}B\_\allowbreak{}8\_\allowbreak{}proof} & exact\\
+B.b & recut graph & \lnm{FH.\allowbreak{}RiskF.\allowbreak{}Surgery.\allowbreak{}graph} & exact\\
+B.c & the recut graph is a graph & \lnm{FH.\allowbreak{}RiskF.\allowbreak{}Surgery.\allowbreak{}graph\_\allowbreak{}ok}; \lnm{FH.\allowbreak{}RiskF.\allowbreak{}Surgery.\allowbreak{}full\_\allowbreak{}count}; \lnm{FH.\allowbreak{}RiskF.\allowbreak{}Surgery.\allowbreak{}net\_\allowbreak{}fee} & exact\\
+B.6 & rejoining & \lnm{FH.\allowbreak{}RiskC.\allowbreak{}replace\_\allowbreak{}marked} & restructured\\
+B.9 & omitted flags & \lnm{FH.\allowbreak{}RiskC.\allowbreak{}burn\_\allowbreak{}marked} & restructured\\
+B.d & input of the clearing & \lnm{FH.\allowbreak{}RiskC.\allowbreak{}Fund} & restructured\\
+B.10 & clearing & \lnm{FH.\allowbreak{}RiskC.\allowbreak{}ClearAt} \emph{proof:} \lnm{FH.\allowbreak{}RiskC.\allowbreak{}compare} & restructured\\
+B.r5 & what is not claimed & \lnm{FH.\allowbreak{}RiskC.\allowbreak{}ClearAt}; \lnm{FH.\allowbreak{}RiskC.\allowbreak{}Terminal} & exact\\
+B.e & stage bounds (LC) & \lnm{FHGR.\allowbreak{}U.\allowbreak{}LC}; \lnm{FHGR.\allowbreak{}U.\allowbreak{}LCa} & exact\\
+B.h & clearing at the stages, rate zero & \lnm{FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}B10T}; \lnm{FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}LC0S} \emph{proof:} \lnm{FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}cleared\_\allowbreak{}b10}; \lnm{FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}cleared\_\allowbreak{}lc0} & restructured\\
+B.f & clearing at the stages, positive rate & \lnm{FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}ClearS} \emph{proof:} \lnm{FH.\allowbreak{}RiskC.\allowbreak{}both} & restructured\\
+B.12 & static shell & \lnm{FH.\allowbreak{}U.\allowbreak{}X.\allowbreak{}Need\_\allowbreak{}B\_\allowbreak{}12} \emph{proof:} \lnm{FH.\allowbreak{}S8.\allowbreak{}b12} & restructured\\
+B.13 & fully screened bound & \lnm{FH.\allowbreak{}U.\allowbreak{}X.\allowbreak{}B13F} \emph{proof:} \lnm{FH.\allowbreak{}BP.\allowbreak{}b13} & restructured\\
+B.g & torus kernels & \lnm{FHG.\allowbreak{}ZT}; P84T.Fold & exact\\
+B.i & Theorem B.13 on the torus & P84B.torus & exact\\
+B.r6 & use in Part G & P84B.need\_screen & exact\\
+\multicolumn{4}{l}{\textbf{Part C. Cancelling the signed terms}}\\\midrule
+C.4 & one trial & \lnm{FH.\allowbreak{}PF.\allowbreak{}raw6} \emph{proof:} \lnm{FH.\allowbreak{}PF.\allowbreak{}raw6}; \lnm{FH.\allowbreak{}C.\allowbreak{}partition\_\allowbreak{}one} & exact\\
+C.5 & one stage is exact & \lnm{FH.\allowbreak{}PF.\allowbreak{}CN.\allowbreak{}C\_\allowbreak{}5}; \lnm{FH.\allowbreak{}PF.\allowbreak{}CN.\allowbreak{}C\_\allowbreak{}5\_\allowbreak{}all} & exact\\
+C.6 & geometry of labels & \lnm{FH.\allowbreak{}PB.\allowbreak{}C\_\allowbreak{}6g} & exact\\
+C.d & separation of marks and flags & \lnm{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}sep\_\allowbreak{}new} & weaker\\
+C.7 & count moment & \lnm{FH.\allowbreak{}C.\allowbreak{}C\_\allowbreak{}7}; \lnm{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}C14} & weaker\\
+C.8 & conditional ratio & \lnm{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}D\_\allowbreak{}ratio}; \lnm{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}NDle}; \lnm{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}GA\_\allowbreak{}le}; \lnm{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}GA\_\allowbreak{}hol}; \lnm{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}GA\_\allowbreak{}real}; \lnm{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}GA\_\allowbreak{}reads} \emph{proof:} same declarations & exact\\
+C.10 & stage estimate & \lnm{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}C\_\allowbreak{}10\_\allowbreak{}6} & exact\\
+C.11a & all stages & \lnm{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}pre6} & exact\\
+C.g & planar comparison implies torus comparison & \lnm{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}SimplePath.\allowbreak{}TestBridge}; \lnm{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}SimplePath.\allowbreak{}Paired} \emph{proof:} \lnm{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}lcb\_\allowbreak{}half}; \lnm{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}SimplePath.\allowbreak{}of\_\allowbreak{}test} & weaker\\
+C.11 (a) & independence of the torus & \lnm{FH.\allowbreak{}R6.\allowbreak{}CanB6} \emph{proof:} \lnm{FH.\allowbreak{}CN.\allowbreak{}canB6\_\allowbreak{}of}; \lnm{FH.\allowbreak{}CT.\allowbreak{}cht} & exact\\
+C.11 (b) & structure of the prefix & \lnm{FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}PrefS} \emph{proof:} \lnm{FH.\allowbreak{}R6.\allowbreak{}prefS\_\allowbreak{}of}; \lnm{FH.\allowbreak{}SY.\allowbreak{}symT\_\allowbreak{}of}; \lnm{FH.\allowbreak{}P84S.\allowbreak{}sym} & exact\\
+C.11 (c) & increments & \lnm{FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}C10T}; \lnm{FHGR.\allowbreak{}C17} \emph{proof:} \lnm{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Track.\allowbreak{}c10\_\allowbreak{}CN} & exact\\
+C.11 (d) & smallness & \lnm{FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}C11preS}; \lnm{FHGR.\allowbreak{}U.\allowbreak{}PotOkM} \emph{proof:} \lnm{FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}c11\_\allowbreak{}of} & exact\\
+C.i & supports in any position & \lnm{FH.\allowbreak{}CY.\allowbreak{}GT.\allowbreak{}NeedShift}; \lnm{FH.\allowbreak{}CY.\allowbreak{}GT.\allowbreak{}Exposed} \emph{proof:} \lnm{FH.\allowbreak{}TT.\allowbreak{}need\_\allowbreak{}shift} & weaker\\
+C.12d & trace comparison & \lnm{FHGR.\allowbreak{}U.\allowbreak{}TraceB} \emph{proof:} \lnm{FH.\allowbreak{}RZ.\allowbreak{}trace\_\allowbreak{}of\_\allowbreak{}test} & exact\\
+C.12 (a) & differences of the potential & \lnm{FH.\allowbreak{}TR9.\allowbreak{}C23a\_\allowbreak{}tot}; \lnm{FH.\allowbreak{}TR9.\allowbreak{}C23a\_\allowbreak{}cell}; \lnm{FH.\allowbreak{}PF.\allowbreak{}C23\_\allowbreak{}tot}; \lnm{FH.\allowbreak{}PF.\allowbreak{}C23\_\allowbreak{}cell} \emph{proof:} same declarations; \lnm{FH.\allowbreak{}PF.\allowbreak{}e2\_\allowbreak{}small} & exact\\
+C.12 (b) & ordinary field at rate zero & \lnm{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Cycle.\allowbreak{}Path.\allowbreak{}ordinary} & exact\\
+C.12 (c) & stability (S1) & \lnm{FH.\allowbreak{}HY.\allowbreak{}S1\_\allowbreak{}abs} & exact\\
+C.13 & common stages at a tiny rate and at rate zero & \lnm{FH.\allowbreak{}C13.\allowbreak{}Common}; \lnm{FH.\allowbreak{}C13.\allowbreak{}Delta} \emph{proof:} \lnm{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Cycle.\allowbreak{}common} & exact\\
+C.j & the pin at the top & \lnm{FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}PinOffS} \emph{proof:} \lnm{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Cycle.\allowbreak{}pin} & exact\\
+C.a & path model (definition) & \lnm{FH.\allowbreak{}C.\allowbreak{}PM}; \lnm{FH.\allowbreak{}R6.\allowbreak{}Mod6} \emph{proof:} \lnm{FH.\allowbreak{}R6.\allowbreak{}inpC} & weaker\\
+C.3 & label (definition) & \lnm{FH.\allowbreak{}C.\allowbreak{}Label}; \lnm{FH.\allowbreak{}R5.\allowbreak{}Ok5} \emph{proof:} - & exact\\
+C.b & new labels (definition) & \lnm{FH.\allowbreak{}C.\allowbreak{}newFam} \emph{proof:} - & exact\\
+C.c & stage hypotheses (definition) & \lnm{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}StartS}; \lnm{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}Pre5} \emph{proof:} \lnm{FH.\allowbreak{}R6.\allowbreak{}CN.\allowbreak{}pre6} & exact\\
+C.e & retained histories (definition) & \lnm{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}General.\allowbreak{}Fine} \emph{proof:} \lnm{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}General.\allowbreak{}fine\_\allowbreak{}law} & exact\\
+C.f & prefix (definition) & \lnm{FH.\allowbreak{}R6.\allowbreak{}prefB} \emph{proof:} - & exact\\
+C.k & limits of the results (remark) & \lnm{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}lcb\_\allowbreak{}half}; \lnm{FH.\allowbreak{}SY.\allowbreak{}SymR}; \lnm{FH.\allowbreak{}C13.\allowbreak{}Common} \emph{proof:} same declarations & exact\\
+\multicolumn{4}{l}{\textbf{Part D. Unmarked lower bounds: fillings}}\\\midrule
+D.0 & Constants, states, runs & \lnm{FH.\allowbreak{}StateOk} \emph{proof:} \lnm{FH.\allowbreak{}R8.\allowbreak{}partK\_\allowbreak{}of8} & exact\\
+D.5 & Palette and regular data & \lnm{FH.\allowbreak{}Regular} \emph{proof:} \lnm{FH.\allowbreak{}R8.\allowbreak{}palD} & exact\\
+D.P5 & Assertion (P5) & \lnm{FH.\allowbreak{}P5At} \emph{proof:} \lnm{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}D\_\allowbreak{}14\_\allowbreak{}direct} & exact\\
+D.l & Standing palette conditions & \lnm{FH.\allowbreak{}Palette.\allowbreak{}Fits} \emph{proof:} \lnm{FH.\allowbreak{}R8.\allowbreak{}partK\_\allowbreak{}of8} & restructured\\
+D.4 & Terminal cells & \lnm{FH.\allowbreak{}R7.\allowbreak{}kernel\_\allowbreak{}ge} \emph{proof:} \lnm{FH.\allowbreak{}R7.\allowbreak{}d4\_\allowbreak{}proof} & exact\\
+D.6 & Integer flows and splitting & \lnm{FH.\allowbreak{}Fin.\allowbreak{}D\_\allowbreak{}6\_\allowbreak{}1} \emph{proof:} \lnm{FH.\allowbreak{}Fin.\allowbreak{}D\_\allowbreak{}6\_\allowbreak{}3} & exact\\
+D.7 & Elementary boxes, coarse lower bound & \lnm{FH.\allowbreak{}D7c} \emph{proof:} \lnm{FH.\allowbreak{}M8.\allowbreak{}d7c} & exact\\
+D.8 & One-cell raw bound & \lnm{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}RawBound} \emph{proof:} \lnm{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}raw\_\allowbreak{}direct} & exact\\
+D.9 & Moments on the torus & \lnm{FH.\allowbreak{}DT.\allowbreak{}D9} \emph{proof:} \lnm{FH.\allowbreak{}DT.\allowbreak{}d9\_\allowbreak{}ready} & exact\\
+D.10 & Velocities and good placements & \lnm{FH.\allowbreak{}KQ.\allowbreak{}D\_\allowbreak{}10\_\allowbreak{}3O}, \lnm{FH.\allowbreak{}DT.\allowbreak{}d10\_\allowbreak{}law} \emph{proof:} \lnm{FH.\allowbreak{}KQ.\allowbreak{}In13.\allowbreak{}d103} & weaker\\
+D.b & Face bounds & \lnm{FH.\allowbreak{}FaceBounds} \emph{proof:} \lnm{FH.\allowbreak{}KQ.\allowbreak{}In13.\allowbreak{}d103} & exact\\
+D.a & Repeatable cells & \lnm{FH.\allowbreak{}CellRecOk} \emph{proof:} \lnm{FH.\allowbreak{}KQ.\allowbreak{}In13.\allowbreak{}d11} & exact\\
+D.11 & Existence of a record & \lnm{FH.\allowbreak{}KQ.\allowbreak{}D\_\allowbreak{}11O} \emph{proof:} \lnm{FH.\allowbreak{}KQ.\allowbreak{}In13.\allowbreak{}d11} & exact\\
+D.12 & Blocks & \lnm{FH.\allowbreak{}KG.\allowbreak{}D\_\allowbreak{}12Q} \emph{proof:} \lnm{FH.\allowbreak{}KG.\allowbreak{}d12Q} & exact\\
+D.13 & Records for all directions, common phase & \lnm{FH.\allowbreak{}D\_\allowbreak{}10\_\allowbreak{}13} \emph{proof:} \lnm{FH.\allowbreak{}K.\allowbreak{}d1013\_\allowbreak{}of} & exact\\
+D.c & Operation A & \lnm{FH.\allowbreak{}OpA\_\allowbreak{}19} \emph{proof:} \lnm{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}op\_\allowbreak{}a19} & exact\\
+D.d & Operation B & \lnm{FH.\allowbreak{}X.\allowbreak{}OpB} \emph{proof:} \lnm{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}op\_\allowbreak{}b19} & exact\\
+D.15 & Macroscopic field & \lnm{FH.\allowbreak{}D\_\allowbreak{}15} \emph{proof:} \lnm{FH.\allowbreak{}K.\allowbreak{}d15} & exact\\
+D.e & Filling along a field & \lnm{FH.\allowbreak{}X.\allowbreak{}Core\_\allowbreak{}fill14} \emph{proof:} \lnm{FH.\allowbreak{}QF.\allowbreak{}fill14} & exact\\
+D.14 & Regular boxes & \lnm{FH.\allowbreak{}DR.\allowbreak{}D\_\allowbreak{}14g} \emph{proof:} \lnm{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}D\_\allowbreak{}14\_\allowbreak{}direct} & exact\\
+D.16 & Properties of the density & \lnm{FH.\allowbreak{}D\_\allowbreak{}16\_\allowbreak{}ig} \emph{proof:} \lnm{FH.\allowbreak{}K.\allowbreak{}d16\_\allowbreak{}of} & exact\\
+D.f & Good core data & \lnm{FH.\allowbreak{}GoodCore} \emph{proof:} \lnm{FH.\allowbreak{}R8.\allowbreak{}d17\_\allowbreak{}proved} & exact\\
+D.17' & Exposed core & \lnm{FH.\allowbreak{}X.\allowbreak{}D\_\allowbreak{}17\textquotesingle{}c} \emph{proof:} \lnm{FH.\allowbreak{}R8.\allowbreak{}d17\_\allowbreak{}proved} & exact\\
+D.g & Region around the core & \lnm{FH.\allowbreak{}X.\allowbreak{}Core\_\allowbreak{}shell17} \emph{proof:} \lnm{FH.\allowbreak{}C8.\allowbreak{}shell17} & weaker\\
+D.h & Cost of a filling & \lnm{FH.\allowbreak{}X.\allowbreak{}fill\_\allowbreak{}cost\_\allowbreak{}raw} & weaker\\
+D.17'' & Exposed cells & \lnm{FH.\allowbreak{}DR.\allowbreak{}D\_\allowbreak{}17\textquotesingle{}\textquotesingle{}g} \emph{proof:} \lnm{FH.\allowbreak{}X.\allowbreak{}D\_\allowbreak{}17\textquotesingle{}\textquotesingle{}\_\allowbreak{}direct} & exact\\
+D.i & Discrete fields with exposed slopes & \lnm{FH.\allowbreak{}Field17} \emph{proof:} \lnm{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}field17} & exact\\
+D.17 & Unpinned lower bound & \lnm{FH.\allowbreak{}DR.\allowbreak{}D\_\allowbreak{}17g} \emph{proof:} \lnm{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}D\_\allowbreak{}17\_\allowbreak{}direct} & exact\\
+D.18 & Pins as prescribed actions & \lnm{FH.\allowbreak{}D\_\allowbreak{}18v} \emph{proof:} \lnm{FH.\allowbreak{}HX.\allowbreak{}Sh.\allowbreak{}D\_\allowbreak{}18v\_\allowbreak{}proof} & exact\\
+D.j & Placement of pins & \lnm{FH.\allowbreak{}Core\_\allowbreak{}placement} \emph{proof:} \lnm{FH.\allowbreak{}K.\allowbreak{}placement} & exact\\
+D.19 & Pinned lower bound, lambda\textgreater{}0 & \lnm{FH.\allowbreak{}DR.\allowbreak{}D\_\allowbreak{}19g} \emph{proof:} \lnm{FH.\allowbreak{}D\_\allowbreak{}19g\_\allowbreak{}of\_\allowbreak{}citations} & exact\\
+D.20 & Pinned lower bound, lambda=0 & \lnm{FH.\allowbreak{}DR.\allowbreak{}D\_\allowbreak{}20g} \emph{proof:} \lnm{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}D\_\allowbreak{}20\_\allowbreak{}direct} & exact\\
+D.k & Common thresholds & \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}X.\allowbreak{}JointD} \emph{proof:} \lnm{FH.\allowbreak{}R8.\allowbreak{}joint} & restructured\\
+\multicolumn{4}{l}{\textbf{Part E. The limiting variational problem and the gain above surface order}}\\\midrule
+E.0 & function spaces on the cube & \lnm{FHE.\allowbreak{}W12}; \lnm{FHE.\allowbreak{}DivFree}; \lnm{FHE.\allowbreak{}CP}; \lnm{FHE.\allowbreak{}Hm} & exact\\
+E.0b & tiles and flux systems, (E14) & \lnm{FHE.\allowbreak{}Flux}; \lnm{FHE.\allowbreak{}Additive}; \lnm{FHE.\allowbreak{}E14}; \lnm{FHE.\allowbreak{}pairJ} & exact\\
+E.a & facts on H\^{}1(Q) & \lnm{FHE.\allowbreak{}Sob}; \lnm{FHE.\allowbreak{}sob\_\allowbreak{}dens2} \emph{proof:} \lnm{FHE.\allowbreak{}Sob\_\allowbreak{}proof}; \lnm{FHE.\allowbreak{}sob\_\allowbreak{}dens2} & exact\\
+E.b & representation in L\^{}2 & \lnm{FHE.\allowbreak{}riesz} & exact\\
+E.1def & condition (E1) & \lnm{FHE.\allowbreak{}E1}; \lnm{FHE.\allowbreak{}conj}; \lnm{FHE.\allowbreak{}Sub} & exact\\
+E.1 & quadratic bounds & \lnm{FHE.\allowbreak{}conj\_\allowbreak{}lo}; \lnm{FHE.\allowbreak{}conj\_\allowbreak{}hi}; \lnm{FHE.\allowbreak{}E1\_\allowbreak{}conj}; \lnm{FHE.\allowbreak{}sub\_\allowbreak{}bounds}; \lnm{FHE.\allowbreak{}fenchel}; \lnm{FHE.\allowbreak{}lip\_\allowbreak{}two}; \lnm{FHE.\allowbreak{}exists\_\allowbreak{}sub} & exact\\
+E.2 & locally uniform convergence & \lnm{FH.\allowbreak{}K.\allowbreak{}loc\_\allowbreak{}unif} & exact\\
+E.3def & exposed slopes & \lnm{FHE.\allowbreak{}Slim}; \lnm{FHE.\allowbreak{}GradAt} & exact\\
+E.3 & exposed slopes & \lnm{FHE.\allowbreak{}dense\_\allowbreak{}grad}; \lnm{FHE.\allowbreak{}sub\_\allowbreak{}eq\_\allowbreak{}hull}; \lnm{FHE.\allowbreak{}cara4} & exact\\
+E.9def & Gain & \lnm{FHE.\allowbreak{}Gain} & exact\\
+E.9 & interior gain & \lnm{FHE.\allowbreak{}Interior.\allowbreak{}gain} & exact\\
+E.cdef & regular law, solution & \lnm{FHE.\allowbreak{}Interior.\allowbreak{}Law}; \lnm{FHE.\allowbreak{}Interior.\allowbreak{}Solution} & exact\\
+E.c & regularisation & \lnm{FHE.\allowbreak{}Interior.\allowbreak{}envelope} & exact\\
+E.d & Dirichlet problem & \lnm{FHE.\allowbreak{}Interior.\allowbreak{}solve} & exact\\
+E.e & reduction to regular laws & \lnm{FHE.\allowbreak{}Interior.\allowbreak{}growth\_\allowbreak{}suffices} & exact\\
+E.f & second derivatives, sign of the trace & \lnm{FHE.\allowbreak{}Interior.\allowbreak{}local\_\allowbreak{}second}; \lnm{FHE.\allowbreak{}Interior.\allowbreak{}ae\_\allowbreak{}mu}; \lnm{FHE.\allowbreak{}Interior.\allowbreak{}jac\_\allowbreak{}balance} & restructured\\
+E.g & reverse inequality, fourth power & \lnm{FHE.\allowbreak{}Interior.\allowbreak{}reverse\_\allowbreak{}four}; \lnm{FHE.\allowbreak{}Interior.\allowbreak{}local\_\allowbreak{}pass}; \lnm{FHE.\allowbreak{}Interior.\allowbreak{}Pass.\allowbreak{}morrey} \emph{proof:} \lnm{FHE.\allowbreak{}Interior.\allowbreak{}reverse\_\allowbreak{}four}; \lnm{FHE.\allowbreak{}Interior.\allowbreak{}local\_\allowbreak{}pass}; \lnm{FHE.\allowbreak{}Interior.\allowbreak{}Pass.\allowbreak{}morrey}; \lnm{FHE.\allowbreak{}Interior.\allowbreak{}local\_\allowbreak{}second} & restructured\\
+E.h & many cubes carry fourth moment & \lnm{FHE.\allowbreak{}Interior.\allowbreak{}pack} & restructured\\
+E.i & stopping cubes & \lnm{FHE.\allowbreak{}Interior.\allowbreak{}packed\_\allowbreak{}step} & exact\\
+E.11 & Neumann extension & \lnm{FHE.\allowbreak{}E\_\allowbreak{}11} \emph{proof:} \lnm{FHE.\allowbreak{}E\_\allowbreak{}11\_\allowbreak{}proof} & weaker\\
+E.12 & layer extension & \lnm{FHE.\allowbreak{}E\_\allowbreak{}12} \emph{proof:} \lnm{FHE.\allowbreak{}E\_\allowbreak{}12\_\allowbreak{}proof} & exact\\
+E.13 & limits of wall data & \lnm{FHE.\allowbreak{}E13fun}; \lnm{FH.\allowbreak{}Need\_\allowbreak{}E\_\allowbreak{}13} \emph{proof:} \lnm{FHE.\allowbreak{}E13fun\_\allowbreak{}of} (with \lnm{FHE.\allowbreak{}Sob\_\allowbreak{}proof}, \lnm{FHE.\allowbreak{}E\_\allowbreak{}12\_\allowbreak{}proof}); \lnm{FHE.\allowbreak{}F\_\allowbreak{}E\_\allowbreak{}13} & exact\\
+E.14 & dyadic approximation & \lnm{FHE.\allowbreak{}E\_\allowbreak{}14} \emph{proof:} \lnm{FHE.\allowbreak{}E\_\allowbreak{}14\_\allowbreak{}proof} & exact\\
+E.15def & cost of wall data & \lnm{FHE.\allowbreak{}Cl}; \lnm{FHE.\allowbreak{}Feas}; \lnm{FHE.\allowbreak{}Kl}; \lnm{FHE.\allowbreak{}Strict}; \lnm{FHE.\allowbreak{}Dat} & exact\\
+E.15 & obstacle problem, items 1, 2, 3, 7 & \lnm{FHE.\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}1}; \lnm{FHE.\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}2}; \lnm{FHE.\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}3}; \lnm{FHE.\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}7} \emph{proof:} \lnm{FHE.\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}1\_\allowbreak{}of}; \lnm{FHE.\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}2\_\allowbreak{}proof}; \lnm{FHE.\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}3\_\allowbreak{}proof}; \lnm{FHE.\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}7\_\allowbreak{}proof} & exact\\
+E.15rem & two encodings & \lnm{FH.\allowbreak{}Need\_\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}1}; \lnm{FH.\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}7} \emph{proof:} \lnm{FHE.\allowbreak{}F\_\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}1}; \lnm{FH.\allowbreak{}HX.\allowbreak{}D\_\allowbreak{}E\_\allowbreak{}15\_\allowbreak{}7\_\allowbreak{}proof} & exact\\
+E.16def & limiting functional & \lnm{FHE.\allowbreak{}V16.\allowbreak{}Functional}; \lnm{FHE.\allowbreak{}V16.\allowbreak{}Honors} & exact\\
+E.16 & source-free interior & \lnm{FHE.\allowbreak{}V16.\allowbreak{}current} & exact\\
+E.j & decay of the limiting current & \lnm{FH.\allowbreak{}S22.\allowbreak{}decay} & exact\\
+E.20def & grid fields and wall normals & \lnm{FHE.\allowbreak{}RT}; \lnm{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}balanced}; \lnm{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}normal}; \lnm{FH.\allowbreak{}IsNormal} & exact\\
+E.20 & grid fields with exact wall data & \lnm{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}VF.\allowbreak{}interp} & restructured\\
+E.21 & laminates & \lnm{FH.\allowbreak{}K.\allowbreak{}lam}; \lnm{FH.\allowbreak{}K.\allowbreak{}hull\_\allowbreak{}Cm} & restructured\\
+E.k & grid field with exposed slopes & \lnm{FH.\allowbreak{}Field17} \emph{proof:} \lnm{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}field17} & exact\\
+E.4-E.8, E.10, E.17-E.19 & omitted & none & restructured\\
+\multicolumn{4}{l}{\textbf{Part F. Excluding a failed size}}\\\midrule
+F.a & setting and notation & \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}StdAt} \emph{proof:} \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}R3G.\allowbreak{}left\_\allowbreak{}of} & exact\\
+F.b & data of a kernel & \lnm{FH.\allowbreak{}U.\allowbreak{}GraphOk} \emph{proof:} \lnm{FH.\allowbreak{}Flag.\allowbreak{}prob} & restructured\\
+F.c & assertions F, P, L & \lnm{FH.\allowbreak{}U.\allowbreak{}AssertFv} \emph{proof:} \lnm{FH.\allowbreak{}U.\allowbreak{}AssertP} & exact\\
+F.d & S-prior & \lnm{FH.\allowbreak{}U.\allowbreak{}SPriorv} \emph{proof:} \lnm{FH.\allowbreak{}J.\allowbreak{}Cand.\allowbreak{}sprior} & exact\\
+F.e & witnesses & \lnm{FH.\allowbreak{}U.\allowbreak{}WSqv} \emph{proof:} \lnm{FH.\allowbreak{}U.\allowbreak{}fail\_\allowbreak{}ok} & exact\\
+F.f & random subcubes & \lnm{FH.\allowbreak{}Cnd.\allowbreak{}Ok} \emph{proof:} \lnm{FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}17c\_\allowbreak{}cite} & restructured\\
+F.g & densities along a sequence & \lnm{FH.\allowbreak{}U.\allowbreak{}AtDs} \emph{proof:} \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}dens\_\allowbreak{}of} & exact\\
+F.1 & lower bound at D & \lnm{FH.\allowbreak{}U.\allowbreak{}X.\allowbreak{}F\_\allowbreak{}1a\_\allowbreak{}cite} \emph{proof:} \lnm{FH.\allowbreak{}U.\allowbreak{}Y.\allowbreak{}F\_\allowbreak{}1t\_\allowbreak{}of} & exact\\
+F.2 & net charge & \lnm{FH.\allowbreak{}F\_\allowbreak{}2} \emph{proof:} \lnm{FH.\allowbreak{}F\_\allowbreak{}2\_\allowbreak{}proved} & exact\\
+F.n & bare bound & \lnm{FH.\allowbreak{}F4.\allowbreak{}F8} & exact\\
+F.4 & pressure bound & \lnm{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}ConstantPressure} \emph{proof:} \lnm{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}pressure} & exact\\
+F.4p & exponential moments of currents & \lnm{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}Moments} \emph{proof:} \lnm{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}moments} & exact\\
+F.5 & first moment bound & \lnm{FH.\allowbreak{}FM8.\allowbreak{}first} & exact\\
+F.6 & small field costs little & \lnm{FH.\allowbreak{}U.\allowbreak{}X.\allowbreak{}F\_\allowbreak{}6} \emph{proof:} \lnm{FH.\allowbreak{}N8.\allowbreak{}f6} & exact\\
+F.7 & graph and flags are cheap & \lnm{FH.\allowbreak{}F7.\allowbreak{}Charges} \emph{proof:} \lnm{FH.\allowbreak{}F7.\allowbreak{}item} & exact\\
+F.8 & selected events & \lnm{FH.\allowbreak{}Ins.\allowbreak{}Selection} \emph{proof:} \lnm{FH.\allowbreak{}Ins.\allowbreak{}item} & restructured\\
+F.12 & mean energy of fluxes & \lnm{FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}12v} \emph{proof:} \lnm{FH.\allowbreak{}QG.\allowbreak{}SH.\allowbreak{}MF.\allowbreak{}Tr.\allowbreak{}R12.\allowbreak{}f12} & exact\\
+F.17 & tests & \lnm{FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}17av} \emph{proof:} \lnm{FH.\allowbreak{}I17.\allowbreak{}item} & exact\\
+F.18 & large failure probability excludes admission & \lnm{FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}18v} \emph{proof:} \lnm{FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}18\_\allowbreak{}cite} & exact\\
+F.19 & first failure at infinite price & \lnm{FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}19fix} \emph{proof:} \lnm{FH.\allowbreak{}U.\allowbreak{}F\_\allowbreak{}19\_\allowbreak{}all} & exact\\
+F.h & removing one candidate & \lnm{FH.\allowbreak{}U.\allowbreak{}R3.\allowbreak{}Core\_\allowbreak{}F20\_\allowbreak{}cut} \emph{proof:} \lnm{FH.\allowbreak{}RiskF.\allowbreak{}item} & exact\\
+F.20 & assertion P at D & \lnm{FH.\allowbreak{}U.\allowbreak{}R3.\allowbreak{}F\_\allowbreak{}20\_\allowbreak{}cite} \emph{proof:} \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}step7\_\allowbreak{}of} & exact\\
+F.21 & sharp upper bound on dyadic cubes & \lnm{FH.\allowbreak{}V22.\allowbreak{}Fixed} \emph{proof:} \lnm{FH.\allowbreak{}Fp21.\allowbreak{}use\_\allowbreak{}item} & exact\\
+F.i & interior estimate & \lnm{FHE.\allowbreak{}Interior.\allowbreak{}gain} & exact\\
+F.j & test 5 at positive limits & \lnm{FH.\allowbreak{}U.\allowbreak{}X.\allowbreak{}Core\_\allowbreak{}F22} \emph{proof:} \lnm{FH.\allowbreak{}U22.\allowbreak{}item} & exact\\
+F.22 & assertion F at D & \lnm{FH.\allowbreak{}U.\allowbreak{}X.\allowbreak{}F\_\allowbreak{}22\_\allowbreak{}cite} \emph{proof:} \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}step8\_\allowbreak{}of} & exact\\
+\multicolumn{4}{l}{\textbf{Part G. Periodic traces and pressure}}\\\midrule
+G.0a & shapes, one layer & \lnm{FHG.\allowbreak{}Shape}; \lnm{FHG.\allowbreak{}Layer.\allowbreak{}K}; \lnm{FHG.\allowbreak{}Layer.\allowbreak{}pr}; \lnm{FHG.\allowbreak{}pinf} \emph{proof:} definition & exact\\
+G.0b & constants, allowed list, threshold & \lnm{FHG.\allowbreak{}Fix3.\allowbreak{}Ok}; \lnm{FHG.\allowbreak{}Par.\allowbreak{}Ok}; \lnm{FHG.\allowbreak{}Thr}; \lnm{FHGR.\allowbreak{}U.\allowbreak{}Adm3} \emph{proof:} definition & exact\\
+G.0c & slopes and subgradient & \lnm{FHG.\allowbreak{}InI}; \lnm{FHG.\allowbreak{}Sub}; \lnm{FHG.\allowbreak{}mOf}; \lnm{FHG.\allowbreak{}prm} \emph{proof:} definition & exact\\
+G.0d & fields, exact trace, periodic integral & \lnm{FH.\allowbreak{}P.\allowbreak{}ZexP}; \lnm{FHG.\allowbreak{}Pd}; \lnm{FHG.\allowbreak{}Zper}; \lnm{FHG.\allowbreak{}TorOk} \emph{proof:} definition & exact\\
+G.0e & prefixes and torus integrals & \lnm{FHG.\allowbreak{}Pref}; \lnm{FHG.\allowbreak{}ZPhi}; \lnm{FHG.\allowbreak{}Zp}; \lnm{FHG.\allowbreak{}Pp}; \lnm{FHG.\allowbreak{}wd}; \lnm{FHGR.\allowbreak{}G11} \emph{proof:} definition & exact\\
+G.0f & anchor condition & \lnm{FHG.\allowbreak{}AnchorHyp}; \lnm{FHG.\allowbreak{}PartH}; \lnm{FHG.\allowbreak{}G7} \emph{proof:} definition & exact\\
+G.0g & local inputs & \lnm{FHGR.\allowbreak{}U.\allowbreak{}Inp}; \lnm{FHGR.\allowbreak{}U.\allowbreak{}LocAt}; \lnm{FHGR.\allowbreak{}U.\allowbreak{}D4} \emph{proof:} definition & exact\\
+G.0h & torus bound with marks & \lnm{FHGR.\allowbreak{}U.\allowbreak{}C25} \emph{proof:} definition & exact\\
+G.1 & surface transfer & \lnm{FHG.\allowbreak{}G\_\allowbreak{}1} \emph{proof:} \lnm{FH.\allowbreak{}HX.\allowbreak{}Pm.\allowbreak{}G\_\allowbreak{}1\_\allowbreak{}modelP} & exact\\
+G.0p & pure model & \lnm{FHG.\allowbreak{}pureL}; \lnm{FHG.\allowbreak{}H2X}; \lnm{FHG.\allowbreak{}Q2X}; \lnm{FH.\allowbreak{}HX.\allowbreak{}Hm}; \lnm{FH.\allowbreak{}HI.\allowbreak{}Jj} \emph{proof:} definition & exact\\
+G.2 & crossed fields in the pure model & \lnm{FH.\allowbreak{}HX.\allowbreak{}Pm.\allowbreak{}Hz\_\allowbreak{}gen}; \lnm{FH.\allowbreak{}HX.\allowbreak{}Pm.\allowbreak{}chi\_\allowbreak{}pure} & exact\\
+G.3 & order and fluctuations in the pure model & \lnm{FHG.\allowbreak{}G\_\allowbreak{}3} \emph{proof:} \lnm{FH.\allowbreak{}HX.\allowbreak{}Pm.\allowbreak{}G\_\allowbreak{}3\_\allowbreak{}proof} & exact\\
+G.4 & quadratic charge cost & \lnm{FHG.\allowbreak{}G\_\allowbreak{}4} \emph{proof:} \lnm{FH.\allowbreak{}HX.\allowbreak{}Pm.\allowbreak{}G\_\allowbreak{}4\_\allowbreak{}proof} & exact\\
+G.5 & vertical fields & \lnm{FHG.\allowbreak{}G\_\allowbreak{}5} \emph{proof:} \lnm{FH.\allowbreak{}HX.\allowbreak{}U.\allowbreak{}G\_\allowbreak{}5\_\allowbreak{}modelP} & exact\\
+G.6 & pins raise the pressure & \lnm{FHG.\allowbreak{}G\_\allowbreak{}6} \emph{proof:} \lnm{FH.\allowbreak{}HX.\allowbreak{}U.\allowbreak{}G\_\allowbreak{}6\_\allowbreak{}modelP} & exact\\
+G.0k & actual kernels & \lnm{FHGR.\allowbreak{}Zact}; \lnm{FHGR.\allowbreak{}Zwact} \emph{proof:} definition & exact\\
+G.0l & comparison property (LC\_j) & \lnm{FHGR.\allowbreak{}U.\allowbreak{}LC} \emph{proof:} definition & exact\\
+G.7 & actual local bounds & \lnm{FHGR.\allowbreak{}U.\allowbreak{}X.\allowbreak{}G\_\allowbreak{}7v} \emph{proof:} \lnm{FHGR.\allowbreak{}U.\allowbreak{}X.\allowbreak{}G7v\_\allowbreak{}of} & exact\\
+G.a & screened sides & \lnm{FHGR.\allowbreak{}U.\allowbreak{}X.\allowbreak{}Scr7} \emph{proof:} \lnm{FH.\allowbreak{}Sc7.\allowbreak{}item} & exact\\
+G.b & comparison with the reference kernel & \lnm{FHGR.\allowbreak{}U.\allowbreak{}X.\allowbreak{}Cmp7} \emph{proof:} \lnm{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Track.\allowbreak{}item} & exact\\
+G.c & terminal sides & \lnm{FHGR.\allowbreak{}U.\allowbreak{}X.\allowbreak{}Term7} \emph{proof:} \lnm{FH.\allowbreak{}Tm7.\allowbreak{}item} & exact\\
+G.8 & comparison at each stage & \lnm{FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}G\_\allowbreak{}8S} \emph{proof:} \lnm{FHGR.\allowbreak{}U.\allowbreak{}X.\allowbreak{}G8\_\allowbreak{}of} & exact\\
+G.0m & hypotheses on a short torus & \lnm{FHGR.\allowbreak{}U.\allowbreak{}Hyp9} \emph{proof:} definition & exact\\
+G.9 & short torus & \lnm{FHGR.\allowbreak{}U.\allowbreak{}G\_\allowbreak{}9} \emph{proof:} \lnm{FHGR.\allowbreak{}U.\allowbreak{}X.\allowbreak{}G9\_\allowbreak{}of} & exact\\
+G.d & clearing on the torus & \lnm{FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}TopStepS} \emph{proof:} RQ.top\_of\_test & exact\\
+G.e & exact trace and reference integral & \lnm{FHGR.\allowbreak{}U.\allowbreak{}TraceB} \emph{proof:} \lnm{FH.\allowbreak{}RZ.\allowbreak{}trace\_\allowbreak{}of\_\allowbreak{}test} & exact\\
+G.f & removal of the pins & \lnm{FHGR.\allowbreak{}U.\allowbreak{}W.\allowbreak{}PinOffS} \emph{proof:} \lnm{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Cycle.\allowbreak{}pin} & exact\\
+G.g & identities for the exact trace & \lnm{FHGR.\allowbreak{}Id19}; \lnm{FHGR.\allowbreak{}Trans13}; \lnm{FHGR.\allowbreak{}G1per} \emph{proof:} \lnm{FH.\allowbreak{}P.\allowbreak{}modelP\_\allowbreak{}id19}; \lnm{FH.\allowbreak{}P.\allowbreak{}modelP\_\allowbreak{}trans}; \lnm{FH.\allowbreak{}P.\allowbreak{}modelP\_\allowbreak{}G1per} & exact\\
+G.0n & bound at one side & \lnm{FHGR.\allowbreak{}U.\allowbreak{}F19At} \emph{proof:} definition & exact\\
+G.10 & long torus & \lnm{FHGR.\allowbreak{}U.\allowbreak{}G\_\allowbreak{}10L} \emph{proof:} \lnm{FHGR.\allowbreak{}U.\allowbreak{}X.\allowbreak{}G10\_\allowbreak{}of} & exact\\
+G.h & slabs & \lnm{FHGR.\allowbreak{}Slab}; \lnm{FHGR.\allowbreak{}U.\allowbreak{}X.\allowbreak{}Rules10} \emph{proof:} \lnm{FH.\allowbreak{}O87.\allowbreak{}recover}; \lnm{FHGR.\allowbreak{}G21\textquotesingle{}}; \lnm{FHGR.\allowbreak{}step1} & restructured\\
+G.i & state system & \lnm{FHGR.\allowbreak{}States}; \lnm{FHGR.\allowbreak{}U.\allowbreak{}X.\allowbreak{}Rules10} \emph{proof:} \lnm{FH.\allowbreak{}O87.\allowbreak{}recover}; \lnm{FH.\allowbreak{}P84R.\allowbreak{}needRules} & restructured\\
+G.11 & bound for all allowed periods & \lnm{FHGR.\allowbreak{}U.\allowbreak{}Top10} \emph{proof:} definition & weaker\\
+G.12 & upper bound at a pin rate & \lnm{FHG.\allowbreak{}G\_\allowbreak{}12} \emph{proof:} \lnm{FH.\allowbreak{}HX.\allowbreak{}U.\allowbreak{}G\_\allowbreak{}12\_\allowbreak{}modelP} & exact\\
+G.0q & second differences of the potential & \lnm{FHGR.\allowbreak{}Eps2}; \lnm{FHGR.\allowbreak{}UE}; \lnm{FHGR.\allowbreak{}fe} \emph{proof:} definition & exact\\
+G.13 & convexity inequalities & \lnm{FHGR.\allowbreak{}U.\allowbreak{}G\_\allowbreak{}13} \emph{proof:} \lnm{FHGR.\allowbreak{}U.\allowbreak{}G13\_\allowbreak{}of} & exact\\
+G.14 & periodic pressure is quadratic & \lnm{FHGR.\allowbreak{}U.\allowbreak{}G\_\allowbreak{}14} \emph{proof:} \lnm{FHGR.\allowbreak{}U.\allowbreak{}Y.\allowbreak{}G14\_\allowbreak{}of} & exact\\
+G.0r & unmarked kernels, inner cubes, core integral & \lnm{FHGR.\allowbreak{}Zu}; \lnm{FHGR.\allowbreak{}InnerOk}; \lnm{FHGR.\allowbreak{}EvE}; \lnm{FHGR.\allowbreak{}coreInt} \emph{proof:} definition & exact\\
+G.15 & good inner cube & \lnm{FHGR.\allowbreak{}U.\allowbreak{}G\_\allowbreak{}15} \emph{proof:} \lnm{FHGR.\allowbreak{}U.\allowbreak{}G15\_\allowbreak{}of} & exact\\
+G.16 & core and torus & \lnm{FHGR.\allowbreak{}U.\allowbreak{}X.\allowbreak{}G\_\allowbreak{}16} \emph{proof:} \lnm{FHGR.\allowbreak{}U.\allowbreak{}X.\allowbreak{}G16\_\allowbreak{}of} & exact\\
+G.0s & prior statements, torus hypotheses & \lnm{FHGR.\allowbreak{}U.\allowbreak{}SPrAll}; \lnm{FHGR.\allowbreak{}Hyp14}; \lnm{FHG.\allowbreak{}B9}; \lnm{FHG.\allowbreak{}B10} \emph{proof:} definition & exact\\
+G.j & two bounds for boxes & \lnm{FHGR.\allowbreak{}U.\allowbreak{}Y.\allowbreak{}F4b}; \lnm{FHGR.\allowbreak{}U.\allowbreak{}F4uC} \emph{proof:} \lnm{FH.\allowbreak{}F8.\allowbreak{}f4b}; \lnm{FH.\allowbreak{}F8.\allowbreak{}f4u} & exact\\
+G.17 & unmarked upper bound & \lnm{FHGR.\allowbreak{}U.\allowbreak{}G\_\allowbreak{}17} \emph{proof:} \lnm{FHGR.\allowbreak{}U.\allowbreak{}X.\allowbreak{}G17\_\allowbreak{}full} & exact\\
+G.0t & admissible sequences, limits & \lnm{FHGR.\allowbreak{}U.\allowbreak{}SeqG}; \lnm{FHGR.\allowbreak{}rat}; \lnm{FHGR.\allowbreak{}QLim} \emph{proof:} definition & exact\\
+G.18 & existence of the limits & \lnm{FHGR.\allowbreak{}U.\allowbreak{}G\_\allowbreak{}18} \emph{proof:} \lnm{FHGR.\allowbreak{}U.\allowbreak{}X.\allowbreak{}G18\_\allowbreak{}full} & exact\\
+G.k & bounds of the limit density & \lnm{FHGR.\allowbreak{}U.\allowbreak{}DensG} \emph{proof:} \lnm{FHGR.\allowbreak{}U.\allowbreak{}X.\allowbreak{}dens\_\allowbreak{}full} & exact\\
+G.19 & tori & \lnm{FHGR.\allowbreak{}U.\allowbreak{}G\_\allowbreak{}19} \emph{proof:} \lnm{FHGR.\allowbreak{}U.\allowbreak{}X.\allowbreak{}G19\_\allowbreak{}full} & exact\\
+G.20 & sharp upper bound for boxes & \lnm{FHGR.\allowbreak{}U.\allowbreak{}G\_\allowbreak{}20} \emph{proof:} \lnm{FHGR.\allowbreak{}U.\allowbreak{}X.\allowbreak{}G20\_\allowbreak{}full} & exact\\
+G.l & results of Part G & \lnm{FHGR.\allowbreak{}U.\allowbreak{}X.\allowbreak{}partGX} \emph{proof:} \lnm{FHGR.\allowbreak{}U.\allowbreak{}X.\allowbreak{}partGX}; \lnm{FH.\allowbreak{}RZ.\allowbreak{}known\_\allowbreak{}of} & restructured\\
+\multicolumn{4}{l}{\textbf{Part H. Thermal estimates}}\\\midrule
+H.0 & ranges of beta & \lnm{FH.\allowbreak{}HI.\allowbreak{}Allowed}; \lnm{FH.\allowbreak{}HI.\allowbreak{}BLow}; \lnm{FH.\allowbreak{}HI.\allowbreak{}BHigh} \emph{proof:} definitions & exact\\
+H.a & standing hypotheses at a slope & \lnm{FH.\allowbreak{}HX.\allowbreak{}SupH}; \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}X.\allowbreak{}AtAl} \emph{proof:} definitions; supplied in Part I by \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}X.\allowbreak{}HInput\_\allowbreak{}from} and in Part G by the hypotheses of \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}PartHat} & exact\\
+H.1 & crossed field & \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}H1hypU}; \lnm{FH.\allowbreak{}HI.\allowbreak{}H1at} \emph{proof:} \lnm{FH.\allowbreak{}RZ.\allowbreak{}partH} (through \lnm{FH.\allowbreak{}HX.\allowbreak{}Pe.\allowbreak{}H1hypU\_\allowbreak{}of}, \lnm{FH.\allowbreak{}RZ.\allowbreak{}Route.\allowbreak{}H1p\_\allowbreak{}of}, \lnm{FH.\allowbreak{}RZ.\allowbreak{}Route.\allowbreak{}H1\_\allowbreak{}at}) & exact\\
+H.real & where real hopping is used & \lnm{FH.\allowbreak{}HI.\allowbreak{}Tm}; \lnm{FH.\allowbreak{}HI.\allowbreak{}Local.\allowbreak{}r}; \lnm{FH.\allowbreak{}R6.\allowbreak{}f0\_\allowbreak{}re}; \lnm{FH.\allowbreak{}R6.\allowbreak{}Nint\_\allowbreak{}real}; \lnm{FH.\allowbreak{}C.\allowbreak{}PotOkC} \emph{proof:} \lnm{FH.\allowbreak{}HY.\allowbreak{}conj\_\allowbreak{}tot}; \lnm{FH.\allowbreak{}R6.\allowbreak{}f0\_\allowbreak{}re} & restructured\\
+H.2 & thermal inequalities & \lnm{FH.\allowbreak{}HI.\allowbreak{}H\_\allowbreak{}2\_\allowbreak{}2}; \lnm{FH.\allowbreak{}HI.\allowbreak{}H\_\allowbreak{}2\_\allowbreak{}3}; \lnm{FH.\allowbreak{}HI.\allowbreak{}H\_\allowbreak{}2\_\allowbreak{}prod}; \lnm{FH.\allowbreak{}HI.\allowbreak{}H\_\allowbreak{}2\_\allowbreak{}4} \emph{proof:} \lnm{FH.\allowbreak{}HI.\allowbreak{}H\_\allowbreak{}2\_\allowbreak{}2\_\allowbreak{}proof}; \lnm{FH.\allowbreak{}HI.\allowbreak{}H\_\allowbreak{}2\_\allowbreak{}3\_\allowbreak{}proof}; \lnm{FH.\allowbreak{}HR.\allowbreak{}H\_\allowbreak{}2\_\allowbreak{}prod\_\allowbreak{}proof}; \lnm{FH.\allowbreak{}HX.\allowbreak{}H\_\allowbreak{}2\_\allowbreak{}4\_\allowbreak{}proof} & exact\\
+H.b & trial inequality & \lnm{FH.\allowbreak{}HX.\allowbreak{}trial} & exact\\
+H.3 & failures, filled state, ground energy & \lnm{FH.\allowbreak{}HI.\allowbreak{}H\_\allowbreak{}3} \emph{proof:} \lnm{FH.\allowbreak{}HX.\allowbreak{}H\_\allowbreak{}3\_\allowbreak{}proof} & exact\\
+H.c & normalised operators & \lnm{FH.\allowbreak{}HI.\allowbreak{}NormSum}; \lnm{FH.\allowbreak{}HI.\allowbreak{}InN}; \lnm{FH.\allowbreak{}HI.\allowbreak{}SmoothCpt} \emph{proof:} definitions & exact\\
+H.5 & double brackets in a state & \lnm{FH.\allowbreak{}HI.\allowbreak{}H\_\allowbreak{}5} \emph{proof:} \lnm{FH.\allowbreak{}HX.\allowbreak{}H\_\allowbreak{}5\_\allowbreak{}proof} & exact\\
+H.d & brackets on filtered vectors & \lnm{FH.\allowbreak{}HX.\allowbreak{}Pe.\allowbreak{}brF}; \lnm{FH.\allowbreak{}HX.\allowbreak{}Pe.\allowbreak{}stepF} \emph{proof:} \lnm{FH.\allowbreak{}HX.\allowbreak{}Pe.\allowbreak{}brF} & weaker\\
+H.f & weights f\_ex, admissible (p,u) & \lnm{FH.\allowbreak{}HI.\allowbreak{}fgt}; \lnm{FH.\allowbreak{}HI.\allowbreak{}fker}; \lnm{FH.\allowbreak{}HI.\allowbreak{}PU}; \lnm{FH.\allowbreak{}HI.\allowbreak{}lam}; \lnm{FH.\allowbreak{}HI.\allowbreak{}Profile} \emph{proof:} definitions; profile \lnm{FH.\allowbreak{}HY.\allowbreak{}prof\_\allowbreak{}ok} & exact\\
+H.13.use & covariance of the charge fields (statement only) & \lnm{FH.\allowbreak{}HX.\allowbreak{}Pe.\allowbreak{}H13x}; \lnm{FH.\allowbreak{}HX.\allowbreak{}Pe.\allowbreak{}H13at} \emph{proof:} \lnm{FH.\allowbreak{}C86Q.\allowbreak{}Final.\allowbreak{}needH13\_\allowbreak{}of} & exact\\
+H.14 & spin imbalance & \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}X.\allowbreak{}H14x} \emph{proof:} \lnm{FH.\allowbreak{}RZ.\allowbreak{}partH} (through \lnm{FH.\allowbreak{}HX.\allowbreak{}Pe.\allowbreak{}H14x\_\allowbreak{}of}, \lnm{FH.\allowbreak{}RZ.\allowbreak{}Route.\allowbreak{}S14x\_\allowbreak{}of}, \lnm{FH.\allowbreak{}RZ.\allowbreak{}Route.\allowbreak{}S14\_\allowbreak{}at}) & exact\\
+H.g & the bounds (H24) & \lnm{FH.\allowbreak{}HI.\allowbreak{}H24} \emph{proof:} definition & exact\\
+H.15 & low order is rare & (a) \lnm{FH.\allowbreak{}HX.\allowbreak{}Pe.\allowbreak{}H15F}; (b) \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}X.\allowbreak{}H15x}; (c) \lnm{FH.\allowbreak{}HX.\allowbreak{}Pm.\allowbreak{}H15p} \emph{proof:} (a) \lnm{FH.\allowbreak{}HX.\allowbreak{}Pe.\allowbreak{}H15F}; (b) \lnm{FH.\allowbreak{}HX.\allowbreak{}Pe.\allowbreak{}H15x\_\allowbreak{}proof} used in \lnm{FH.\allowbreak{}RZ.\allowbreak{}partH}; (c) \lnm{FH.\allowbreak{}HX.\allowbreak{}Pm.\allowbreak{}H15p} used by \lnm{FH.\allowbreak{}HX.\allowbreak{}U.\allowbreak{}h15p\_\allowbreak{}proof} & exact\\
+H.16 & charge variance and Green cost & (a) \lnm{FH.\allowbreak{}HX.\allowbreak{}Pe.\allowbreak{}H16c}; (b) \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}X.\allowbreak{}H16x} \emph{proof:} (a) \lnm{FH.\allowbreak{}HX.\allowbreak{}Pe.\allowbreak{}H16c}; (b) \lnm{FH.\allowbreak{}HX.\allowbreak{}Pe.\allowbreak{}H16x\_\allowbreak{}of} used in \lnm{FH.\allowbreak{}RZ.\allowbreak{}partH} & exact\\
+H.17 & contraction identity & \lnm{FH.\allowbreak{}HX.\allowbreak{}Pe.\allowbreak{}edge}; \lnm{FH.\allowbreak{}HX.\allowbreak{}Pe.\allowbreak{}contr} & restructured\\
+H.18 & polar ladder & \lnm{FH.\allowbreak{}HI.\allowbreak{}H\_\allowbreak{}18}; \lnm{FH.\allowbreak{}HI.\allowbreak{}H\_\allowbreak{}18\_\allowbreak{}pure} \emph{proof:} \lnm{FH.\allowbreak{}HX.\allowbreak{}H\_\allowbreak{}18\_\allowbreak{}proof}; \lnm{FH.\allowbreak{}HX.\allowbreak{}H\_\allowbreak{}18\_\allowbreak{}pure\_\allowbreak{}proof} & exact\\
+H.19 & choice in the Gibbs basis & \lnm{FH.\allowbreak{}HX.\allowbreak{}H\_\allowbreak{}19\_\allowbreak{}pt}; \lnm{FH.\allowbreak{}HI.\allowbreak{}H\_\allowbreak{}19} \emph{proof:} \lnm{FH.\allowbreak{}HX.\allowbreak{}H\_\allowbreak{}19\_\allowbreak{}pt}; \lnm{FH.\allowbreak{}HX.\allowbreak{}H\_\allowbreak{}19\_\allowbreak{}unif} & exact\\
+H.20 & gain of the pure model & \lnm{FH.\allowbreak{}HI.\allowbreak{}H\_\allowbreak{}20} \emph{proof:} \lnm{FH.\allowbreak{}HX.\allowbreak{}H\_\allowbreak{}20\_\allowbreak{}proof} with \lnm{FH.\allowbreak{}HX.\allowbreak{}U.\allowbreak{}h15p\_\allowbreak{}proof} & exact\\
+H.21 & slope and matched trial & \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}X.\allowbreak{}Fill21}; \lnm{FH.\allowbreak{}HI.\allowbreak{}H\_\allowbreak{}21}; \lnm{FH.\allowbreak{}HI.\allowbreak{}TrialAt} \emph{proof:} \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}X.\allowbreak{}fill21} (core \lnm{FH.\allowbreak{}HI.\allowbreak{}H\_\allowbreak{}21\_\allowbreak{}of}); used in \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}R3G.\allowbreak{}left\_\allowbreak{}of} with c=1, C\_beta=2 & exact\\
+H.22 & quadratic bounds for the pressure & \lnm{FH.\allowbreak{}HX.\allowbreak{}H\_\allowbreak{}22\_\allowbreak{}pt} & exact\\
+H.e & output for the pressure & \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}PartHat}; \lnm{FHG.\allowbreak{}PartH} \emph{proof:} \lnm{FH.\allowbreak{}HX.\allowbreak{}partH\_\allowbreak{}of\textquotesingle{}} (through \lnm{FH.\allowbreak{}HX.\allowbreak{}partH\_\allowbreak{}of}) & exact\\
+\multicolumn{4}{l}{\textbf{Part H2. The Duhamel covariance}}\\\midrule
+H2.a & Notation: two layers, current, W, F(W), Duhamel form & \lnm{FH.\allowbreak{}HI.\allowbreak{}chiF}, \lnm{FH.\allowbreak{}HI.\allowbreak{}FW}, \lnm{FH.\allowbreak{}HI.\allowbreak{}Wfld}, \lnm{FH.\allowbreak{}HI.\allowbreak{}Je}, \lnm{FH.\allowbreak{}HI.\allowbreak{}two}, \lnm{FH.\allowbreak{}HI.\allowbreak{}Allowed} \emph{proof:} definition & exact\\
+H2.b & Kernels and admissible (p,u) & \lnm{FH.\allowbreak{}HI.\allowbreak{}fgt}, \lnm{FH.\allowbreak{}HI.\allowbreak{}fker}, \lnm{FH.\allowbreak{}HI.\allowbreak{}PU}, \lnm{FH.\allowbreak{}HI.\allowbreak{}lam}, \lnm{FH.\allowbreak{}HY.\allowbreak{}prof} \emph{proof:} definition & exact\\
+H.13 & The Duhamel covariance & \lnm{FH.\allowbreak{}RZ.\allowbreak{}NeedH13} \emph{proof:} \lnm{FH.\allowbreak{}C86Q.\allowbreak{}Final.\allowbreak{}needH13\_\allowbreak{}of} & restructured\\
+H2.c & Remark: order of the constant C\_T2 & \lnm{FH.\allowbreak{}Q84.\allowbreak{}h13x\_\allowbreak{}of\_\allowbreak{}inputsA} & exact\\
+H2.d & Call site & \lnm{FH.\allowbreak{}C86Q.\allowbreak{}Wire.\allowbreak{}Call} \emph{proof:} \lnm{FH.\allowbreak{}C86Q.\allowbreak{}Wire.\allowbreak{}call\_\allowbreak{}of} & restructured\\
+H2.e & Retained histories & \lnm{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}General.\allowbreak{}chosen}, RQ.EarlierT \emph{proof:} \lnm{FH.\allowbreak{}C86Q.\allowbreak{}Wire.\allowbreak{}early\_\allowbreak{}call} & restructured\\
+H2.f & Restriction is harmless & RQ.Tq\_ae, RQ.law\_off, RQ.Zeff\_off, RQ.fibre\_carry & restructured\\
+H2.g & Probes and jets & \lnm{FH.\allowbreak{}W13.\allowbreak{}Jet}, \lnm{FH.\allowbreak{}W13.\allowbreak{}Interface.\allowbreak{}Probes}, \lnm{FH.\allowbreak{}W13.\allowbreak{}Interface.\allowbreak{}potN} \emph{proof:} definition & restructured\\
+H2.h & Path law and path & \lnm{FH.\allowbreak{}C86Q.\allowbreak{}path}, \lnm{FH.\allowbreak{}W13.\allowbreak{}Interface.\allowbreak{}law} \emph{proof:} definition & restructured\\
+H2.i & Tied family & \lnm{FH.\allowbreak{}W14.\allowbreak{}Tied}, \lnm{FH.\allowbreak{}W17.\allowbreak{}op3}, \lnm{FH.\allowbreak{}W17.\allowbreak{}ro3}, \lnm{FH.\allowbreak{}W17.\allowbreak{}ve3} \emph{proof:} definition & exact\\
+H2.j & The family is tied & \lnm{FH.\allowbreak{}W17.\allowbreak{}tied3}, \lnm{FH.\allowbreak{}W17.\allowbreak{}data3}, \lnm{FH.\allowbreak{}W14.\allowbreak{}tied\_\allowbreak{}cut} & exact\\
+H.6 & Jets of the prefix & \lnm{FH.\allowbreak{}V84K.\allowbreak{}LDom} \emph{proof:} \lnm{FH.\allowbreak{}K8.\allowbreak{}ldom} & exact\\
+H2.k & The small number delta & \lnm{FH.\allowbreak{}C86Q.\allowbreak{}Final.\allowbreak{}dl\_\allowbreak{}lim}, \lnm{FH.\allowbreak{}J86.\allowbreak{}Book.\allowbreak{}H8} \emph{proof:} \lnm{FH.\allowbreak{}C86Q.\allowbreak{}Final.\allowbreak{}dl\_\allowbreak{}lim}, \lnm{FH.\allowbreak{}K8.\allowbreak{}with\_\allowbreak{}book} & restructured\\
+H2.l & Exact and effective jets & \lnm{FH.\allowbreak{}V84Z.\allowbreak{}zex}, \lnm{FH.\allowbreak{}W13.\allowbreak{}Junction.\allowbreak{}allJ}, \lnm{FH.\allowbreak{}W13.\allowbreak{}Interface.\allowbreak{}effJ} \emph{proof:} definition & restructured\\
+H2.m & Path expansion with probes & \lnm{FH.\allowbreak{}W14.\allowbreak{}Final.\allowbreak{}StageP} \emph{proof:} \lnm{FH.\allowbreak{}W16.\allowbreak{}stageP} & exact\\
+H2.n & Stages do not change the jet & \lnm{FH.\allowbreak{}W14.\allowbreak{}Final.\allowbreak{}IndepP} \emph{proof:} \lnm{FH.\allowbreak{}W18.\allowbreak{}asmP} & exact\\
+H.7 & Exact identity for the trace & \lnm{FH.\allowbreak{}V84KW.\allowbreak{}NeedTie}, \lnm{FH.\allowbreak{}V84KF.\allowbreak{}Core}, \lnm{FH.\allowbreak{}RQ.\allowbreak{}NeedRatio} \emph{proof:} \lnm{FH.\allowbreak{}RQ.\allowbreak{}needTieU\_\allowbreak{}of}, \lnm{FH.\allowbreak{}W13.\allowbreak{}L.\allowbreak{}Phys.\allowbreak{}core\_\allowbreak{}call}, \lnm{FH.\allowbreak{}RQ.\allowbreak{}ratioU} & restructured\\
+H2.o & Responses on one cell & \lnm{FH.\allowbreak{}C86Q.\allowbreak{}Final.\allowbreak{}NeedExact}, \lnm{FH.\allowbreak{}HR.\allowbreak{}D84P.\allowbreak{}ExactBounds} \emph{proof:} \lnm{FH.\allowbreak{}RQ.\allowbreak{}needExactU\_\allowbreak{}of}, \lnm{FH.\allowbreak{}RQ.\allowbreak{}needWinU\_\allowbreak{}of\_\allowbreak{}stage} & restructured\\
+H.8 & Zero sums and conservation & \lnm{FH.\allowbreak{}V84K.\allowbreak{}ZeroT}, \lnm{FH.\allowbreak{}Q84M.\allowbreak{}TimeInput} \emph{proof:} \lnm{FH.\allowbreak{}V84K.\allowbreak{}zeroT}, RQ.time\_inputT, RQ.H8bT & restructured\\
+H2.p & Locality & \lnm{FH.\allowbreak{}V84K.\allowbreak{}DenLoc}, \lnm{FH.\allowbreak{}K9.\allowbreak{}EvLoc} \emph{proof:} \lnm{FH.\allowbreak{}V84K.\allowbreak{}denLoc}, \lnm{FH.\allowbreak{}K9.\allowbreak{}evLoc} & exact\\
+H2.q & The function varpi & \lnm{FH.\allowbreak{}HR.\allowbreak{}varpi} \emph{proof:} definition & exact\\
+H.9 & Clock modulus & \lnm{FH.\allowbreak{}C86Q.\allowbreak{}Final.\allowbreak{}NeedH9U}, \lnm{FH.\allowbreak{}C86Q.\allowbreak{}Wire.\allowbreak{}H9T} \emph{proof:} \lnm{FH.\allowbreak{}B86.\allowbreak{}needH9U} & restructured\\
+H.10 & First and second moments & \lnm{FH.\allowbreak{}HR.\allowbreak{}D84P.\allowbreak{}first\_\allowbreak{}mean}, \lnm{FH.\allowbreak{}HR.\allowbreak{}D84P.\allowbreak{}signed\_\allowbreak{}test} & restructured\\
+H2.r & Supremum over intervals (H16) & \lnm{FH.\allowbreak{}HR.\allowbreak{}D84G.\allowbreak{}H16\_\allowbreak{}a} & exact\\
+H.11 & Kernels & \lnm{FH.\allowbreak{}HI.\allowbreak{}H\_\allowbreak{}11} \emph{proof:} \lnm{FH.\allowbreak{}Q84.\allowbreak{}H\_\allowbreak{}11\_\allowbreak{}prof} & exact\\
+H.12 & Oscillation (H18) & \lnm{FH.\allowbreak{}Q84M.\allowbreak{}H18Cell} \emph{proof:} \lnm{FH.\allowbreak{}Q84.\allowbreak{}osc\_\allowbreak{}exists} & exact\\
+H2.s & Bins & \lnm{FH.\allowbreak{}V84S.\allowbreak{}disc3}, \lnm{FH.\allowbreak{}V84S.\allowbreak{}disc4} \emph{proof:} definition & restructured\\
+H2.t & Comparison with matrices & \lnm{FH.\allowbreak{}V84KF.\allowbreak{}close3}, \lnm{FH.\allowbreak{}V84KF.\allowbreak{}close4} & exact\\
+H2.u & Exact third derivative & \lnm{FH.\allowbreak{}V84.\allowbreak{}third\_\allowbreak{}le} & exact\\
+H2.v & Expansion into items & \lnm{FH.\allowbreak{}V84Z.\allowbreak{}item}, \lnm{FH.\allowbreak{}V84KF.\allowbreak{}split4} \emph{proof:} \lnm{FH.\allowbreak{}V84KF.\allowbreak{}split4} & exact\\
+H2.w & Required form of the joining terms & \lnm{FH.\allowbreak{}J86D.\allowbreak{}Join.\allowbreak{}Parts} \emph{proof:} definition & restructured\\
+H2.x & Clauses and items & \lnm{FH.\allowbreak{}V84K.\allowbreak{}Clause3}, \lnm{FH.\allowbreak{}V84K.\allowbreak{}Clause4}, \lnm{FH.\allowbreak{}V84KW.\allowbreak{}NeedAt}, \lnm{FH.\allowbreak{}V84K.\allowbreak{}Reach} \emph{proof:} definition & restructured\\
+H2.y & Third clause & \lnm{FH.\allowbreak{}V84KW.\allowbreak{}C3} \emph{proof:} \lnm{FH.\allowbreak{}K9.\allowbreak{}c3} & exact\\
+H2.z & Fourth clause & \lnm{FH.\allowbreak{}V84KW.\allowbreak{}C4} \emph{proof:} \lnm{FH.\allowbreak{}V84KB.\allowbreak{}c4\_\allowbreak{}left} & restructured\\
+H2.aa & Items 0, 6, 7 & \lnm{FH.\allowbreak{}V84KW.\allowbreak{}S0}, \lnm{FH.\allowbreak{}V84KW.\allowbreak{}S6}, \lnm{FH.\allowbreak{}V84KW.\allowbreak{}S7}, \lnm{FH.\allowbreak{}V84KW.\allowbreak{}SB} \emph{proof:} \lnm{FH.\allowbreak{}V84KB.\allowbreak{}s0}, \lnm{FH.\allowbreak{}I7.\allowbreak{}s6}, \lnm{FH.\allowbreak{}I7.\allowbreak{}s7}, \lnm{FH.\allowbreak{}V84KB.\allowbreak{}sb} & exact\\
+H2.ab & Item 1 & \lnm{FH.\allowbreak{}V84KW.\allowbreak{}S1} \emph{proof:} \lnm{FH.\allowbreak{}RQ.\allowbreak{}VV.\allowbreak{}s1} & exact\\
+H2.ac & Items 2 and 3 & \lnm{FH.\allowbreak{}V84KW.\allowbreak{}SAV} \emph{proof:} \lnm{FH.\allowbreak{}I1.\allowbreak{}sav2}, \lnm{FH.\allowbreak{}RQ.\allowbreak{}sav3\_\allowbreak{}of} & exact\\
+H2.ad & Items 4, 5, 10 & \lnm{FH.\allowbreak{}V84KW.\allowbreak{}S4}, \lnm{FH.\allowbreak{}V84KW.\allowbreak{}S5}, \lnm{FH.\allowbreak{}V84KW.\allowbreak{}S10} \emph{proof:} \lnm{FH.\allowbreak{}I4.\allowbreak{}s4}, \lnm{FH.\allowbreak{}I4.\allowbreak{}s5}, \lnm{FH.\allowbreak{}V84KW.\allowbreak{}s10} & exact\\
+H2.ae & Items 8 and 9 & \lnm{FH.\allowbreak{}V84KW.\allowbreak{}SAVV} \emph{proof:} \lnm{FH.\allowbreak{}I6.\allowbreak{}s8}, \lnm{FH.\allowbreak{}W19.\allowbreak{}savv\_\allowbreak{}98} & exact\\
+H2.af & Summation & \lnm{FH.\allowbreak{}J86D.\allowbreak{}Join.\allowbreak{}Parts.\allowbreak{}bounds} & restructured\\
+H2.ag & Budget of the density field (H19) & \lnm{FH.\allowbreak{}J86D.\allowbreak{}Join.\allowbreak{}Moments.\allowbreak{}budget} & restructured\\
+H2.ah & Field identities & \lnm{FH.\allowbreak{}Q84.\allowbreak{}Field} \emph{proof:} \lnm{FH.\allowbreak{}V84KW.\allowbreak{}needFieldU\_\allowbreak{}of} & restructured\\
+H2.ai & Remark: sign of the square & \lnm{FH.\allowbreak{}Q84.\allowbreak{}h21\_\allowbreak{}atA}, \lnm{FH.\allowbreak{}V84S.\allowbreak{}X4\_\allowbreak{}im} & exact\\
+\multicolumn{4}{l}{\textbf{Part I. Back to the electrons: order at every displacement}}\\\midrule
+I.0a & one-layer notation & \lnm{FH.\allowbreak{}HI.\allowbreak{}Hmu}; \lnm{FH.\allowbreak{}HI.\allowbreak{}GG}; \lnm{FH.\allowbreak{}HI.\allowbreak{}IsRhoT}; \lnm{FH.\allowbreak{}HI.\allowbreak{}IsRhoL}; \lnm{FH.\allowbreak{}HI.\allowbreak{}Local.\allowbreak{}Good} \emph{proof:} definitions (Local.Good realised by \lnm{FH.\allowbreak{}HX.\allowbreak{}A1\_\allowbreak{}proof}) & exact\\
+I.0b & spins and masses & \lnm{FH.\allowbreak{}HI.\allowbreak{}HX}; \lnm{FH.\allowbreak{}HI.\allowbreak{}EX}; \lnm{FH.\allowbreak{}HI.\allowbreak{}eX}; \lnm{FH.\allowbreak{}HI.\allowbreak{}mZero}; \lnm{FH.\allowbreak{}HI.\allowbreak{}mPunct}; \lnm{FH.\allowbreak{}HI.\allowbreak{}mDisk} \emph{proof:} definitions & exact\\
+I.0c & input from Part H & \lnm{FH.\allowbreak{}HI.\allowbreak{}HInput}; \lnm{FH.\allowbreak{}HI.\allowbreak{}InputAt}; \lnm{FH.\allowbreak{}HI.\allowbreak{}HT1at}; \lnm{FH.\allowbreak{}HI.\allowbreak{}TrialAt} \emph{proof:} \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}R3G.\allowbreak{}left\_\allowbreak{}of} (conditional on Assumed and OnD, discharged later on the chain up to \lnm{FH.\allowbreak{}Main.\allowbreak{}full}) & exact\\
+I.1 & one-layer form & \lnm{FH.\allowbreak{}HR.\allowbreak{}I\_\allowbreak{}1\textquotesingle{}} \emph{proof:} \lnm{FH.\allowbreak{}HX.\allowbreak{}I\_\allowbreak{}1\_\allowbreak{}proof} & exact\\
+I.2a & filled state & \lnm{FH.\allowbreak{}HI.\allowbreak{}fill} \emph{proof:} \lnm{FH.\allowbreak{}HR.\allowbreak{}fill\_\allowbreak{}dual} & exact\\
+I.2 & properties of filling & \lnm{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}2} \emph{proof:} \lnm{FH.\allowbreak{}HR.\allowbreak{}I\_\allowbreak{}2\_\allowbreak{}proof} & exact\\
+I.3 & rare failures & \lnm{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}3} \emph{proof:} \lnm{FH.\allowbreak{}HR.\allowbreak{}I\_\allowbreak{}3\_\allowbreak{}proof} & exact\\
+I.4 & thermal bound as operator inequality & \lnm{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}4} (with \lnm{FH.\allowbreak{}HI.\allowbreak{}I5at}) \emph{proof:} \lnm{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}4\_\allowbreak{}of} & exact\\
+I.5 & nonzero modes empty & \lnm{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}5} \emph{proof:} \lnm{FH.\allowbreak{}HR.\allowbreak{}I\_\allowbreak{}5\_\allowbreak{}proof} & exact\\
+I.6 & Gaussian domination & \lnm{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}6} \emph{proof:} \lnm{FH.\allowbreak{}HX.\allowbreak{}I\_\allowbreak{}6\_\allowbreak{}proof} & exact\\
+I.7a & symmetric states, spin quantities & \lnm{FH.\allowbreak{}HI.\allowbreak{}Symm}; \lnm{FH.\allowbreak{}HI.\allowbreak{}exc}; \lnm{FH.\allowbreak{}HI.\allowbreak{}vq}; \lnm{FH.\allowbreak{}HI.\allowbreak{}IsMode} \emph{proof:} definitions & exact\\
+I.7 & identities for symmetric states & \lnm{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}7} \emph{proof:} \lnm{FH.\allowbreak{}HX.\allowbreak{}I\_\allowbreak{}7\_\allowbreak{}proof} & exact\\
+I.8 & infrared inequality & \lnm{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}8} \emph{proof:} \lnm{FH.\allowbreak{}HX.\allowbreak{}I\_\allowbreak{}8\_\allowbreak{}proof} & exact\\
+I.9 & first scalar average & \lnm{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}9} \emph{proof:} \lnm{FH.\allowbreak{}HX.\allowbreak{}I\_\allowbreak{}9\_\allowbreak{}proof} & exact\\
+I.10 & second scalar average & \lnm{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}10} \emph{proof:} \lnm{FH.\allowbreak{}HX.\allowbreak{}I\_\allowbreak{}10\_\allowbreak{}proof} & exact\\
+I.a & reduction to moments & \lnm{FH.\allowbreak{}HX.\allowbreak{}av\_\allowbreak{}pow}; \lnm{FH.\allowbreak{}HX.\allowbreak{}scal\_\allowbreak{}split} & exact\\
+I.b & content of the numerical certificates & \lnm{FH.\allowbreak{}HX.\allowbreak{}ck\_\allowbreak{}sound}; \lnm{FH.\allowbreak{}HX.\allowbreak{}hc\_\allowbreak{}ck}; \lnm{FH.\allowbreak{}HX.\allowbreak{}pc\_\allowbreak{}ck}; \lnm{FH.\allowbreak{}HX.\allowbreak{}av\_\allowbreak{}mom}; \lnm{FH.\allowbreak{}HX.\allowbreak{}tt\_\allowbreak{}far}; \lnm{FH.\allowbreak{}HX.\allowbreak{}tt\_\allowbreak{}le} \emph{proof:} same declarations, with \lnm{FH.\allowbreak{}HX.\allowbreak{}rows} & weaker\\
+I.11 & seed & \lnm{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}11} \emph{proof:} \lnm{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}11\_\allowbreak{}of} (applied to I\_7\_proof, I\_8\_proof, I\_9\_proof) & exact\\
+I.12 & pointwise bound & \lnm{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}12} \emph{proof:} \lnm{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}12\_\allowbreak{}of} (applied to I\_7\_proof, I\_8\_proof, I\_10\_proof) & exact\\
+I.13 & symmetrisation & \lnm{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}13} \emph{proof:} \lnm{FH.\allowbreak{}HX13.\allowbreak{}I\_\allowbreak{}13\_\allowbreak{}proof} & exact\\
+I.14 & readout & \lnm{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}14} \emph{proof:} \lnm{FH.\allowbreak{}HX13.\allowbreak{}I\_\allowbreak{}14\_\allowbreak{}proof} & exact\\
+I.15 & large displacement equals zero mode & \lnm{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}15} \emph{proof:} \lnm{FH.\allowbreak{}HX.\allowbreak{}I\_\allowbreak{}15\_\allowbreak{}proof} & exact\\
+I.c & all estimates at one size & \lnm{FH.\allowbreak{}HI.\allowbreak{}Bundle}; \lnm{FH.\allowbreak{}HI.\allowbreak{}bundle} \emph{proof:} \lnm{FH.\allowbreak{}HI.\allowbreak{}bundle} & restructured\\
+I.16 & order at every displacement & \lnm{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}16} \emph{proof:} \lnm{FH.\allowbreak{}HR.\allowbreak{}I\_\allowbreak{}16\_\allowbreak{}of\textquotesingle{}} and \lnm{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}16\_\allowbreak{}of}, assembled in \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}R3G.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1\_\allowbreak{}of\_\allowbreak{}assumed} & restructured\\
+I.d & ground space average is rho\_L & \lnm{FH.\allowbreak{}HR.\allowbreak{}rhoL\_\allowbreak{}of\_\allowbreak{}ground} & exact\\
+I.e & passage to Theorem 0.1 & \lnm{FH.\allowbreak{}HR.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1\_\allowbreak{}of}; \lnm{FH.\allowbreak{}A.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1} \emph{proof:} \lnm{FH.\allowbreak{}HR.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1\_\allowbreak{}of} & exact\\
+\multicolumn{4}{l}{\textbf{Part J. The induction between sizes and the theorem}}\\\midrule
+J.a & fixed constants, valid list & \lnm{FHG.\allowbreak{}Fix3.\allowbreak{}Ok} \emph{proof:} \lnm{FH.\allowbreak{}R5.\allowbreak{}upd\_\allowbreak{}ok} & exact\\
+J.b & variable constants, admissible tuple & \lnm{FHG.\allowbreak{}Par.\allowbreak{}Ok} \emph{proof:} \lnm{FHG.\allowbreak{}Par.\allowbreak{}exists\_\allowbreak{}ok} & exact\\
+J.c & variable constants can be chosen & \lnm{FHG.\allowbreak{}Par.\allowbreak{}exists\_\allowbreak{}ok} & exact\\
+0.2 & exponents exist & \lnm{FH.\allowbreak{}R3.\allowbreak{}Fx\_\allowbreak{}ok} \emph{proof:} \lnm{FH.\allowbreak{}R5.\allowbreak{}upd\_\allowbreak{}ok} & exact\\
+J.d & class of admissible fixed constants & \lnm{FH.\allowbreak{}R5.\allowbreak{}Itm} \emph{proof:} \lnm{FH.\allowbreak{}R5.\allowbreak{}exF\_\allowbreak{}T} & exact\\
+J.e & fixed constants can be chosen & \lnm{FH.\allowbreak{}R5.\allowbreak{}exF\_\allowbreak{}T} & exact\\
+J.f & whole order of constants & \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}R3G.\allowbreak{}left\_\allowbreak{}of} \emph{proof:} \lnm{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1\_\allowbreak{}of\_\allowbreak{}compare} & restructured\\
+J.g & abstract assertions & \lnm{FH.\allowbreak{}J.\allowbreak{}Asserts} \emph{proof:} \lnm{FH.\allowbreak{}J.\allowbreak{}J\_\allowbreak{}2} & exact\\
+J.h & torus inputs & \lnm{FH.\allowbreak{}J.\allowbreak{}TorusInputs} \emph{proof:} \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}torusInputs} & exact\\
+J.i & side L\_1(n) & \lnm{FH.\allowbreak{}J.\allowbreak{}exists\_\allowbreak{}L₁} & exact\\
+J.j & threshold e(n) & \lnm{FH.\allowbreak{}J.\allowbreak{}e} \emph{proof:} \lnm{FH.\allowbreak{}J.\allowbreak{}e\_\allowbreak{}pos} & exact\\
+J.k & supply for G.14 & \lnm{FH.\allowbreak{}J.\allowbreak{}supply\_\allowbreak{}G14} & exact\\
+J.1 & power of a logarithm is small & \lnm{FH.\allowbreak{}J.\allowbreak{}logpow\_\allowbreak{}small} & exact\\
+J.l & almost minimal bad side & \lnm{FH.\allowbreak{}J.\allowbreak{}exists\_\allowbreak{}almost\_\allowbreak{}minimal} & exact\\
+J.m & candidates and inputs at a side & \lnm{FH.\allowbreak{}J.\allowbreak{}SideInputs} \emph{proof:} \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}side\_\allowbreak{}from} & exact\\
+J.2 & all sides are good & \lnm{FH.\allowbreak{}J.\allowbreak{}J\_\allowbreak{}2} & exact\\
+J.n & why there is no circle & \lnm{FH.\allowbreak{}J.\allowbreak{}SideInputs} \emph{proof:} \lnm{FH.\allowbreak{}J.\allowbreak{}steps} & restructured\\
+J.o & reading of the assertions & \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}As} \emph{proof:} \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}J\_\allowbreak{}from} & restructured\\
+J.p & the inputs hold & \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}J\_\allowbreak{}from} \emph{proof:} \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}side\_\allowbreak{}from} & restructured\\
+J.q & what Part H delivers & \lnm{FH.\allowbreak{}HI.\allowbreak{}HInput} \emph{proof:} \lnm{FH.\allowbreak{}T.\allowbreak{}U.\allowbreak{}R3G.\allowbreak{}left\_\allowbreak{}of} & exact\\
+J.r & order in the averaged ground state & \lnm{FH.\allowbreak{}HI.\allowbreak{}I\_\allowbreak{}16} \emph{proof:} \lnm{FH.\allowbreak{}HR.\allowbreak{}I\_\allowbreak{}16\_\allowbreak{}of\textquotesingle{}} & weaker\\
+J.s & Theorem 0.1 & \lnm{FH.\allowbreak{}Main.\allowbreak{}final} & exact\\
+J.t & joining Parts C, G, H & \lnm{FH.\allowbreak{}RiskH.\allowbreak{}NP.\allowbreak{}Toll.\allowbreak{}Theorem\_\allowbreak{}0\_\allowbreak{}1\_\allowbreak{}of\_\allowbreak{}compare} \emph{proof:} \lnm{FH.\allowbreak{}Main.\allowbreak{}full} & restructured\\
+\bottomrule\end{longtable}
+\end{footnotesize}
